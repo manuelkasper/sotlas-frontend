@@ -24,7 +24,7 @@ precision highp float;
 const float dotGridScaleExponent = 7.5;
 const float dotDistance = 12.0;
 const float dotRadius = 4.0;
-const vec4 dotColor = vec4(0.0, 0.0, 0.0, 0.4);
+const vec4 dotColor = vec4(0.0, 0.0, 0.0, 0.2);
 const float transitionLevel = 8.0;
 const float transitionDuration = 1.0;
 const float dataPresenceThreshold = 0.5;
@@ -32,6 +32,7 @@ const float partialCoverageMin = 0.1;
 const float partialCoverageMax = 0.5;
 const float partialCoverageMinValue = 1.0 / 256.0;
 const float paletteTextureCoordinateOffset = 0.5 / 256.0;
+const float layerOpacity = 0.6;
 
 in vec2 v_texcoord;
 uniform vec2 u_imageSize;
@@ -57,6 +58,8 @@ void main() {
         float transitionAlpha = smoothstep(transitionLevel, transitionLevel + transitionDuration, u_zoomLevel);
         fragColor = mix(fragColor, vec4(dotColor.rgb, 1.0), transitionAlpha * dotAlpha * dotColor.a);
     }
+    // Multiply blend: mix toward white so the tint is layerOpacity of full strength.
+    fragColor = mix(vec4(1.0), fragColor, layerOpacity);
 }`
 
 // One fetch per page load, shared by the main map and the minimap.
