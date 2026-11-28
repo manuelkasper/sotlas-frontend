@@ -1,6 +1,6 @@
 import axios from 'axios'
 import api from './api.js'
-import partialSnowcoverDots from '../assets/partial-snowcover-dots.png'
+import { createSnowDepthLayer } from '../snowdepth.js'
 
 // One lookup per page load, shared by every component that uses this mixin.
 let detectedCountry = null
@@ -254,74 +254,16 @@ export default {
 
       if (this.mapTypes[this.mapType].snow_depth) {
         if (this.mapOptions['snow_depth']) {
-          if (!map.getSource('snowcover')) {
-            map.addSource('snowcover', {
-              type: 'geojson',
-              data: 'https://snow-maps-hs.slf.ch/public/hs/map/HS1D-v2/current/geojson'
-            })
-            let snowcoverPattern = new Image()
-            snowcoverPattern.src = partialSnowcoverDots
-            snowcoverPattern.onload = () => {
-              // The style may have changed while the pattern image was loading.
-              if (!map.getSource('snowcover') || !map.getLayer('scree_z17') || map.getLayer('snowcover')) return
-              if (!map.hasImage('partial-snowcover-pattern')) {
-                map.addImage('partial-snowcover-pattern', snowcoverPattern, { pixelRatio: 2 })
-              }
-              map.addLayer({
-                id: 'snowcover-partial-background',
-                type: 'fill',
-                source: 'snowcover',
-                filter: ['all', ['get', 'partialSnowCover'], ['==', ['get', 'value'], 1]],
-                layout: {
-                  'fill-sort-key': ['get', 'zIndex']
-                },
-                paint: {
-                  'fill-color': ['get', 'fill'],
-                  'fill-opacity': 1.0
-                }
-              }, 'scree_z17')
-              map.addLayer({
-                id: 'snowcover-partial',
-                type: 'fill',
-                source: 'snowcover',
-                filter: ['all', ['get', 'partialSnowCover'], ['==', ['get', 'value'], 1]],
-                layout: {
-                  'fill-sort-key': ['get', 'zIndex']
-                },
-                paint: {
-                  'fill-pattern': 'partial-snowcover-pattern',
-                  'fill-opacity': 0.2
-                }
-              }, 'scree_z17')
-              map.addLayer({
-                id: 'snowcover',
-                type: 'fill',
-                source: 'snowcover',
-                filter: ['any', ['!', ['get', 'partialSnowCover']], ['>', ['get', 'value'], 1]],
-                layout: {
-                  'fill-sort-key': ['get', 'zIndex']
-                },
-                paint: {
-                  'fill-color': ['get', 'fill'],
-                  'fill-opacity': 1.0
-                }
-              }, 'scree_z17')
-            }
+          if (!map.getLayer('snowcover')) {
+            // Below the first labels, as on White Risk (before house numbers),
+            // so terrain, water and roads are tinted and text stays readable.
+            const before = ['housenumber', 'summits_names'].find(id => map.getLayer(id))
+            map.addLayer(createSnowDepthLayer(), before)
           } else {
-            map.setLayoutProperty('snowcover-partial-background', 'visibility', 'visible')
-            map.setLayoutProperty('snowcover-partial', 'visibility', 'visible')
             map.setLayoutProperty('snowcover', 'visibility', 'visible')
           }
-          map.setLayoutProperty('water_polygon', 'visibility', 'none')
-        } else {
-          if (map.getLayer('snowcover')) {
-            map.setLayoutProperty('snowcover-partial-background', 'visibility', 'none')
-            map.setLayoutProperty('snowcover-partial', 'visibility', 'none')
-            map.setLayoutProperty('snowcover', 'visibility', 'none')
-          }
-          if (map.getLayer('water_polygon')) {
-            map.setLayoutProperty('water_polygon', 'visibility', 'visible')
-          }
+        } else if (map.getLayer('snowcover')) {
+          map.setLayoutProperty('snowcover', 'visibility', 'none')
         }
       }
     },

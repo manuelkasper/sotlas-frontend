@@ -314,7 +314,7 @@ export default {
           <div class="cstick" style="grid-column-start: 14; grid-column-end: 16;"></div>
           <div class="csunit">cm </div>
         </div>
-        <svg role="img" class="svg-inline--fa fa-grid-round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="margin-right: 0.2em;"><path fill="currentColor" d="M128 96A64 64 0 1 1 0 96a64 64 0 1 1 128 0zm0 160A64 64 0 1 1 0 256a64 64 0 1 1 128 0zM64 480a64 64 0 1 1 0-128 64 64 0 1 1 0 128zM288 96A64 64 0 1 1 160 96a64 64 0 1 1 128 0zM224 320a64 64 0 1 1 0-128 64 64 0 1 1 0 128zm64 96a64 64 0 1 1 -128 0 64 64 0 1 1 128 0zm96-256a64 64 0 1 1 0-128 64 64 0 1 1 0 128zm64 96a64 64 0 1 1 -128 0 64 64 0 1 1 128 0zM384 480a64 64 0 1 1 0-128 64 64 0 1 1 0 128z"></path></svg> partially snow-covered`,
+        <svg role="img" class="svg-inline--fa fa-grid-round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="margin-right: 0.2em;"><path fill="currentColor" d="M128 96A64 64 0 1 1 0 96a64 64 0 1 1 128 0zm0 160A64 64 0 1 1 0 256a64 64 0 1 1 128 0zM64 480a64 64 0 1 1 0-128 64 64 0 1 1 0 128zM288 96A64 64 0 1 1 160 96a64 64 0 1 1 128 0zM224 320a64 64 0 1 1 0-128 64 64 0 1 1 0 128zm64 96a64 64 0 1 1 -128 0 64 64 0 1 1 128 0zm96-256a64 64 0 1 1 0-128 64 64 0 1 1 0 128zm64 96a64 64 0 1 1 -128 0 64 64 0 1 1 128 0zM384 480a64 64 0 1 1 0-128 64 64 0 1 1 0 128z"></path></svg> Partially snow-covered`,
         type: 'is-info',
         hasIcon: true,
         icon: 'info-circle',
