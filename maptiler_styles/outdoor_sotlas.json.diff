@@ -1494,7 +1494,7 @@
 +        "visibility": "visible"
 +      },
 +      "paint": {
-+        "fill-color": "rgba(50, 255, 0, 0.4)",
++        "fill-color": "rgba(124, 58, 237, 1)",
 +        "fill-opacity": {
 +          "stops": [
 +            [
@@ -1503,7 +1503,7 @@
 +            ],
 +            [
 +              12.5,
-+              0.5
++              0.3
 +            ]
 +          ]
 +        },
@@ -1530,16 +1530,16 @@
 +        "visibility": "visible"
 +      },
 +      "paint": {
-+        "line-color": "rgba(50, 150, 0, 1)",
++        "line-color": "rgba(91, 33, 182, 1)",
 +        "line-width": {
 +          "stops": [
 +            [
 +              12,
-+              1
++              1.5
 +            ],
 +            [
 +              16,
-+              2
++              2.5
 +            ]
 +          ]
 +        },
