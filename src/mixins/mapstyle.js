@@ -1,6 +1,6 @@
 import axios from 'axios'
 import api from './api.js'
-import { createSnowDepthLayer } from '../snowdepth.js'
+import { syncSnowCover } from '../snowcover.js'
 
 // One lookup per page load, shared by every component that uses this mixin.
 let detectedCountry = null
@@ -253,18 +253,7 @@ export default {
       }
 
       if (this.mapTypes[this.mapType].snow_depth) {
-        if (this.mapOptions['snow_depth']) {
-          if (!map.getLayer('snowcover')) {
-            // Below the first labels, as on White Risk (before house numbers),
-            // so terrain, water and roads are tinted and text stays readable.
-            const before = ['housenumber', 'summits_names'].find(id => map.getLayer(id))
-            map.addLayer(createSnowDepthLayer(), before)
-          } else {
-            map.setLayoutProperty('snowcover', 'visibility', 'visible')
-          }
-        } else if (map.getLayer('snowcover')) {
-          map.setLayoutProperty('snowcover', 'visibility', 'none')
-        }
+        syncSnowCover(map, this.localMapStyle, !!this.mapOptions.snow_depth)
       }
     },
     patchStringTextField (textField, lang) {

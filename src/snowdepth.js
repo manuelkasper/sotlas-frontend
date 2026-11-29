@@ -32,7 +32,7 @@ const float partialCoverageMin = 0.1;
 const float partialCoverageMax = 0.5;
 const float partialCoverageMinValue = 1.0 / 256.0;
 const float paletteTextureCoordinateOffset = 0.5 / 256.0;
-const float layerOpacity = 0.6;
+const float layerOpacity = 0.8;
 
 in vec2 v_texcoord;
 uniform vec2 u_imageSize;
