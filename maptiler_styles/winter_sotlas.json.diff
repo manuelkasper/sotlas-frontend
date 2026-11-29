@@ -341,7 +341,7 @@
 +      "type": "line",
 +      "source": "e3f0b69a-1a14-4a8c-933a-4c4e134fdaa3",
 +      "source-layer": "az",
-+      "minzoom": 12.0,
++      "minzoom": 14.0,
 +      "layout": {
 +        "visibility": "visible"
 +      },
@@ -350,8 +350,8 @@
 +        "line-width": {
 +          "stops": [
 +            [
-+              12,
-+              1.5
++              14,
++              1
 +            ],
 +            [
 +              16,

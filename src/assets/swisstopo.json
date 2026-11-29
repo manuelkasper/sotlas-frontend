@@ -14451,11 +14451,11 @@
       "source": "az",
       "source-layer": "az",
       "layout": {"visibility": "none"},
-      "minzoom": 12,
+      "minzoom": 14,
       "paint": {
         "line-color": "rgba(91, 33, 182, 1)",
         "line-opacity": {"stops": [[12, 0], [12.5, 0.5]]},
-        "line-width": {"stops": [[12, 1.5], [16, 2.5]]},
+        "line-width": {"stops": [[14, 1], [16, 2.5]]},
         "line-dasharray": [1, 1]
       }
     },

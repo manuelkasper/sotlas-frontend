@@ -8021,7 +8021,7 @@
       "layout": {
         "visibility": "none"
       },
-      "minzoom": 12,
+      "minzoom": 14,
       "paint": {
         "line-color": "rgba(91, 33, 182, 1)",
         "line-opacity": {
@@ -8039,8 +8039,8 @@
         "line-width": {
           "stops": [
             [
-              12,
-              1.5
+              14,
+              1
             ],
             [
               16,
