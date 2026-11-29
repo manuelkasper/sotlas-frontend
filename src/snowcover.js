@@ -23,7 +23,7 @@ function forestHatchImage (pixelRatio) {
   canvas.height = size
   const context = canvas.getContext('2d')
   context.clearRect(0, 0, size, size)
-  context.strokeStyle = 'rgba(22, 78, 24, 0.95)'
+  context.strokeStyle = 'rgba(22, 78, 24, 0.5)'
   context.lineWidth = 0.25 * pixelRatio
   context.beginPath()
   const spacing = 8 * pixelRatio
