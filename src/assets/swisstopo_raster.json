@@ -167,12 +167,11 @@
     {
       "id": "swisstopo",
       "type": "raster",
+      "metadata": {
+        "sotlas-raster-opacity": true
+      },
       "source": "swisstopo",
-      "layout": {"visibility": "visible"},
-      "paint": {
-        "raster-opacity": 0.75,
-        "raster-resampling": "linear"
-      }
+      "layout": {"visibility": "visible"}
     },
     {
       "id": "wildlife_areas",

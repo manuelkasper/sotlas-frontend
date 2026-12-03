@@ -113,12 +113,11 @@
     {
       "id": "caltopo",
       "type": "raster",
+      "metadata": {
+        "sotlas-raster-opacity": true
+      },
       "source": "caltopo",
-      "layout": {"visibility": "visible"},
-      "paint": {
-        "raster-opacity": 0.75,
-        "raster-resampling": "linear"
-      }
+      "layout": {"visibility": "visible"}
     },
     {
       "id": "summits_az",

@@ -103,13 +103,12 @@
     {
       "id": "norkart",
       "type": "raster",
+      "metadata": {
+        "sotlas-raster-opacity": true
+      },
       "source": "norkart",
       "layout": {
         "visibility": "visible"
-      },
-      "paint": {
-        "raster-opacity": 0.75,
-        "raster-resampling": "linear"
       }
     },
     {

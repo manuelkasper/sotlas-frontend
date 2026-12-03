@@ -37,6 +37,20 @@ if (theme !== 'light' && theme !== 'dark') {
   theme = 'auto'
 }
 
+// Kept outside Vuex so style building can read the latest value without
+// recomputing (and reloading) the map style on every slider move.
+let rasterOpacity = 0.75
+
+function clampRasterOpacity (value) {
+  const opacity = Number(value)
+  if (!Number.isFinite(opacity)) return rasterOpacity
+  return Math.min(1, Math.max(0, opacity))
+}
+
+export function getRasterOpacity () {
+  return rasterOpacity
+}
+
 let mapOptions = {
   regions: false,
   contours: true,
@@ -48,7 +62,8 @@ let mapOptions = {
   webcams: false,
   webcamsType: 'daylight',
   terminator: false,
-  alertDays: 7
+  alertDays: 7,
+  rasterOpacity: 0.75
 }
 let mapOptionsSettings = localStorage.getItem('mapOptions')
 if (mapOptionsSettings) {
@@ -59,6 +74,7 @@ if (mapOptionsSettings) {
     }
   } catch (e) {}
 }
+mapOptions.rasterOpacity = rasterOpacity = clampRasterOpacity(mapOptions.rasterOpacity)
 
 const store = createStore({
   state: {
@@ -199,7 +215,11 @@ const store = createStore({
       }
     },
     setMapOption (state, mutation) {
-      state.mapOptions[mutation.option] = mutation.value
+      let value = mutation.value
+      if (mutation.option === 'rasterOpacity') {
+        rasterOpacity = value = clampRasterOpacity(value)
+      }
+      state.mapOptions[mutation.option] = value
       localStorage.setItem('mapOptions', JSON.stringify(state.mapOptions))
     },
     setMapCenter (state, center) {

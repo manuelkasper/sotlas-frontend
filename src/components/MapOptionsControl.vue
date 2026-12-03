@@ -11,7 +11,7 @@
       <button :class="{ 'maplibregl-ctrl-icon': true, 'maplibre-gl-map-options': true }" type="button" title="Map options" @click="openCloseMapOptions" />
     </b-tooltip>
     <div v-if="open" class="map-options-container">
-      <div class="map-option map-type-option">
+      <div class="map-option map-type-option" :class="{ 'has-raster-opacity': mapTypes[mapType].raster }">
         <b-dropdown v-model="mapType" class="map-type-menu" aria-role="list" scrollable max-height="70vh" position="is-bottom-right" mobile-modal @active-change="scrollMapTypeIntoView">
           <template #trigger>
             <b-button class="map-type-trigger">
@@ -37,6 +37,13 @@
             </b-dropdown-item>
           </template>
         </b-dropdown>
+        <div v-if="mapTypes[mapType].raster" class="raster-opacity-option">
+          <div class="raster-opacity-label">
+            <span>Map opacity</span>
+            <span>{{ rasterOpacityPercent }}%</span>
+          </div>
+          <b-slider v-model="rasterOpacityPercent" :min="0" :max="100" :step="5" size="is-small" :tooltip="false" aria-label="Map opacity" />
+        </div>
       </div>
       <div class="map-option">
         <b-field grouped>
@@ -182,6 +189,16 @@ export default {
     },
     mapOptions () {
       return this.$store.state.mapOptions
+    },
+    rasterOpacityPercent: {
+      get () {
+        const value = Number(this.mapOptions.rasterOpacity)
+        if (!Number.isFinite(value)) return 75
+        return Math.round(Math.min(1, Math.max(0, value)) * 100)
+      },
+      set (percent) {
+        this.setMapOption('rasterOpacity', percent / 100)
+      }
     },
     tipCountries () {
       return this.mapTypeGroups.map(group => group.code).filter(Boolean)
@@ -445,6 +462,24 @@ export default {
   color: #b0b0b0;
   height: 1em;
   width: 1em;
+}
+.map-type-option.has-raster-opacity {
+  background-color: #fff;
+}
+.map-type-option.has-raster-opacity :deep(.map-type-trigger) {
+  border-width: 0 0 1px;
+  border-radius: 6px 6px 0 0;
+}
+.raster-opacity-option {
+  padding: 0.35rem 0.6rem 0.2rem;
+}
+.raster-opacity-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.raster-opacity-option :deep(.b-slider) {
+  margin: 0.35rem 0.1rem 0.1rem;
 }
 .map-option {
   margin: 0.3em 0 0.3em 0.5em;

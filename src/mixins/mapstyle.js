@@ -1,6 +1,7 @@
 import axios from 'axios'
 import api from './api.js'
 import { syncSnowCover } from '../snowcover.js'
+import { getRasterOpacity } from '../store.js'
 
 // One lookup per page load, shared by every component that uses this mixin.
 let detectedCountry = null
@@ -131,7 +132,12 @@ export default {
       }
       let style = JSON.parse(JSON.stringify(this.localMapStyle))
 
-      // Show/hide layers according to map options for initial render to save time
+      // Show/hide layers according to map options for initial render to save time.
+      // Raster base maps are tagged sotlas-raster-opacity; their opacity comes
+      // from the saved slider value. Read it outside Vue so dragging the slider
+      // does not rebuild the style. raster-resampling is left unset: "linear"
+      // is the MapLibre default, and only "nearest" (slope classes) differs.
+      const rasterOpacity = getRasterOpacity()
       style.layers.forEach(layer => {
         if (layer.metadata && layer.metadata['sotlas-map-option'] && this.initialMapOptions) {
           if (this.initialMapOptions[layer.metadata['sotlas-map-option']]) {
@@ -139,6 +145,10 @@ export default {
           } else {
             layer.layout.visibility = 'none'
           }
+        }
+        if (layer.metadata && layer.metadata['sotlas-raster-opacity']) {
+          if (!layer.paint) layer.paint = {}
+          layer.paint['raster-opacity'] = rasterOpacity
         }
       })
 
@@ -234,7 +244,9 @@ export default {
         return
       }
 
-      // Show/hide layers according to map options
+      // Show/hide layers according to map options, and apply the shared
+      // opacity to every tagged raster base map.
+      const rasterOpacity = getRasterOpacity()
       map.getStyle().layers.forEach(layer => {
         if (layer.metadata && layer.metadata['sotlas-map-option']) {
           if (this.mapOptions[layer.metadata['sotlas-map-option']]) {
@@ -242,6 +254,9 @@ export default {
           } else {
             map.setLayoutProperty(layer.id, 'visibility', 'none')
           }
+        }
+        if (layer.metadata && layer.metadata['sotlas-raster-opacity']) {
+          map.setPaintProperty(layer.id, 'raster-opacity', rasterOpacity)
         }
       })
 
@@ -419,6 +434,7 @@ export default {
           name: 'basemap.at',
           group: 'Austria',
           groupCode: 'AT',
+          raster: true,
           apiKeys: mapTilerKeys
         },
         // Belgium
@@ -426,6 +442,7 @@ export default {
           name: 'IGN Topo',
           group: 'Belgium',
           groupCode: 'BE',
+          raster: true,
           apiKeys: mapTilerKeys
         },
         // Finland
@@ -433,6 +450,7 @@ export default {
           name: 'MML Topo',
           group: 'Finland',
           groupCode: 'FI',
+          raster: true,
           apiKeys: mmlKeys
         },
         // France
@@ -449,6 +467,7 @@ export default {
           name: 'IGN Scan 25',
           group: 'France',
           groupCode: 'FR',
+          raster: true,
           slope_classes: true,
           apiKeys: mapTilerKeys
         },
@@ -465,6 +484,7 @@ export default {
           name: 'LINZ Topo50',
           group: 'New Zealand',
           groupCode: 'NZ',
+          raster: true,
           apiKeys: linzKeys
         },
         // Norway
@@ -472,6 +492,7 @@ export default {
           name: 'Kartverket.no',
           group: 'Norway',
           groupCode: 'NO',
+          raster: true,
           slope_classes: true,
           apiKeys: mapTilerKeys
         },
@@ -479,6 +500,7 @@ export default {
           name: 'TopoSvalbard',
           group: 'Norway',
           groupCode: 'NO',
+          raster: true,
           apiKeys: mapTilerKeys
         },
         // Spain
@@ -486,6 +508,7 @@ export default {
           name: 'IGN Spain',
           group: 'Spain',
           groupCode: 'ES',
+          raster: true,
           apiKeys: mapTilerKeys
         },
         // Switzerland
@@ -507,6 +530,7 @@ export default {
           name: 'swisstopo (Raster)',
           group: 'Switzerland',
           groupCode: 'CH',
+          raster: true,
           difficulty: true,
           skiing: true,
           snowshoe: true,

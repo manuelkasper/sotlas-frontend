@@ -140,13 +140,12 @@
     {
       "id": "ign_scan25",
       "type": "raster",
+      "metadata": {
+        "sotlas-raster-opacity": true
+      },
       "source": "ign_scan25",
       "layout": {
         "visibility": "visible"
-      },
-      "paint": {
-        "raster-opacity": 0.75,
-        "raster-resampling": "linear"
       }
     },
     {
