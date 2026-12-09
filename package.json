@@ -25,7 +25,7 @@
     "@maptiler/sdk": "^4.2.1",
     "@tmcw/togeojson": "^3.2.0",
     "axios": "^1.21.0",
-    "buefy": "^3.0.8",
+    "buefy": "^3.1.1",
     "bulma": "^1.0.4",
     "cheap-ruler": "^2.5.1",
     "filepond": "^4.30.4",
