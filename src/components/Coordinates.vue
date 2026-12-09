@@ -12,7 +12,9 @@
                 </b-button>
               </template>
 
-              <b-dropdown-item v-for="action in filteredActions" :key="action.name" :has-link="true" aria-role="listitem"><a :href="action.url()" target="_blank">{{ action.name }}</a></b-dropdown-item>
+              <b-dropdown-item v-for="action in countryActions" :key="action.name" :has-link="true" aria-role="listitem"><a :href="action.url()" target="_blank">{{ action.name }}</a></b-dropdown-item>
+              <b-dropdown-item v-if="countryActions.length" separator />
+              <b-dropdown-item v-for="action in otherActions" :key="action.name" :has-link="true" aria-role="listitem"><a :href="action.url()" target="_blank">{{ action.name }}</a></b-dropdown-item>
             </b-dropdown>
           </p>
           <p class="control">
@@ -41,6 +43,7 @@ import Maidenhead from 'maidenhead'
 import axios from 'axios'
 import AltitudeLabel from './AltitudeLabel.vue'
 import proj4 from 'proj4'
+import { covers } from '../mapAreas.js'
 
 export default {
   name: 'Coordinates',
@@ -54,10 +57,14 @@ export default {
     showElevation: Boolean
   },
   computed: {
-    filteredActions () {
-      return this.actions.filter(action => {
-        return (action.url() !== undefined)
-      })
+    availableActions () {
+      return this.actions.filter(action => action.url() !== undefined)
+    },
+    countryActions () {
+      return this.availableActions.filter(action => action.country)
+    },
+    otherActions () {
+      return this.availableActions.filter(action => !action.country)
     },
     maidenhead () {
       let loc = new Maidenhead(this.latitude, this.longitude, 4)
@@ -157,6 +164,12 @@ export default {
     },
     makeAzUrlForType (type) {
       return import.meta.env.VITE_AZ_URL + '/' + this.reference.replace('-', '/') + '.' + type
+    },
+    matchesReference (pattern) {
+      return !!(this.reference && this.reference.match(pattern))
+    },
+    inArea (...ids) {
+      return covers(this.latitude, this.longitude, ...ids)
     }
   },
   data () {
@@ -166,16 +179,18 @@ export default {
       actions: [
         {
           name: 'cartes.gouv.fr',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^F[LKR]*/')) {
+            if (this.matchesReference('^F[LKR]*/') || this.inArea('FR')) {
               return `https://cartes.gouv.fr/explorer-les-cartes/?c=${this.longitude},${this.latitude}&z=15&l=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2$GEOPORTAIL:OGC:WMTS(4;1;1;0),GEOGRAPHICALGRIDSYSTEMS.MAPS$GEOPORTAIL:OGC:WMTS(5;1;1;0),GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN25TOUR$GEOPORTAIL:OGC:WMTS(3;1;1;0)&permalink=yes`
             }
           }
         },
         {
           name: 'IGN',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^(EA[1-9]|ZB2)/')) {
+            if (this.matchesReference('^(EA[1-9]|ZB2)/') || this.inArea('ES')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3857')
               return `https://componentes.cnig.es/api-core/?center=${p[0]},${p[1]}&zoom=16&controls=scale*true&plugins=toc,zoompanel,measurebar,mousesrs&layers=WMTS*https://www.ign.es/wmts/mapa-raster?*MTN*GoogleMapsCompatible*Map*false*image/jpeg*false*false*true&projection=EPSG:3857*m`
             }
@@ -183,40 +198,45 @@ export default {
         },
         {
           name: 'GSI Maps',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^JA[568]*/')) {
+            if (this.matchesReference('^JA[568]*/') || this.inArea('JP')) {
               return `https://maps.gsi.go.jp/#16/${this.latitude}/${this.longitude}/`
             }
           }
         },
         {
           name: 'Norgeskart',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^LA/')) {
+            if (this.matchesReference('^LA/') || this.inArea('NO')) {
               return `https://www.norgeskart.no/#!?project=norgeskart&layers=1004&zoom=12&sok=${this.latitude},${this.longitude}`
             }
           }
         },
         {
           name: 'TopoMap NZ',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^ZL[13789]/')) {
+            if (this.matchesReference('^ZL[13789]/') || this.inArea('NZ')) {
               return `https://www.topomap.co.nz/NZTopoMap?v=2&ll=${this.latitude},${this.longitude}&z=15`
             }
           }
         },
         {
           name: 'CalTopo (NA)',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^[WK]|^VE|^XE')) {
+            if (this.matchesReference('^[WK]|^VE|^XE') || this.inArea('US', 'CA', 'MX', 'PR', 'VI')) {
               return `https://caltopo.com/map.html#ll=${this.latitude},${this.longitude}&z=15&b=t&o=f16a%2Cr&n=1,0.25`
             }
           }
         },
         {
           name: 'Geoportal Bayern',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^(DL/|DM/BM)')) {
+            if (this.matchesReference('^(DL/|DM/BM)') || this.inArea('DE-BY')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:25832')
               return `https://geoportal.bayern.de/bayernatlas/index.html?zoom=12&lang=de&topic=ba&bgLayer=tk&E=${p[0]}&N=${p[1]}&catalogNodes=122`
             }
@@ -224,8 +244,9 @@ export default {
         },
         {
           name: 'maps.rlp.de',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^DM/RP')) {
+            if (this.matchesReference('^DM/RP') || this.inArea('DE-RP')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:25832')
               return `https://maps.rlp.de/?layerIDs=152,3&visibility=true,true&transparency=0,0&center=${p[0]},${p[1]}&zoomlevel=8`
             }
@@ -233,8 +254,9 @@ export default {
         },
         {
           name: 'Karten des BKG',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^D[LM]/')) {
+            if (this.matchesReference('^D[LM]/') || this.inArea('DE')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:25832')
               return `https://sg.geodatenzentrum.de/web_bkg_webmap/applications/bkgmaps/minimal.html?zoom=11&lat=${p[1]}&lon=${p[0]}&layers=B000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFT`
             }
@@ -242,16 +264,18 @@ export default {
         },
         {
           name: 'OS Maps',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^G$|^G[^IJU]+')) {
+            if (this.matchesReference('^G$|^G[^IJU]+') || this.inArea('GB')) {
               return `https://explore.osmaps.com/?lat=${this.latitude}&lon=${this.longitude}&zoom=15&style=Standard&type=2d  `
             }
           }
         },
         {
           name: 'OSNI',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^GI/')) {
+            if (this.matchesReference('^GI/') || this.inArea('GB-NIR')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:29900')
               return `https://maps.spatialni.gov.uk/?marker=${p[0]},${p[1]},29900,g,,g&level=7`
             }
@@ -259,8 +283,9 @@ export default {
         },
         {
           name: 'Geoportail (LX)',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^LX/')) {
+            if (this.matchesReference('^LX/') || this.inArea('LU')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3857')
               return `https://map.geoportail.lu/theme/main?version=3&zoom=16&X=${p[0]}&Y=${p[1]}&lang=fr&rotation=0&layers=206&opacities=1&bgLayer=blank`
             }
@@ -268,8 +293,9 @@ export default {
         },
         {
           name: 'Geoportal (LT)',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^LY/')) {
+            if (this.matchesReference('^LY/') || this.inArea('LT')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3346')
               return `https://www.geoportal.lt/map/#s=3346&x=${p[0]}&y=${p[1]}&l=8&b=default`
             }
@@ -277,16 +303,18 @@ export default {
         },
         {
           name: 'SK Geodesy',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^OM/')) {
+            if (this.matchesReference('^OM/') || this.inArea('SK')) {
               return `https://zbgis.skgeodesy.sk/mkzbgis?bm=zbgis&z=16&c=${this.longitude},${this.latitude}#`
             }
           }
         },
         {
           name: 'NGI',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^ON/')) {
+            if (this.matchesReference('^ON/') || this.inArea('BE')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3812')
               return `https://topomapviewer.ngi.be/?l=en&x=${p[0]}&y=${p[1]}&zoom=9&baseLayer=classic.maps`
             }
@@ -294,16 +322,18 @@ export default {
         },
         {
           name: 'Austrian Map',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^OE/')) {
+            if (this.matchesReference('^OE/') || this.inArea('AT')) {
               return `https://maps.bev.gv.at/#/center/${this.longitude},${this.latitude}/zoom/13`
             }
           }
         },
         {
           name: 'Basemap.at',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^OE/')) {
+            if (this.matchesReference('^OE/') || this.inArea('AT')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3857')
               return `https://stp.wien.gv.at/basemap/#{%22center%22:[${p[0]},${p[1]}],%22zoom%22:16,%22rotation%22:0,%22layers%22:%220100000000%22}`
             }
@@ -311,8 +341,9 @@ export default {
         },
         {
           name: 'Føroyakort',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^OY/')) {
+            if (this.matchesReference('^OY/') || this.inArea('FO')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:5316')
               return `https://kort.foroyakort.fo/kort/?center=${p[0]},${p[1]},5316&level=9`
             }
@@ -320,8 +351,9 @@ export default {
         },
         {
           name: 'Kortasjá',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^TF/')) {
+            if (this.matchesReference('^TF/') || this.inArea('IS')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3057')
               return `https://kortasja.lmi.is/mapview/?application=kortasja&lang=is&center=${p[0]},${p[1]}&zoom=11&layers=219,225,228,286,221 X`
             }
@@ -329,8 +361,9 @@ export default {
         },
         {
           name: 'SIXmaps',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^VK[12]/')) {
+            if (this.matchesReference('^VK[12]/') || this.inArea('AU-NSW')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3857')
               return `https://portal.spatial.nsw.gov.au/portal/apps/webappviewer/index.html?center=${p[0]},${p[1]},102100&level=16`
             }
@@ -338,8 +371,9 @@ export default {
         },
         {
           name: 'MapshareVIC',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^VK3/')) {
+            if (this.matchesReference('^VK3/') || this.inArea('AU-VIC')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3111')
               return `https://mapshare.vic.gov.au/MapshareVic/?layerTheme=5&scale=3000&basemap=bWFwc2NhcGUgY29sb3Vy&center=${p[0]},${p[1]}`
             }
@@ -347,8 +381,9 @@ export default {
         },
         {
           name: 'QTopo',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^VK4/')) {
+            if (this.matchesReference('^VK4/') || this.inArea('AU-QLD')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3857')
               return `https://qtopo.information.qld.gov.au/?center=${p[0]},${p[1]},102100&level=16`
             }
@@ -356,16 +391,18 @@ export default {
         },
         {
           name: 'LocationSA',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^VK5/')) {
+            if (this.matchesReference('^VK5/') || this.inArea('AU-SA')) {
               return `https://location.sa.gov.au/viewer/?map=topographic&x=${this.longitude}&y=${this.latitude}&z=16&uids=&pinx=${this.longitude}&piny=${this.latitude}&pinTitle=&pinText=%%sumCode%%`
             }
           }
         },
         {
           name: 'LGIA',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^YL/')) {
+            if (this.matchesReference('^YL/') || this.inArea('LV')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3059')
               return `https://kartes.lgia.gov.lv/karte/?x=${p[1]}&y=${p[0]}&lx=5565.0&ly=3130.313&l=1,8,9,10,13,14,15,40,51,62,63,64,65,66,67,68,69,70`
             }
@@ -373,8 +410,9 @@ export default {
         },
         {
           name: 'Govmap',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^4X/')) {
+            if (this.matchesReference('^4X/') || this.inArea('IL')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:2039')
               return `https://www.govmap.gov.il/?c=${p[0]},${p[1]}&z=4&b=9`
             }
@@ -382,40 +420,45 @@ export default {
         },
         {
           name: 'Geoportal (HR)',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^9A/')) {
+            if (this.matchesReference('^9A/') || this.inArea('HR')) {
               return `https://geoportal.dgu.hr/#/?lng=${this.longitude}&lat=${this.latitude}&zoom=7`
             }
           }
         },
         {
           name: 'swisstopo',
+          country: true,
           url: () => {
-            if (this.latitude >= 45.7 && this.latitude <= 47.85 && this.longitude >= 5.9 && this.longitude <= 10.9) {
+            if (this.matchesReference('^HB/') || this.inArea('CH')) {
               return `https://map.geo.admin.ch/?swisssearch=${this.latitude},${this.longitude}`
             }
           }
         },
         {
           name: 'TopoSvalbard',
+          country: true,
           url: () => {
-            if (this.latitude >= 74.117 && this.latitude <= 80.948 && this.longitude >= 7.338 && this.longitude <= 33.631) {
+            if (this.matchesReference('^JW/') || this.inArea('SJ')) {
               return `https://toposvalbard.npolar.no/?lat=${this.latitude.toFixed(6)}&long=${this.longitude.toFixed(6)}&zoom=8&layer=map`
             }
           }
         },
         {
           name: 'TopoJanMayen',
+          country: true,
           url: () => {
-            if (this.latitude >= 70.795 && this.latitude <= 71.175 && this.longitude >= -9.253 && this.longitude <= -7.838) {
+            if (this.inArea('SJ-JM')) {
               return `https://topojanmayen.npolar.no/?lat=${this.latitude.toFixed(6)}&long=${this.longitude.toFixed(6)}&zoom=8&layer=map`
             }
           }
         },
         {
           name: 'Min Karta',
+          country: true,
           url: () => {
-            if (this.reference && this.reference.match('^SM/')) {
+            if (this.matchesReference('^SM/') || this.inArea('SE')) {
               let p = this.convertLatLonToGrid(this.latitude, this.longitude, 'EPSG:3006')
               return `https://minkarta.lantmateriet.se/plats/3006/v1.0/?e=${p[0].toFixed(0)}&n=${p[1].toFixed(0)}&z=10`
             }
