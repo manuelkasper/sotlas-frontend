@@ -191,6 +191,23 @@ export default {
 
       return longestPart
     },
+    hasSummitPointsFilter (value) {
+      if (value === null || value === undefined || value === '') {
+        return false
+      }
+      return Number.isFinite(Number(value))
+    },
+    matchesSummitPoints (summit, op, value) {
+      if (!this.hasSummitPointsFilter(value)) {
+        return true
+      }
+      const points = Number(summit && summit.points)
+      if (!Number.isFinite(points)) {
+        return false
+      }
+      const threshold = Number(value)
+      return op === 'lte' ? points <= threshold : points >= threshold
+    },
     allBands () {
       return bands.map(band => {
         return band.band

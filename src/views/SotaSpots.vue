@@ -34,7 +34,8 @@
               {{ continent }}
             </b-dropdown-item>
           </b-dropdown>
-          <b-button class="control" @click="clearFilters" :disabled="spotFilter === '' && selectedBands.length === 0 && selectedModes.length === 0 && selectedContinents.length === 0">Clear</b-button>
+          <PointsFilter class="control" v-model:op="pointsOp" v-model:value="pointsValue" />
+          <b-button class="control" @click="clearFilters" :disabled="spotFilter === '' && selectedBands.length === 0 && selectedModes.length === 0 && selectedContinents.length === 0 && !hasSummitPointsFilter(pointsValue)">Clear</b-button>
           <b-button class="control" :class="unmuted ? 'unmuted' : ''" icon-pack="fas" :icon-right="unmuted ? 'volume' : 'volume-mute'" @click="unmuted = !unmuted" title="Play sound on new spot"></b-button>
         </b-field>
       </div>
@@ -54,6 +55,7 @@
 import utils from '../mixins/utils.js'
 import prefs from '../mixins/prefs.js'
 import FilterInput from '../components/FilterInput.vue'
+import PointsFilter from '../components/PointsFilter.vue'
 import SpotsList from '../components/SpotsList.vue'
 import LiveFeedIndicator from '../components/LiveFeedIndicator.vue'
 import EventBus from '../event-bus'
@@ -62,12 +64,12 @@ import sotaMp3 from '../assets/sota.mp3'
 export default {
   name: 'SotaSpots',
   components: {
-    FilterInput, SpotsList, LiveFeedIndicator
+    FilterInput, PointsFilter, SpotsList, LiveFeedIndicator
   },
   mixins: [utils, prefs],
   prefs: {
     key: 'spotsPrefs',
-    props: ['spotFilter', 'selectedBands', 'selectedModes', 'selectedContinents', 'unmuted']
+    props: ['spotFilter', 'selectedBands', 'selectedModes', 'selectedContinents', 'pointsOp', 'pointsValue', 'unmuted']
   },
   mounted () {
     EventBus.on('sotaSpot', this.receiveSotaSpot)
@@ -81,6 +83,8 @@ export default {
       this.selectedBands = []
       this.selectedModes = []
       this.selectedContinents = []
+      this.pointsOp = 'gte'
+      this.pointsValue = null
     },
     receiveSotaSpot (spot) {
       if (this.unmuted && !this.soundedSpotIds.has(spot.id) && this.filterSpot(spot)) {
@@ -111,6 +115,9 @@ export default {
       if (this.selectedContinents.length > 0 && !this.selectedContinents.includes(spot.summit.continent)) {
         return false
       }
+      if (!this.matchesSummitPoints(spot.summit, this.pointsOp, this.pointsValue)) {
+        return false
+      }
 
       if (this.spotFilter === '') {
         return true
@@ -123,7 +130,7 @@ export default {
   },
   computed: {
     filteredSpots () {
-      if (this.spotFilter === '' && this.selectedModes.length === 0 && this.selectedBands.length === 0 && this.selectedContinents.length === 0) {
+      if (this.spotFilter === '' && this.selectedModes.length === 0 && this.selectedBands.length === 0 && this.selectedContinents.length === 0 && !this.hasSummitPointsFilter(this.pointsValue)) {
         return this.$store.state.spots
       } else {
         try {
@@ -155,6 +162,8 @@ export default {
       selectedBands: [],
       selectedModes: [],
       selectedContinents: [],
+      pointsOp: 'gte',
+      pointsValue: null,
       soundedSpotIds: new Set(),
       unmuted: false
     }

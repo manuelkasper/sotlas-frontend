@@ -43,7 +43,8 @@
                 {{ continent }}
               </b-dropdown-item>
             </b-dropdown>
-            <b-button class="control" @click="clearFilters" :disabled="alertFilter === '' && selectedModes.length === 0 && selectedContinents.length === 0">Clear</b-button>
+            <PointsFilter class="control" v-model:op="pointsOp" v-model:value="pointsValue" />
+            <b-button class="control" @click="clearFilters" :disabled="alertFilter === '' && selectedModes.length === 0 && selectedContinents.length === 0 && !hasSummitPointsFilter(pointsValue)">Clear</b-button>
             <b-switch class="control" v-model="showOld">Show old</b-switch>
           </b-field>
 
@@ -59,6 +60,7 @@ import utils from '../mixins/utils.js'
 import prefs from '../mixins/prefs.js'
 import PageLayout from '../components/PageLayout.vue'
 import FilterInput from '../components/FilterInput.vue'
+import PointsFilter from '../components/PointsFilter.vue'
 import AlertsList from '../components/AlertsList.vue'
 import nowticker from '../mixins/nowticker.js'
 import moment from 'moment'
@@ -66,12 +68,12 @@ import moment from 'moment'
 export default {
   name: 'Alerts',
   components: {
-    PageLayout, FilterInput, AlertsList
+    PageLayout, FilterInput, PointsFilter, AlertsList
   },
   mixins: [utils, prefs, nowticker],
   prefs: {
     key: 'alertsPrefs',
-    props: ['alertFilter', 'selectedModes', 'selectedContinents', 'showOld']
+    props: ['alertFilter', 'selectedModes', 'selectedContinents', 'pointsOp', 'pointsValue', 'showOld']
   },
   mounted () {
     document.title = 'Alerts - SOTLAS'
@@ -89,6 +91,9 @@ export default {
             return false
           }
           if (this.selectedContinents.length > 0 && !this.selectedContinents.includes(alert.summit.continent)) {
+            return false
+          }
+          if (!this.matchesSummitPoints(alert.summit, this.pointsOp, this.pointsValue)) {
             return false
           }
 
@@ -120,6 +125,10 @@ export default {
       if (this.selectedContinents.length > 0) {
         params.append('continents', this.selectedContinents.join(','))
       }
+      if (this.hasSummitPointsFilter(this.pointsValue)) {
+        params.append('points', String(this.pointsValue))
+        params.append('pointsOp', this.pointsOp === 'lte' ? 'lte' : 'gte')
+      }
       
       const queryString = params.toString()
       return queryString ? `${baseUrl}?${queryString}` : baseUrl
@@ -130,6 +139,8 @@ export default {
       this.alertFilter = ''
       this.selectedModes = []
       this.selectedContinents = []
+      this.pointsOp = 'gte'
+      this.pointsValue = null
     }
   },
   data () {
@@ -137,6 +148,8 @@ export default {
       alertFilter: '',
       selectedModes: [],
       selectedContinents: [],
+      pointsOp: 'gte',
+      pointsValue: null,
       showOld: false
     }
   }
