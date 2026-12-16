@@ -1,5 +1,5 @@
 <template>
-  <b-dropdown class="points-filter" :class="{ 'has-value': active }" aria-role="dialog">
+  <b-dropdown ref="dropdown" class="points-filter" :class="{ 'has-value': active }" aria-role="dialog">
     <template #trigger>
       <b-button icon-right="angle-down" :title="summary" :aria-label="active ? summary : 'Filter by summit points'">
         <span v-if="!active">Points</span>
@@ -90,15 +90,23 @@ export default {
   },
   methods: {
     setOp (op) {
-      if (op !== this.op) {
-        this.$emit('update:op', op)
-      }
+      if (op === this.op) return
+      this.$emit('update:op', op)
+      // Switching at least/at most only changes the list once a value is chosen.
+      if (this.active) this.closeIfModal()
     },
     togglePoint (point) {
       this.$emit('update:value', this.numericValue === point ? null : point)
+      this.closeIfModal()
     },
     clear () {
       this.$emit('update:value', null)
+      this.closeIfModal()
+    },
+    closeIfModal () {
+      // Below the desktop breakpoint Buefy shows this dropdown as a modal.
+      if (this.$mq.desktop) return
+      if (this.$refs.dropdown) this.$refs.dropdown.isActive = false
     },
     isIncluded (point) {
       if (!this.active) {
