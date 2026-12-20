@@ -1,0 +1,9566 @@
+{
+  "version": 8,
+  "name": "MapTiler Winter",
+  "sources": {
+    "outdoor": {
+      "url": "https://api.maptiler.com/tiles/outdoor/tiles.json?key={maptilerkey}",
+      "type": "vector"
+    },
+    "maptiler_planet": {
+      "url": "https://api.maptiler.com/tiles/v3/tiles.json?key={maptilerkey}",
+      "type": "vector"
+    },
+    "mapterhorn": {
+      "type": "raster-dem",
+      "url": "https://tiles.mapterhorn.com/tilejson.json"
+    },
+    "contours": {
+      "type": "vector",
+      "tiles": [],
+      "maxzoom": 17
+    },
+    "maptiler_contours": {
+      "url": "https://api.maptiler.com/tiles/contours/tiles.json?key={maptilerkey}",
+      "type": "vector"
+    },
+    "summits": {
+      "url": "https://api.maptiler.com/tiles/d6ccc3ec-a677-4fcd-a211-2f2da36965cb/tiles.json?key={maptilerkey}",
+      "type": "vector"
+    },
+    "summits_inactive": {
+      "url": "https://api.maptiler.com/tiles/ac4e1bc3-fbfb-4830-8279-675cc18f86f0/tiles.json?key={maptilerkey}",
+      "type": "vector"
+    },
+    "regions": {
+      "url": "https://api.maptiler.com/tiles/2d324268-fe52-4875-96ca-bc5692fc1225/tiles.json?key={maptilerkey}",
+      "type": "vector"
+    },
+    "az": {
+      "url": "https://api.maptiler.com/tiles/e3f0b69a-1a14-4a8c-933a-4c4e134fdaa3/tiles.json?key={maptilerkey}",
+      "type": "vector"
+    }
+  },
+  "layers": [
+    {
+      "id": "Background",
+      "type": "background",
+      "minzoom": 0.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "background-color": {
+          "stops": [
+            [
+              5,
+              "hsl(192, 29%, 97%)"
+            ],
+            [
+              14,
+              "hsl(180, 48%, 95%)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "Scrub",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "globallandcover",
+      "maxzoom": 9.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(180, 60%, 94%)",
+        "fill-opacity": 1
+      },
+      "filter": [
+        "==",
+        "class",
+        "scrub"
+      ]
+    },
+    {
+      "id": "Forest",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "globallandcover",
+      "minzoom": 0.0,
+      "maxzoom": 9.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(180, 20%, 66%)",
+        "fill-opacity": {
+          "stops": [
+            [
+              0,
+              0.1
+            ],
+            [
+              6,
+              0.15
+            ],
+            [
+              10,
+              0.2
+            ]
+          ]
+        }
+      },
+      "filter": [
+        "==",
+        "class",
+        "forest"
+      ]
+    },
+    {
+      "id": "Glacier",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landcover",
+      "minzoom": 0.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(180, 100%, 94%)",
+        "fill-opacity": {
+          "stops": [
+            [
+              9,
+              0.55
+            ],
+            [
+              16,
+              0.25
+            ]
+          ]
+        },
+        "fill-antialias": false
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "ice"
+      ]
+    },
+    {
+      "id": "Sand",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landcover",
+      "minzoom": 9.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsla(156, 89%, 79%, 0.57)",
+        "fill-opacity": 0.3
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "sand"
+      ]
+    },
+    {
+      "id": "Wood",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landcover",
+      "minzoom": 9.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(180, 23%, 71%)",
+        "fill-opacity": 0.3
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "wood"
+      ]
+    },
+    {
+      "id": "Grass",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landcover",
+      "minzoom": 0.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(185, 49%, 90%)",
+        "fill-opacity": {
+          "stops": [
+            [
+              0,
+              1
+            ],
+            [
+              9,
+              0.3
+            ]
+          ]
+        }
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "grass"
+      ]
+    },
+    {
+      "id": "Residential",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landuse",
+      "maxzoom": 18.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": {
+          "stops": [
+            [
+              1,
+              "hsl(0, 100%, 100%)"
+            ],
+            [
+              12,
+              "hsla(0, 100%, 100%, 0.75)"
+            ],
+            [
+              16,
+              "hsla(0, 100%, 100%, 0.5)"
+            ],
+            [
+              18,
+              "hsla(0, 100%, 100%, 0.15)"
+            ]
+          ]
+        },
+        "fill-opacity": 1
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "in",
+          "class",
+          "residential",
+          "suburb",
+          "neighbourhood"
+        ]
+      ]
+    },
+    {
+      "id": "Other",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landuse",
+      "minzoom": 10.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(0, 0%, 88%)",
+        "fill-opacity": 0.5
+      },
+      "metadata": {},
+      "filter": [
+        "in",
+        "class",
+        "commercial",
+        "industrial",
+        "retail",
+        "stadium"
+      ]
+    },
+    {
+      "id": "Cemetery",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landuse",
+      "minzoom": 10.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(180, 22%, 77%)",
+        "fill-opacity": 0.5
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "cemetery"
+      ]
+    },
+    {
+      "id": "Hospital",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landuse",
+      "minzoom": 10.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(259, 50%, 91%)",
+        "fill-opacity": 0.5
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "hospital"
+      ]
+    },
+    {
+      "id": "Stadium",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landuse",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(174, 46%, 89%)",
+        "fill-opacity": 1
+      },
+      "filter": [
+        "in",
+        "class",
+        "pitch",
+        "playground",
+        "stadium"
+      ]
+    },
+    {
+      "id": "Park outline",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "park",
+      "minzoom": 8.0,
+      "maxzoom": 14.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(182, 31%, 48%)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1,
+          10,
+          1.5,
+          12,
+          3
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0,
+          11,
+          0.2,
+          12,
+          0.3,
+          14,
+          0
+        ]
+      },
+      "filter": [
+        "==",
+        "$type",
+        "Polygon"
+      ]
+    },
+    {
+      "id": "Contour index",
+      "type": "line",
+      "source": "contours",
+      "source-layer": "contours",
+      "minzoom": 10.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(213, 39%, 44%)",
+        "line-width": {
+          "stops": [
+            [
+              10,
+              0.8
+            ],
+            [
+              14,
+              1.3
+            ]
+          ]
+        },
+        "line-opacity": {
+          "stops": [
+            [
+              10,
+              0.3
+            ],
+            [
+              14,
+              0.25
+            ]
+          ]
+        }
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "level"
+        ],
+        1
+      ]
+    },
+    {
+      "id": "Contour",
+      "type": "line",
+      "source": "contours",
+      "source-layer": "contours",
+      "minzoom": 11.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(212, 39%, 49%)",
+        "line-width": 0.8,
+        "line-opacity": {
+          "stops": [
+            [
+              10,
+              0.2
+            ],
+            [
+              14,
+              0.2
+            ]
+          ]
+        }
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "level"
+        ],
+        0
+      ]
+    },
+    {
+      "id": "Cliff line",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "mountain_peak",
+      "minzoom": 13.0,
+      "paint": {
+        "line-color": "hsl(213, 10%, 62%)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.5,
+          22,
+          4
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          17,
+          0.8
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "LineString"
+      ]
+    },
+    {
+      "id": "Cliff",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "mountain_peak",
+      "minzoom": 13.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(213, 10%, 62%)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          2,
+          22,
+          10
+        ],
+        "line-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          1.2,
+          22,
+          5
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.3,
+          17,
+          0.6
+        ],
+        "line-dasharray": [
+          0.2,
+          1
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "LineString"
+      ]
+    },
+    {
+      "id": "Glacier cover",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "landcover",
+      "minzoom": 0.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(180, 100%, 94%)",
+        "fill-opacity": 1,
+        "fill-antialias": false
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "==",
+        "class",
+        "ice"
+      ]
+    },
+    {
+      "id": "Hillshade",
+      "type": "hillshade",
+      "source": "mapterhorn",
+      "minzoom": 3.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "hillshade-accent-color": "hsl(205, 73%, 94%)",
+        "hillshade-exaggeration": {
+          "stops": [
+            [
+              3,
+              0.3
+            ],
+            [
+              6,
+              0.25
+            ],
+            [
+              9,
+              0.25
+            ],
+            [
+              12,
+              0.55
+            ],
+            [
+              16,
+              0.45
+            ]
+          ]
+        },
+        "hillshade-shadow-color": "hsl(227, 31%, 41%)",
+        "hillshade-highlight-color": "hsl(183, 52%, 78%)"
+      },
+      "metadata": {
+        "sotlas-map-option": "hillshading"
+      }
+    },
+    {
+      "id": "Contour labels",
+      "type": "symbol",
+      "source": "contours",
+      "source-layer": "contours",
+      "layout": {
+        "text-font": [
+          "Roboto Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "base": 1,
+          "stops": [
+            [
+              15,
+              9.5
+            ],
+            [
+              20,
+              12
+            ]
+          ]
+        },
+        "text-field": "{ele}",
+        "visibility": "visible",
+        "text-padding": 10,
+        "symbol-placement": "line",
+        "symbol-avoid-edges": true,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-rotation-alignment": "map"
+      },
+      "paint": {
+        "text-color": "hsl(213, 41%, 49%)",
+        "text-halo-blur": 1,
+        "text-halo-color": "hsl(57, 100%, 96%)",
+        "text-halo-width": 0.5
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          ">",
+          [
+            "get",
+            "ele"
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "id": "Glacier contour index",
+      "type": "line",
+      "source": "maptiler_contours",
+      "source-layer": "contour",
+      "minzoom": 10.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(183, 100%, 40%)",
+        "line-width": {
+          "stops": [
+            [
+              10,
+              0.8
+            ],
+            [
+              14,
+              1.3
+            ]
+          ]
+        },
+        "line-opacity": {
+          "stops": [
+            [
+              10,
+              0.3
+            ],
+            [
+              14,
+              0.25
+            ]
+          ]
+        }
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "nth_line",
+          5,
+          10
+        ],
+        [
+          "==",
+          "glacier",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "Glacier contour",
+      "type": "line",
+      "source": "maptiler_contours",
+      "source-layer": "contour",
+      "minzoom": 11.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(183, 100%, 40%)",
+        "line-width": 0.8,
+        "line-opacity": {
+          "stops": [
+            [
+              10,
+              0.2
+            ],
+            [
+              14,
+              0.2
+            ]
+          ]
+        }
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "all",
+        [
+          "!in",
+          "nth_line",
+          5,
+          10
+        ],
+        [
+          "==",
+          "glacier",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "Glacier contour labels",
+      "type": "symbol",
+      "source": "maptiler_contours",
+      "source-layer": "contour",
+      "layout": {
+        "text-font": [
+          "Roboto Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "base": 1,
+          "stops": [
+            [
+              15,
+              9.5
+            ],
+            [
+              20,
+              12
+            ]
+          ]
+        },
+        "text-field": "{height}",
+        "visibility": "visible",
+        "text-padding": 10,
+        "symbol-placement": "line",
+        "symbol-avoid-edges": true,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-rotation-alignment": "map"
+      },
+      "paint": {
+        "text-color": "hsl(189,88%,41%)",
+        "text-halo-blur": 1,
+        "text-halo-color": "hsl(57, 100%, 96%)",
+        "text-halo-width": 0.5
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "nth_line",
+          10,
+          5
+        ],
+        [
+          ">",
+          "height",
+          0
+        ],
+        [
+          "has",
+          "glacier"
+        ]
+      ]
+    },
+    {
+      "id": "River tunnel",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "waterway",
+      "minzoom": 3.0,
+      "layout": {
+        "line-cap": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": {
+          "stops": [
+            [
+              6,
+              "hsla(207, 45%, 63%, 0.62)"
+            ],
+            [
+              14,
+              "hsl(193, 52%, 73%)"
+            ]
+          ]
+        },
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.5,
+          4,
+          1,
+          13,
+          1.25,
+          24,
+          4
+        ],
+        "line-dasharray": [
+          2,
+          4
+        ]
+      },
+      "filter": [
+        "==",
+        "brunnel",
+        "tunnel"
+      ]
+    },
+    {
+      "id": "River",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "waterway",
+      "minzoom": 3.0,
+      "layout": {
+        "line-cap": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": {
+          "stops": [
+            [
+              6,
+              "hsl(206, 78%, 80%)"
+            ],
+            [
+              14,
+              "hsl(193, 52%, 73%)"
+            ]
+          ]
+        },
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.5,
+          4,
+          1,
+          13,
+          1.25,
+          24,
+          4
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "!=",
+        "brunnel",
+        "tunnel"
+      ]
+    },
+    {
+      "id": "Water",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "water",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": {
+          "stops": [
+            [
+              6,
+              "hsl(195, 65%, 81%)"
+            ],
+            [
+              14,
+              "hsl(193, 52%, 73%)"
+            ]
+          ]
+        },
+        "fill-opacity": [
+          "match",
+          [
+            "get",
+            "intermittent"
+          ],
+          1,
+          0.85,
+          1
+        ]
+      },
+      "metadata": {}
+    },
+    {
+      "id": "Aeroway",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "aeroway",
+      "minzoom": 11.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(175, 29%, 92%)",
+        "fill-opacity": 1
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "$type",
+        "Polygon"
+      ]
+    },
+    {
+      "id": "Runway",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "aeroway",
+      "minzoom": 11.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(180, 13%, 78%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              3
+            ],
+            [
+              20,
+              16
+            ]
+          ]
+        }
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "class",
+          "runway"
+        ]
+      ]
+    },
+    {
+      "id": "Taxiway",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "aeroway",
+      "minzoom": 11.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 83%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              11,
+              0.5
+            ],
+            [
+              20,
+              6
+            ]
+          ]
+        }
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "class",
+          "taxiway"
+        ]
+      ]
+    },
+    {
+      "id": "Ferry",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 6.0,
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(217, 49%, 69%)",
+        "line-width": {
+          "stops": [
+            [
+              10,
+              0.5
+            ],
+            [
+              14,
+              1.1
+            ]
+          ]
+        },
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          9,
+          1
+        ],
+        "line-dasharray": [
+          2,
+          2
+        ]
+      },
+      "filter": [
+        "==",
+        "class",
+        "ferry"
+      ]
+    },
+    {
+      "id": "Tunnel path",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 13.0,
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsla(0, 0%, 76%,0.4)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              14,
+              0.5
+            ],
+            [
+              16,
+              1.3
+            ],
+            [
+              20,
+              2
+            ]
+          ]
+        },
+        "line-dasharray": [
+          2,
+          2
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "path",
+          "pedestrian",
+          "track"
+        ],
+        [
+          "in",
+          "brunnel",
+          "tunnel"
+        ]
+      ]
+    },
+    {
+      "id": "Tunnel",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 5.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsla(0, 0%, 76%,0.4)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            0.5,
+            0
+          ],
+          7,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            1,
+            0
+          ],
+          9,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            2,
+            0
+          ],
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            5,
+            [
+              "primary",
+              "trunk",
+              "secondary",
+              "tertiary"
+            ],
+            3,
+            0.5
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            10,
+            [
+              "primary",
+              "trunk",
+              "secondary",
+              "tertiary"
+            ],
+            4,
+            3
+          ],
+          18,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            16,
+            [
+              "primary",
+              "trunk",
+              "secondary",
+              "tertiary"
+            ],
+            10,
+            5
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            17,
+            [
+              "primary",
+              "trunk",
+              "secondary",
+              "tertiary"
+            ],
+            11,
+            8
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "motorway",
+            18,
+            [
+              "primary",
+              "trunk",
+              "secondary",
+              "tertiary"
+            ],
+            12,
+            [
+              "minor",
+              "service",
+              "track",
+              "pier",
+              "raceway"
+            ],
+            11,
+            9
+          ]
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "in",
+          "class",
+          "motorway",
+          "primary",
+          "trunk",
+          "secondary",
+          "tertiary",
+          "minor",
+          "service",
+          "pier",
+          "raceway"
+        ]
+      ]
+    },
+    {
+      "id": "Railway tunnel",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": {
+          "stops": [
+            [
+              8,
+              "hsl(0, 0%, 50%)"
+            ],
+            [
+              12,
+              "hsl(0, 0%, 61%)"
+            ],
+            [
+              14,
+              "hsl(0, 0%, 40%)"
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              14,
+              0.4
+            ],
+            [
+              15,
+              0.75
+            ],
+            [
+              20,
+              2
+            ]
+          ]
+        },
+        "line-opacity": 0.5
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "in",
+          "class",
+          "rail"
+        ]
+      ]
+    },
+    {
+      "id": "Railway tunnel hatching",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": {
+          "stops": [
+            [
+              8,
+              "hsl(0, 0%, 50%)"
+            ],
+            [
+              12,
+              "hsl(0, 0%, 61%)"
+            ],
+            [
+              14,
+              "hsl(0, 0%, 40%)"
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              14.5,
+              0
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              20,
+              8
+            ]
+          ]
+        },
+        "line-opacity": 0.5,
+        "line-dasharray": [
+          0.2,
+          8
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "class",
+          "rail"
+        ]
+      ]
+    },
+    {
+      "id": "Bridge",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(0, 0%, 95%)",
+        "fill-opacity": 0.5,
+        "fill-antialias": true,
+        "fill-outline-color": "hsl(0, 0%, 95%)"
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ]
+      ]
+    },
+    {
+      "id": "Pier",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(120, 4%, 95%)",
+        "fill-antialias": true
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "==",
+          "class",
+          "pier"
+        ]
+      ]
+    },
+    {
+      "id": "Minor road",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 5.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 76%)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.5,
+          16,
+          3,
+          18,
+          5,
+          20,
+          8,
+          22,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "minor",
+              "service",
+              "pier",
+              "raceway"
+            ],
+            11,
+            9
+          ]
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "!in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "in",
+          "class",
+          "minor",
+          "service",
+          "pier"
+        ]
+      ]
+    },
+    {
+      "id": "Major road",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 5.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 73%)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0,
+          14,
+          3,
+          16,
+          4,
+          18,
+          5,
+          20,
+          11,
+          22,
+          12
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "!in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "in",
+          "class",
+          "primary",
+          "trunk",
+          "secondary",
+          "tertiary"
+        ]
+      ]
+    },
+    {
+      "id": "Highway",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 5.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 83%)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.5,
+          7,
+          1,
+          9,
+          2,
+          14,
+          5,
+          16,
+          10,
+          18,
+          16,
+          20,
+          17,
+          22,
+          18
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "!in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "class",
+          "motorway"
+        ]
+      ]
+    },
+    {
+      "id": "Steps",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 15.0,
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(24, 4%, 60%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          15,
+          3,
+          20,
+          8
+        ],
+        "line-dasharray": [
+          0.5,
+          1
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "class",
+          "path"
+        ],
+        [
+          "!=",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "subclass",
+          "steps"
+        ]
+      ]
+    },
+    {
+      "id": "Track",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 12.0,
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(24, 3%, 72%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          16,
+          1,
+          20,
+          2
+        ],
+        "line-dasharray": [
+          5,
+          2
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "class",
+          "track"
+        ],
+        [
+          "!=",
+          "brunnel",
+          "tunnel"
+        ]
+      ]
+    },
+    {
+      "id": "Path",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 12.0,
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(24, 3%, 72%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          16,
+          1,
+          20,
+          2
+        ],
+        "line-dasharray": [
+          5,
+          2
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "class",
+          "path"
+        ],
+        [
+          "!=",
+          "subclass",
+          "steps"
+        ],
+        [
+          "!=",
+          "surface",
+          "paved"
+        ],
+        [
+          "!=",
+          "brunnel",
+          "tunnel"
+        ]
+      ]
+    },
+    {
+      "id": "Pedestrian outline",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 13.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-blur": 2,
+        "line-color": "hsl(0, 0%, 76%)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          16,
+          3,
+          18,
+          5
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "path",
+          "pedestrian"
+        ],
+        [
+          "!in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "surface",
+          "paved"
+        ]
+      ]
+    },
+    {
+      "id": "Pedestrian",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 13.0,
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(24, 0%, 100%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              13,
+              0.5
+            ],
+            [
+              16,
+              1.3
+            ],
+            [
+              20,
+              2
+            ]
+          ]
+        },
+        "line-dasharray": [
+          1,
+          1
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "path",
+          "pedestrian"
+        ],
+        [
+          "!in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "surface",
+          "paved"
+        ]
+      ]
+    },
+    {
+      "id": "Minor railway",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0,0%,73%)",
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              14,
+              0.4
+            ],
+            [
+              15,
+              0.75
+            ],
+            [
+              20,
+              2
+            ]
+          ]
+        }
+      },
+      "metadata": {},
+      "filter": [
+        "in",
+        "subclass",
+        "tram",
+        "light_rail"
+      ]
+    },
+    {
+      "id": "Minor railway hatching",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0,0%,73%)",
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              14.5,
+              0
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              20,
+              6
+            ]
+          ]
+        },
+        "line-dasharray": [
+          0.2,
+          4
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "in",
+        "subclass",
+        "tram",
+        "light_rail"
+      ]
+    },
+    {
+      "id": "Major railway",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": {
+          "stops": [
+            [
+              8,
+              "hsl(0, 0%, 50%)"
+            ],
+            [
+              12,
+              "hsl(0, 0%, 61%)"
+            ],
+            [
+              14,
+              "hsl(0, 0%, 40%)"
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              14,
+              0.4
+            ],
+            [
+              15,
+              0.75
+            ],
+            [
+              20,
+              2
+            ]
+          ]
+        },
+        "line-opacity": [
+          "match",
+          [
+            "get",
+            "service"
+          ],
+          "yard",
+          0.5,
+          1
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "!in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "class",
+          "rail"
+        ]
+      ]
+    },
+    {
+      "id": "Major railway hatching",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": {
+          "stops": [
+            [
+              8,
+              "hsl(0, 0%, 50%)"
+            ],
+            [
+              12,
+              "hsl(0, 0%, 61%)"
+            ],
+            [
+              14,
+              "hsl(0, 0%, 40%)"
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              14.5,
+              0
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              20,
+              8
+            ]
+          ]
+        },
+        "line-opacity": [
+          "match",
+          [
+            "get",
+            "service"
+          ],
+          "yard",
+          0.5,
+          1
+        ],
+        "line-dasharray": [
+          0.2,
+          9
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "!in",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "class",
+          "rail"
+        ]
+      ]
+    },
+    {
+      "id": "Building",
+      "type": "fill",
+      "source": "maptiler_planet",
+      "source-layer": "building",
+      "minzoom": 13.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": {
+          "stops": [
+            [
+              13,
+              "hsl(180, 36%, 82%)"
+            ],
+            [
+              18,
+              "hsl(180, 9%, 49%)"
+            ]
+          ]
+        },
+        "fill-antialias": true,
+        "fill-outline-color": {
+          "stops": [
+            [
+              13,
+              "hsl(184, 64%, 79%)"
+            ],
+            [
+              18,
+              "hsl(182, 100%, 50%)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "Snowpark area",
+      "type": "fill",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 13.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsla(277, 59%, 56%, 0.25)"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "in",
+          "class",
+          "snow_park",
+          "snowpark"
+        ]
+      ]
+    },
+    {
+      "id": "Advanced slope area",
+      "type": "fill",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 13.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsla(0, 0%, 4%, 0.25)"
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "difficulty",
+          "advanced",
+          "expert"
+        ],
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ]
+      ]
+    },
+    {
+      "id": "Intermediate slope area",
+      "type": "fill",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 13.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsla(0, 63%, 54%, 0.25)"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "intermediate"
+        ],
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ]
+      ]
+    },
+    {
+      "id": "Easy slope area",
+      "type": "fill",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 13.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsla(209, 64%, 49%, 0.25)"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "easy"
+        ],
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ]
+      ]
+    },
+    {
+      "id": "Novice slope area",
+      "type": "fill",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 13.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsla(111, 81%, 39%, 0.25)"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "novice"
+        ],
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ]
+      ]
+    },
+    {
+      "id": "Slope outline",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              2
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(0, 100%, 100%)",
+        "line-width": {
+          "stops": [
+            [
+              10,
+              2
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              22,
+              8
+            ]
+          ]
+        },
+        "line-opacity": 0.5
+      },
+      "filter": [
+        "in",
+        "class",
+        "downhill",
+        "hike",
+        "nordic",
+        "sled"
+      ]
+    },
+    {
+      "id": "Advanced slope",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(0, 0%, 3%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.75,
+          14,
+          2,
+          22,
+          6
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "difficulty",
+          "advanced",
+          "expert"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Intermediate slope",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(0, 63%, 54%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.75,
+          14,
+          2,
+          22,
+          6
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "intermediate"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Easy slope",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(209, 64%, 49%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.75,
+          14,
+          2,
+          22,
+          6
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "easy"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Novice slope",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(111, 81%, 39%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.75,
+          14,
+          2,
+          22,
+          6
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "novice"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Freeride",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "miter",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(240, 12%, 58%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.2,
+          14,
+          1,
+          22,
+          5
+        ],
+        "line-opacity": 1,
+        "line-dasharray": [
+          1,
+          1.5
+        ]
+      },
+      "filter": [
+        "==",
+        "difficulty",
+        "freeride"
+      ]
+    },
+    {
+      "id": "Ski tour outline",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 16.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "miter",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(242, 0%, 100%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          2,
+          14,
+          4,
+          22,
+          8
+        ],
+        "line-opacity": 0.5
+      },
+      "filter": [
+        "==",
+        "class",
+        "skitour"
+      ]
+    },
+    {
+      "id": "Ski tour",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 8.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "miter",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(243, 53%, 80%)",
+        "line-width": {
+          "stops": [
+            [
+              10,
+              0.2
+            ],
+            [
+              14,
+              2
+            ],
+            [
+              22,
+              6
+            ]
+          ]
+        },
+        "line-dasharray": [
+          1,
+          0
+        ]
+      },
+      "filter": [
+        "in",
+        "class",
+        "hike",
+        "skitour"
+      ]
+    },
+    {
+      "id": "Sled",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(291, 75%, 67%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.2,
+          14,
+          1,
+          22,
+          5
+        ],
+        "line-dasharray": [
+          1,
+          1.5
+        ]
+      },
+      "filter": [
+        "==",
+        "class",
+        "sled"
+      ]
+    },
+    {
+      "id": "Snowpark",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 10.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(277, 59%, 56%)",
+        "line-width": {
+          "stops": [
+            [
+              10,
+              0.2
+            ],
+            [
+              14,
+              2
+            ],
+            [
+              22,
+              6
+            ]
+          ]
+        }
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "$type",
+          "LineString",
+          "Point",
+          "Polygon"
+        ],
+        [
+          "in",
+          "class",
+          "snow_park",
+          "snowpark"
+        ]
+      ]
+    },
+    {
+      "id": "Nordic trail",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-blur": {
+          "stops": [
+            [
+              11,
+              1
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        "line-color": "hsl(183, 78%, 60%)",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.75,
+          14,
+          2,
+          22,
+          6
+        ]
+      },
+      "filter": [
+        "==",
+        "class",
+        "nordic"
+      ]
+    },
+    {
+      "id": "Ski lift outline",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 96%)",
+        "line-width": {
+          "stops": [
+            [
+              14,
+              2
+            ],
+            [
+              18,
+              5
+            ]
+          ]
+        }
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "aerialway"
+        ],
+        [
+          "in",
+          "subclass",
+          "drag_lift",
+          "j-bar",
+          "mixed_lift",
+          "platter",
+          "t-bar"
+        ]
+      ]
+    },
+    {
+      "id": "Ski lift",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 36%)",
+        "line-width": {
+          "stops": [
+            [
+              14,
+              1.2
+            ],
+            [
+              18,
+              2
+            ]
+          ]
+        },
+        "line-dasharray": [
+          2,
+          2
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "aerialway"
+        ],
+        [
+          "in",
+          "subclass",
+          "drag_lift",
+          "j-bar",
+          "mixed_lift",
+          "platter",
+          "t-bar"
+        ]
+      ]
+    },
+    {
+      "id": "Avalanche fence",
+      "type": "line",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 8.0,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "miter",
+        "visibility": "visible",
+        "line-miter-limit": 3
+      },
+      "paint": {
+        "line-color": "hsl(180, 1%, 61%)",
+        "line-width": {
+          "stops": [
+            [
+              10,
+              0.5
+            ],
+            [
+              14,
+              1.5
+            ],
+            [
+              18,
+              4
+            ]
+          ]
+        },
+        "line-dasharray": [
+          1,
+          0
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "avalanche"
+        ],
+        [
+          "==",
+          "subclass",
+          "fence"
+        ]
+      ]
+    },
+    {
+      "id": "Chair lift",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 12.0,
+      "layout": {
+        "line-cap": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 36%)",
+        "line-width": {
+          "base": 1,
+          "stops": [
+            [
+              11,
+              2
+            ],
+            [
+              19,
+              4.5
+            ]
+          ]
+        }
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "aerialway"
+        ],
+        [
+          "==",
+          "subclass",
+          "chair_lift"
+        ]
+      ]
+    },
+    {
+      "id": "Chair lift dash",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 12.0,
+      "layout": {
+        "line-cap": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 96%)",
+        "line-width": {
+          "base": 1,
+          "stops": [
+            [
+              11,
+              1.5
+            ],
+            [
+              19,
+              3.5
+            ]
+          ]
+        },
+        "line-dasharray": [
+          1.5,
+          2.5
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "aerialway"
+        ],
+        [
+          "==",
+          "subclass",
+          "chair_lift"
+        ]
+      ]
+    },
+    {
+      "id": "Cablecar",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 12.0,
+      "layout": {
+        "line-cap": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 36%)",
+        "line-width": {
+          "base": 1,
+          "stops": [
+            [
+              11,
+              3
+            ],
+            [
+              19,
+              4.5
+            ]
+          ]
+        }
+      },
+      "filter": [
+        "in",
+        "subclass",
+        "cable_car",
+        "funicular",
+        "gondola"
+      ]
+    },
+    {
+      "id": "Cablecar dash",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "transportation",
+      "minzoom": 12.0,
+      "layout": {
+        "line-cap": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 96%)",
+        "line-width": {
+          "base": 1,
+          "stops": [
+            [
+              11,
+              2.5
+            ],
+            [
+              19,
+              4
+            ]
+          ]
+        },
+        "line-dasharray": [
+          2,
+          3
+        ]
+      },
+      "filter": [
+        "in",
+        "subclass",
+        "cable_car",
+        "funicular",
+        "gondola"
+      ]
+    },
+    {
+      "id": "Road labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "transportation_name",
+      "layout": {
+        "text-font": [
+          "Roboto Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": {
+          "base": 1,
+          "stops": [
+            [
+              13,
+              10
+            ],
+            [
+              14,
+              11
+            ],
+            [
+              16,
+              13
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "text-anchor": "center",
+        "text-offset": [
+          0,
+          0.15
+        ],
+        "symbol-spacing": 500,
+        "symbol-placement": "line"
+      },
+      "paint": {
+        "text-color": "hsl(204, 31%, 18%)",
+        "text-halo-blur": 0.5,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.5
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "!in",
+          "class",
+          "ferry",
+          "track",
+          "bus_guideway"
+        ],
+        [
+          "!in",
+          "subclass",
+          "gondola",
+          "cable_car"
+        ]
+      ]
+    },
+    {
+      "id": "Airport labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "aerodrome_label",
+      "minzoom": 8.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "other"
+            ],
+            0.5,
+            0.6
+          ],
+          16,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "other"
+            ],
+            1.3,
+            1.5
+          ]
+        ],
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          9,
+          12,
+          11,
+          14,
+          13
+        ],
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "other",
+          "airfield",
+          "airport"
+        ],
+        "text-field": [
+          "step",
+          [
+            "zoom"
+          ],
+          " ",
+          8.99,
+          " ",
+          9,
+          [
+            "coalesce",
+            [
+              "get",
+              "iata"
+            ],
+            [
+              "get",
+              "icao"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          12,
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "icon-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "other",
+            [
+              "literal",
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              "literal",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "other",
+            [
+              "literal",
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              "literal",
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "text-anchor": "top",
+        "icon-padding": 2,
+        "text-line-height": 1
+      },
+      "paint": {
+        "icon-color": "hsl(203, 29%, 37%)",
+        "text-color": "hsl(203, 29%, 37%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          8,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "international",
+              "regional"
+            ],
+            1,
+            0
+          ],
+          11,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          8,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "international",
+              "regional"
+            ],
+            1,
+            0
+          ],
+          11,
+          1
+        ],
+        "text-halo-blur": 0.5,
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(0, 100%, 100%)",
+        "text-halo-width": 1
+      },
+      "metadata": {},
+      "filter": [
+        "in",
+        "class",
+        "international",
+        "other",
+        "regional"
+      ]
+    },
+    {
+      "id": "Other border",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "boundary",
+      "minzoom": 3.0,
+      "maxzoom": 20.0,
+      "layout": {
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          "hsl(7, 30%, 55%)",
+          12,
+          "hsl(7, 30%, 55%)"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.3,
+          5,
+          0.6,
+          12,
+          1
+        ],
+        "line-opacity": 0.75,
+        "line-dasharray": [
+          7,
+          1.5,
+          2,
+          1.5
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "in",
+          "admin_level",
+          3,
+          4
+        ],
+        [
+          "==",
+          "maritime",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "Disputed border",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "boundary",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(223, 19%, 54%)",
+        "line-width": {
+          "base": 1,
+          "stops": [
+            [
+              0,
+              0.4
+            ],
+            [
+              3,
+              0.9
+            ],
+            [
+              5,
+              1.3
+            ],
+            [
+              12,
+              3
+            ]
+          ]
+        },
+        "line-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              0,
+              0.3
+            ],
+            [
+              4,
+              0.6
+            ],
+            [
+              12,
+              1
+            ]
+          ]
+        },
+        "line-dasharray": [
+          2,
+          2
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "admin_level",
+          2
+        ],
+        [
+          "==",
+          "disputed",
+          1
+        ],
+        [
+          "==",
+          "maritime",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "Country border",
+      "type": "line",
+      "source": "maptiler_planet",
+      "source-layer": "boundary",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(223, 19%, 54%)",
+        "line-width": {
+          "base": 1,
+          "stops": [
+            [
+              0,
+              0.4
+            ],
+            [
+              3,
+              0.9
+            ],
+            [
+              5,
+              1.3
+            ],
+            [
+              12,
+              3
+            ]
+          ]
+        },
+        "line-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              0,
+              0.3
+            ],
+            [
+              4,
+              0.6
+            ],
+            [
+              16,
+              1
+            ]
+          ]
+        }
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "admin_level",
+          2
+        ],
+        [
+          "==",
+          "disputed",
+          0
+        ],
+        [
+          "==",
+          "maritime",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "River labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "waterway",
+      "minzoom": 13.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              6,
+              11
+            ],
+            [
+              16,
+              14
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "text-offset": [
+          0,
+          0
+        ],
+        "symbol-spacing": 350,
+        "text-max-width": 6,
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1,
+        "text-rotation-alignment": "map"
+      },
+      "paint": {
+        "text-color": "hsl(193, 65%, 32%)",
+        "text-halo-blur": 1,
+        "text-halo-color": "hsl(180, 37%, 91%)",
+        "text-halo-width": 1
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Lakeline labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "water_name",
+      "minzoom": 0.0,
+      "layout": {
+        "text-font": [
+          "Roboto Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              10,
+              12
+            ],
+            [
+              14,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "icon-anchor": "center",
+        "text-anchor": "center",
+        "text-justify": "center",
+        "text-max-width": 5,
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": "hsl(193, 65%, 32%)",
+        "text-halo-color": "hsla(0, 100%, 100%, 0.63)",
+        "text-halo-width": 1.5
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "$type",
+        "LineString"
+      ]
+    },
+    {
+      "id": "Ocean labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "water_name",
+      "minzoom": 0.0,
+      "maxzoom": 4.0,
+      "layout": {
+        "text-font": [
+          "Roboto Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          13,
+          3,
+          16
+        ],
+        "text-field": "{name:en}",
+        "visibility": "visible",
+        "icon-anchor": "center",
+        "text-optional": true,
+        "text-max-width": 6,
+        "text-transform": "none",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": {
+          "stops": [
+            [
+              2,
+              "hsl(205, 58%, 67%)"
+            ],
+            [
+              10,
+              "hsl(193, 65%, 32%)"
+            ]
+          ]
+        },
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          0,
+          1,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "ocean"
+            ],
+            1,
+            0
+          ],
+          2.5,
+          1
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "ocean"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Sea labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "water_name",
+      "minzoom": 3.0,
+      "layout": {
+        "text-font": [
+          "Roboto Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          11,
+          3,
+          14,
+          9,
+          18,
+          14,
+          20
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "icon-anchor": "center",
+        "text-optional": true,
+        "text-max-width": 6,
+        "text-transform": "none",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": {
+          "stops": [
+            [
+              2,
+              "hsl(205, 58%, 67%)"
+            ],
+            [
+              10,
+              "hsl(193, 65%, 32%)"
+            ]
+          ]
+        },
+        "text-opacity": 1
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "sea"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Lake labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "water_name",
+      "minzoom": 10.0,
+      "layout": {
+        "text-font": [
+          "Roboto Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          14,
+          14,
+          14
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "icon-anchor": "center",
+        "text-optional": true,
+        "text-max-width": 6,
+        "text-transform": "none",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": {
+          "stops": [
+            [
+              2,
+              "hsl(205, 58%, 67%)"
+            ],
+            [
+              10,
+              "hsl(193, 65%, 32%)"
+            ]
+          ]
+        },
+        "text-opacity": 1
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "lake"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Outdoor shop",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 17.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": "outdoor",
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "icon-optional": false,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.2
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "==",
+          "class",
+          "shop"
+        ],
+        [
+          "==",
+          "subclass",
+          "outdoor"
+        ]
+      ]
+    },
+    {
+      "id": "Sport",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": [
+          "coalesce",
+          [
+            "image",
+            [
+              "get",
+              "subclass"
+            ]
+          ],
+          [
+            "image",
+            [
+              "get",
+              "class"
+            ]
+          ],
+          [
+            "image",
+            ""
+          ]
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "text-offset": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "sports_centre",
+          [
+            "literal",
+            [
+              0,
+              -1
+            ]
+          ],
+          "fitness_centre",
+          [
+            "literal",
+            [
+              0,
+              -1
+            ]
+          ],
+          [
+            "literal",
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "icon-optional": false,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "stadium"
+          ],
+          0,
+          [
+            "to-number",
+            [
+              "get",
+              "rank"
+            ]
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "stadium",
+              "swimming",
+              "swimming_pool",
+              "water_park"
+            ],
+            1,
+            0
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "fitness_centre",
+              "golf",
+              "sports_centre",
+              "stadium",
+              "swimming",
+              "swimming_pool",
+              "water_park"
+            ],
+            1,
+            0
+          ],
+          17,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          14,
+          0,
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "stadium",
+              "swimming",
+              "swimming_pool",
+              "water_park"
+            ],
+            1,
+            0
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "fitness_centre",
+              "golf",
+              "sports_centre",
+              "stadium",
+              "swimming",
+              "swimming_pool",
+              "water_park"
+            ],
+            1,
+            0
+          ],
+          17,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.2
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "fitness_centre",
+          "sports_centre",
+          "stadium",
+          "swimming",
+          "swimming_pool",
+          "water_park"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Pharmacy",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 16.0,
+      "layout": {
+        "icon-size": {
+          "stops": [
+            [
+              13,
+              0.7
+            ],
+            [
+              18,
+              1
+            ]
+          ]
+        },
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          10,
+          22,
+          12
+        ],
+        "icon-image": "pharmacy",
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0
+        ],
+        "icon-optional": false,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ],
+        "text-letter-spacing": 0.07
+      },
+      "paint": {
+        "icon-color": "hsl(208, 57%, 9%)",
+        "text-color": "hsl(208, 57%, 9%)",
+        "icon-opacity": 1,
+        "text-opacity": 1,
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(113, 53%, 81%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(113, 53%, 81%)",
+        "text-halo-width": 1
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "pharmacy"
+        ]
+      ]
+    },
+    {
+      "id": "Outdoor water",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "outdoor_poi",
+      "minzoom": 12.0,
+      "layout": {
+        "icon-size": 0.75,
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "drinking_water",
+            "fountain",
+            "hot_spring",
+            "spring"
+          ],
+          [
+            "get",
+            "class"
+          ],
+          "waterfall",
+          "triangle",
+          ""
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "center",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "icon-rotate": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "waterfall",
+          180,
+          0
+        ],
+        "text-anchor": "top",
+        "text-rotate": 0,
+        "text-padding": 30,
+        "icon-optional": false,
+        "icon-text-fit": "none",
+        "text-optional": true,
+        "text-max-width": 10,
+        "symbol-sort-key": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "waterfall",
+          0,
+          1
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 50%)",
+        "text-color": "hsl(204, 36%, 50%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "waterfall",
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "waterfall",
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "text-translate": [
+          0,
+          7
+        ],
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          14,
+          1.5
+        ],
+        "text-halo-color": "hsl(0, 0%, 100%)",
+        "text-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          14,
+          1.5
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "drinking_water",
+          "fountain",
+          "hot_spring",
+          "spring",
+          "waterfall"
+        ]
+      ]
+    },
+    {
+      "id": "Transport",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 14.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.8,
+          22,
+          1
+        ],
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "aerialway",
+            "car",
+            "car_rental",
+            "car_repair",
+            "ferry_terminal",
+            "harbor",
+            "motorcycle_parking",
+            "parking",
+            "parking_garage",
+            "parking_paid"
+          ],
+          [
+            "get",
+            "class"
+          ],
+          ""
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0
+        ],
+        "icon-optional": false,
+        "text-optional": true,
+        "text-max-width": 10,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ],
+        "text-line-height": 0.9
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "aerialway",
+              "ferry_terminal",
+              "harbor"
+            ],
+            1,
+            0
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "aerialway",
+              "ferry_terminal",
+              "harbor"
+            ],
+            1,
+            0
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "aerialway",
+              "ferry_terminal",
+              "harbor",
+              "parking"
+            ],
+            1,
+            0
+          ],
+          17,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "aerialway",
+              "ferry_terminal",
+              "harbor"
+            ],
+            1,
+            0
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "aerialway",
+              "ferry_terminal",
+              "harbor"
+            ],
+            1,
+            0
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "aerialway",
+              "ferry_terminal",
+              "harbor",
+              "parking"
+            ],
+            1,
+            0
+          ],
+          17,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.2
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "aerialway",
+          "car",
+          "car_rental",
+          "car_repair",
+          "ferry_terminal",
+          "harbor",
+          "motorcycle_parking",
+          "parking",
+          "parking_garage",
+          "parking_paid"
+        ]
+      ]
+    },
+    {
+      "id": "Food",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 15.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              16,
+              11
+            ],
+            [
+              22,
+              14
+            ]
+          ]
+        },
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "bar",
+            "cafe",
+            "fast_food",
+            "restaurant"
+          ],
+          [
+            "get",
+            "class"
+          ],
+          ""
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "icon-optional": false,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(208, 57%, 9%)",
+        "text-color": "hsl(208, 57%, 9%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "restaurant"
+            ],
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          15,
+          0,
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "restaurant"
+            ],
+            1,
+            0
+          ],
+          17,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(60, 61%, 89%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(60, 61%, 89%)",
+        "text-halo-width": 1
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "all",
+          [
+            "in",
+            "class",
+            "bar",
+            "cafe",
+            "fast_food",
+            "restaurant"
+          ],
+          [
+            "has",
+            "name"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Park labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 12.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": "park",
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "text-padding": 30,
+        "text-optional": true,
+        "symbol-spacing": 750,
+        "text-max-width": 6,
+        "text-transform": "none",
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(195, 63%, 28%)",
+        "text-color": "hsl(195, 63%, 28%)",
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.2
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "park"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Healthcare",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 14.0,
+      "layout": {
+        "icon-size": 1,
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": "hospital",
+        "text-field": "{name}",
+        "visibility": "visible",
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.8
+        ],
+        "text-padding": 2,
+        "icon-optional": false,
+        "text-optional": true,
+        "text-max-width": 8,
+        "symbol-sort-key": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "subclass"
+            ],
+            "hospital"
+          ],
+          0,
+          [
+            "to-number",
+            [
+              "get",
+              "rank"
+            ]
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(6, 93%, 28%)",
+        "text-color": "hsl(6, 93%, 28%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          0,
+          14,
+          [
+            "match",
+            [
+              "get",
+              "subclass"
+            ],
+            [
+              "hospital"
+            ],
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          0,
+          14,
+          [
+            "match",
+            [
+              "get",
+              "subclass"
+            ],
+            [
+              "hospital"
+            ],
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(0,0%,100%)",
+        "text-halo-width": 1.2
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "==",
+          "class",
+          "hospital"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Culture",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": [
+          "coalesce",
+          [
+            "image",
+            [
+              "get",
+              "subclass"
+            ]
+          ],
+          [
+            "image",
+            [
+              "get",
+              "class"
+            ]
+          ],
+          [
+            "image",
+            "square"
+          ]
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "icon-optional": false,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.2
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "all",
+          [
+            "in",
+            "class",
+            "art_gallery",
+            "cemetery",
+            "monument",
+            "museum",
+            "place_of_worship"
+          ],
+          [
+            "has",
+            "name"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Tourism",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 14.0,
+      "layout": {
+        "icon-size": 1,
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "attraction",
+            "campsite",
+            "castle",
+            "lodging",
+            "shelter",
+            "zoo"
+          ],
+          [
+            "match",
+            [
+              "get",
+              "subclass"
+            ],
+            "alpine_hut",
+            "shelter",
+            [
+              "get",
+              "class"
+            ]
+          ],
+          ""
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "text-anchor": "top",
+        "icon-optional": false,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          0,
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "attraction",
+              "campsite",
+              "zoo"
+            ],
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          0,
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "attraction",
+              "campsite",
+              "zoo"
+            ],
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.2
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "all",
+          [
+            "in",
+            "class",
+            "attraction",
+            "campsite",
+            "lodging",
+            "shelter",
+            "zoo"
+          ],
+          [
+            "!in",
+            "subclass",
+            "dormitory"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Outdoor",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "outdoor_poi",
+      "minzoom": 13.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.8,
+          22,
+          1
+        ],
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "bench",
+            "board",
+            "guidepost",
+            "hut",
+            "monument",
+            "observation_tower",
+            "picnic_site",
+            "shelter",
+            "viewpoint"
+          ],
+          [
+            "get",
+            "class"
+          ],
+          "camp_site",
+          "campsite",
+          "cave_entrance",
+          "square",
+          "fireplace",
+          "campfire",
+          [
+            "first_aid",
+            "mountain_rescue"
+          ],
+          "hospital",
+          [
+            "fortress",
+            "ruins"
+          ],
+          "castle",
+          "info_office",
+          "information",
+          "map",
+          "board",
+          "memorial",
+          "statue",
+          "rental",
+          "dot",
+          ""
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "icon-optional": false,
+        "text-optional": true,
+        "text-max-width": 6,
+        "symbol-sort-key": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "camp_site",
+          0,
+          "cave_entrance",
+          0,
+          "guidepost",
+          0,
+          "info_office",
+          0,
+          "hut",
+          0,
+          "viewpoint",
+          0,
+          1
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          0,
+          0,
+          13,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "guidepost"
+            ],
+            1,
+            0
+          ],
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "info_office",
+              "cave_entrance",
+              "guidepost",
+              "fortress",
+              "hut",
+              "ruins",
+              "viewpoint"
+            ],
+            1,
+            0
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "info_office",
+              "camp_site",
+              "cave_entrance",
+              "fortress",
+              "guidepost",
+              "hut",
+              "ruins",
+              "memorial",
+              "monument",
+              "viewpoint"
+            ],
+            1,
+            0
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "camp_site",
+              "cave_entrance",
+              "first_aid",
+              "fortress",
+              "guidepost",
+              "hut",
+              "info_office",
+              "memorial",
+              "monument",
+              "mountain_rescue",
+              "rental",
+              "ruins",
+              "shelter",
+              "viewpoint"
+            ],
+            1,
+            0
+          ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "bench"
+            ],
+            0,
+            1
+          ],
+          18,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          0,
+          0,
+          13,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "guidepost"
+            ],
+            1,
+            0
+          ],
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "info_office",
+              "cave_entrance",
+              "fortress",
+              "guidepost",
+              "ruins"
+            ],
+            1,
+            0
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "info_office",
+              "camp_site",
+              "cave_entrance",
+              "fortress",
+              "guidepost",
+              "hut",
+              "ruins",
+              "memorial",
+              "monument",
+              "viewpoint"
+            ],
+            1,
+            0
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "camp_site",
+              "cave_entrance",
+              "first_aid",
+              "fortress",
+              "guidepost",
+              "hut",
+              "info_office",
+              "memorial",
+              "monument",
+              "mountain_rescue",
+              "rental",
+              "ruins",
+              "shelter",
+              "viewpoint"
+            ],
+            1,
+            0
+          ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "board"
+            ],
+            0,
+            1
+          ],
+          18,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(0, 0%, 100%)",
+        "text-halo-width": 1.2
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "bench",
+          "board",
+          "camp_site",
+          "cave_entrance",
+          "fireplace",
+          "first_aid",
+          "fortress",
+          "guidepost",
+          "hut",
+          "info_office",
+          "map",
+          "memorial",
+          "monument",
+          "mountain_rescue",
+          "observation_tower",
+          "picnic_site",
+          "rental",
+          "ruins",
+          "shelter",
+          "viewpoint"
+        ]
+      ]
+    },
+    {
+      "id": "Station",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 12.0,
+      "layout": {
+        "icon-size": 1,
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "railway",
+            11,
+            10
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "railway",
+            13,
+            11
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "railway",
+            16,
+            14
+          ]
+        ],
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "bus_stop",
+            "subway"
+          ],
+          [
+            "get",
+            "subclass"
+          ],
+          "bus_station",
+          "bus_stop",
+          "station",
+          "railway",
+          [
+            "case",
+            [
+              "has",
+              "subclass"
+            ],
+            "tramway",
+            ""
+          ]
+        ],
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.2
+        ],
+        "icon-optional": false,
+        "text-optional": true,
+        "text-max-width": 10,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ],
+        "text-line-height": 0.9
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          12,
+          [
+            "match",
+            [
+              "get",
+              "subclass"
+            ],
+            "station",
+            1,
+            0
+          ],
+          13,
+          [
+            "match",
+            [
+              "get",
+              "subclass"
+            ],
+            [
+              "station",
+              "bus_station",
+              "subway"
+            ],
+            1,
+            0
+          ],
+          14,
+          [
+            "match",
+            [
+              "get",
+              "subclass"
+            ],
+            [
+              "station",
+              "bus_station",
+              "bus_stop",
+              "subway",
+              "tram_stop"
+            ],
+            1,
+            0
+          ],
+          15,
+          1
+        ],
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          12,
+          [
+            "match",
+            [
+              "get",
+              "subclass"
+            ],
+            "station",
+            1,
+            0
+          ],
+          16,
+          1
+        ],
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(210, 100%, 93%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(210, 100%, 93%)",
+        "text-halo-width": 1.2
+      },
+      "metadata": {},
+      "filter": [
+        "all",
+        [
+          "in",
+          "class",
+          "bus",
+          "railway"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Castle",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "poi",
+      "minzoom": 14.0,
+      "layout": {
+        "icon-size": 1,
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          11,
+          22,
+          14
+        ],
+        "icon-image": "castle",
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "text-anchor": "top",
+        "icon-optional": false,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ]
+      },
+      "paint": {
+        "icon-color": "hsl(204, 36%, 27%)",
+        "text-color": "hsl(204, 36%, 27%)",
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": 1.2,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 1.2
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "castle"
+        ]
+      ]
+    },
+    {
+      "id": "Winter sports",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "outdoor_poi",
+      "minzoom": 13.0,
+      "layout": {
+        "icon-size": 0.7,
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              16,
+              11
+            ],
+            [
+              22,
+              14
+            ]
+          ]
+        },
+        "icon-image": "snow",
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "icon-optional": false,
+        "text-optional": true
+      },
+      "paint": {
+        "icon-color": "hsl(208, 57%, 9%)",
+        "text-color": "hsl(208, 57%, 9%)",
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": 0.2,
+        "icon-halo-color": "hsl(183, 85%, 85%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(183, 85%, 85%)",
+        "text-halo-width": 1
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "biathlon",
+          "bobsleigh",
+          "ice_hockey",
+          "ice_rink",
+          "ice_skating",
+          "ski_playground",
+          "ski_school",
+          "snow_cannon"
+        ]
+      ]
+    },
+    {
+      "id": "Volcano labels (US)",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "mountain_peak",
+      "minzoom": 9.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            0.9,
+            0.7
+          ],
+          14,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            1,
+            0.8
+          ]
+        ],
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          9,
+          11,
+          10,
+          13,
+          13
+        ],
+        "icon-image": "triangle",
+        "text-field": [
+          "concat",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          "\n",
+          [
+            "get",
+            "ele_ft"
+          ],
+          " ft"
+        ],
+        "visibility": "none",
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.7
+        ],
+        "text-max-width": {
+          "stops": [
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              4
+            ]
+          ]
+        }
+      },
+      "paint": {
+        "icon-color": "hsl(32, 100%, 40%)",
+        "text-color": "hsl(32, 100%, 40%)",
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": {
+          "stops": [
+            [
+              11,
+              2
+            ],
+            [
+              15,
+              0
+            ]
+          ]
+        },
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(0, 0%, 100%)",
+        "text-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          14,
+          1.5
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "volcano"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Volcano labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "mountain_peak",
+      "minzoom": 9.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            0.9,
+            0.7
+          ],
+          14,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            1,
+            0.8
+          ]
+        ],
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          9,
+          11,
+          10,
+          13,
+          13
+        ],
+        "icon-image": "triangle",
+        "text-field": [
+          "concat",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          "\n",
+          [
+            "get",
+            "ele"
+          ],
+          " m"
+        ],
+        "visibility": "visible",
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.7
+        ],
+        "text-max-width": {
+          "stops": [
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              4
+            ]
+          ]
+        }
+      },
+      "paint": {
+        "icon-color": "hsl(32, 100%, 40%)",
+        "text-color": "hsl(32, 100%, 40%)",
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": {
+          "stops": [
+            [
+              11,
+              2
+            ],
+            [
+              15,
+              0
+            ]
+          ]
+        },
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(0, 0%, 100%)",
+        "text-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          14,
+          1.5
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "volcano"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Peak labels (US)",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "mountain_peak",
+      "minzoom": 14.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            0.9,
+            0.7
+          ],
+          14,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            1,
+            0.8
+          ]
+        ],
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          9,
+          11,
+          10,
+          13,
+          13
+        ],
+        "icon-image": "triangle",
+        "text-field": [
+          "concat",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          "\n",
+          [
+            "get",
+            "ele_ft"
+          ],
+          " ft"
+        ],
+        "visibility": "none",
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.7
+        ],
+        "text-max-width": {
+          "stops": [
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              4
+            ]
+          ]
+        }
+      },
+      "paint": {
+        "icon-color": "hsl(232, 30%, 39%)",
+        "text-color": "hsl(232, 30%, 39%)",
+        "icon-opacity": 0.6,
+        "text-opacity": 0.6,
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": {
+          "stops": [
+            [
+              11,
+              2
+            ],
+            [
+              15,
+              0
+            ]
+          ]
+        },
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(0, 0%, 100%)",
+        "text-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          14,
+          1.5
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "peak"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Peak labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "mountain_peak",
+      "minzoom": 14.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            0.9,
+            0.7
+          ],
+          14,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              1
+            ],
+            1,
+            0.8
+          ]
+        ],
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          9,
+          11,
+          10,
+          13,
+          13
+        ],
+        "icon-image": "triangle",
+        "text-field": [
+          "concat",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          "\n",
+          [
+            "get",
+            "ele"
+          ],
+          " m"
+        ],
+        "visibility": "visible",
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.7
+        ],
+        "text-max-width": {
+          "stops": [
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              4
+            ]
+          ]
+        }
+      },
+      "paint": {
+        "icon-color": "hsl(232, 30%, 39%)",
+        "text-color": "hsl(232, 30%, 39%)",
+        "icon-opacity": 0.6,
+        "text-opacity": 0.6,
+        "icon-halo-blur": 0.2,
+        "text-halo-blur": {
+          "stops": [
+            [
+              11,
+              2
+            ],
+            [
+              15,
+              0
+            ]
+          ]
+        },
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          14,
+          1.5
+        ],
+        "text-halo-color": "hsl(0, 0%, 100%)",
+        "text-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          14,
+          1.5
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "in",
+          "class",
+          "peak"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ]
+    },
+    {
+      "id": "Place labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "place",
+      "minzoom": 0.0,
+      "layout": {
+        "text-font": [
+          "Roboto Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "suburb",
+              "neighbourhood",
+              "quarter",
+              "hamlet",
+              "isolated_dwelling"
+            ],
+            9,
+            "island",
+            8,
+            12
+          ],
+          16,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "suburb",
+              "neighbourhood",
+              "quarter",
+              "hamlet",
+              "isolated_dwelling"
+            ],
+            15,
+            "island",
+            11,
+            16
+          ]
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "text-anchor": "center",
+        "text-offset": [
+          0,
+          -0.3
+        ],
+        "text-max-width": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "island"
+          ],
+          6,
+          8
+        ],
+        "text-transform": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "suburb",
+            "neighborhood",
+            "neighbourhood",
+            "quarter",
+            "island"
+          ],
+          "uppercase",
+          "none"
+        ],
+        "text-letter-spacing": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "suburb",
+            "neighborhood",
+            "neighbourhood",
+            "quarter",
+            "island"
+          ],
+          0.2,
+          0
+        ]
+      },
+      "paint": {
+        "text-color": "hsl(207, 20%, 22%)",
+        "text-halo-blur": 1,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 2
+      },
+      "metadata": {},
+      "filter": [
+        "in",
+        "class",
+        "hamlet",
+        "island",
+        "isolated_dwelling",
+        "neighbourhood",
+        "quarter",
+        "suburb"
+      ]
+    },
+    {
+      "id": "Village labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "place",
+      "minzoom": 8.0,
+      "maxzoom": 17.0,
+      "layout": {
+        "icon-size": 0.5,
+        "text-font": [
+          "Roboto Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          12,
+          16,
+          18
+        ],
+        "icon-image": "dot",
+        "text-field": "{name}",
+        "visibility": "visible",
+        "icon-anchor": "center",
+        "text-anchor": "bottom",
+        "text-offset": [
+          0,
+          -0.2
+        ],
+        "text-max-width": 8,
+        "text-transform": "none",
+        "icon-allow-overlap": true,
+        "text-letter-spacing": 0
+      },
+      "paint": {
+        "icon-color": "hsl(180, 0%, 100%)",
+        "text-color": "hsl(207, 20%, 22%)",
+        "icon-halo-blur": 0,
+        "text-halo-blur": 1,
+        "icon-halo-color": "hsl(207, 20%, 45%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 2
+      },
+      "filter": [
+        "==",
+        "class",
+        "village"
+      ]
+    },
+    {
+      "id": "Protected area labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "park",
+      "minzoom": 11.0,
+      "maxzoom": 17.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Bold",
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          10,
+          16,
+          12
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "text-padding": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          30,
+          16,
+          100
+        ],
+        "symbol-spacing": 750,
+        "text-transform": "uppercase",
+        "text-ignore-placement": false
+      },
+      "paint": {
+        "icon-color": "hsl(195, 63%, 28%)",
+        "text-color": "hsl(195, 63%, 28%)",
+        "icon-halo-blur": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          2,
+          14,
+          0.5
+        ],
+        "text-halo-blur": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          2,
+          14,
+          0.5
+        ],
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.6,
+          14,
+          1
+        ],
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.6,
+          14,
+          1
+        ]
+      },
+      "filter": [
+        "!in",
+        "class",
+        "aire_d’adhésion_de_parc_national",
+        "coeur",
+        "narodni_park",
+        "national_nature_park",
+        "national_park",
+        "nationalpark",
+        "natural_parc",
+        "národní_park",
+        "národný_park",
+        "ochranné_pásmo_národného_parku",
+        "parc_national",
+        "parc_naturel_national",
+        "parc_naturel_régional",
+        "parc_național",
+        "parco_nazionale",
+        "parque_nacional",
+        "национальный_парк"
+      ]
+    },
+    {
+      "id": "Town labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "place",
+      "minzoom": 6.0,
+      "maxzoom": 16.0,
+      "layout": {
+        "icon-size": 0.7,
+        "text-font": [
+          "Roboto Medium",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              12
+            ],
+            11,
+            10
+          ],
+          9,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              15
+            ],
+            13,
+            12
+          ],
+          16,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              15
+            ],
+            22,
+            20
+          ]
+        ],
+        "icon-image": "dot",
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "icon-anchor": "top",
+        "text-anchor": "bottom",
+        "text-offset": [
+          0,
+          0.1
+        ],
+        "text-max-width": 8
+      },
+      "paint": {
+        "icon-color": "hsl(0, 0%, 100%)",
+        "text-color": "hsl(205, 21%, 22%)",
+        "icon-halo-blur": 0,
+        "text-halo-blur": 1,
+        "icon-halo-color": "hsl(207, 20%, 45%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 2
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "town"
+      ]
+    },
+    {
+      "id": "State labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "place",
+      "minzoom": 3.0,
+      "maxzoom": 9.0,
+      "layout": {
+        "text-font": [
+          "Roboto Medium",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            7,
+            6
+          ],
+          6,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            11,
+            8
+          ],
+          7,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            11,
+            9
+          ]
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "text-max-width": 8,
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": "hsl(205, 17%, 33%)",
+        "text-opacity": [
+          "step",
+          [
+            "zoom"
+          ],
+          0,
+          3,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              3
+            ],
+            1,
+            0
+          ],
+          8,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "rank"
+              ],
+              0
+            ],
+            0,
+            1
+          ]
+        ],
+        "text-halo-color": "hsl(180, 93%, 94%)",
+        "text-halo-width": 1
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "class",
+          "state",
+          "province"
+        ],
+        [
+          "<=",
+          "rank",
+          6
+        ]
+      ]
+    },
+    {
+      "id": "City labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "place",
+      "minzoom": 5.0,
+      "maxzoom": 16.0,
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "capital"
+            ],
+            2,
+            0.7,
+            0.6
+          ],
+          14,
+          [
+            "match",
+            [
+              "get",
+              "capital"
+            ],
+            2,
+            0.9,
+            0.7
+          ]
+        ],
+        "text-font": [
+          "Roboto Medium",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "capital"
+              ],
+              2
+            ],
+            16,
+            12
+          ],
+          7,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "capital"
+              ],
+              2
+            ],
+            18,
+            14
+          ],
+          9,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "capital"
+              ],
+              2
+            ],
+            25,
+            22
+          ],
+          11,
+          [
+            "case",
+            [
+              "==",
+              [
+                "get",
+                "capital"
+              ],
+              2
+            ],
+            28,
+            24
+          ]
+        ],
+        "icon-image": "circle-dot",
+        "text-field": "{name:en}",
+        "visibility": "visible",
+        "icon-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          [
+            "literal",
+            [
+              0,
+              0
+            ]
+          ],
+          10,
+          [
+            "literal",
+            [
+              0,
+              -2
+            ]
+          ]
+        ],
+        "text-anchor": "bottom",
+        "text-padding": 2,
+        "icon-optional": false,
+        "text-max-width": 8,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "rank"
+          ]
+        ],
+        "icon-allow-overlap": false
+      },
+      "paint": {
+        "icon-color": "hsl(205, 21%, 22%)",
+        "text-color": "hsl(205, 21%, 22%)",
+        "text-halo-blur": 1,
+        "text-translate": [
+          0,
+          -2
+        ],
+        "icon-halo-color": "hsl(0, 0%, 100%)",
+        "icon-halo-width": 1,
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": 2
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "city"
+      ]
+    },
+    {
+      "id": "Country labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "place",
+      "minzoom": 2.0,
+      "maxzoom": 10.0,
+      "layout": {
+        "text-font": [
+          "Roboto Bold",
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            10,
+            8
+          ],
+          3,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            12,
+            [
+              ">=",
+              [
+                "get",
+                "rank"
+              ],
+              3
+            ],
+            10,
+            9
+          ],
+          4,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            16,
+            [
+              ">=",
+              [
+                "get",
+                "rank"
+              ],
+              3
+            ],
+            14,
+            12
+          ],
+          7,
+          [
+            "case",
+            [
+              "<=",
+              [
+                "get",
+                "rank"
+              ],
+              2
+            ],
+            22,
+            [
+              ">=",
+              [
+                "get",
+                "rank"
+              ],
+              3
+            ],
+            18,
+            16
+          ]
+        ],
+        "text-field": "{name:en}",
+        "visibility": "visible",
+        "text-padding": 0,
+        "text-max-width": [
+          "case",
+          [
+            "<=",
+            [
+              "get",
+              "rank"
+            ],
+            2
+          ],
+          8.25,
+          6.25
+        ],
+        "text-transform": "none"
+      },
+      "paint": {
+        "text-color": "hsl(207, 16%, 27%)",
+        "text-halo-blur": [
+          "case",
+          [
+            "<=",
+            [
+              "get",
+              "rank"
+            ],
+            2
+          ],
+          2,
+          1.6
+        ],
+        "text-halo-color": "hsl(180, 93%, 94%)",
+        "text-halo-width": [
+          "case",
+          [
+            "<=",
+            [
+              "get",
+              "rank"
+            ],
+            2
+          ],
+          1.4,
+          1
+        ]
+      },
+      "metadata": {},
+      "filter": [
+        "has",
+        "iso_a2"
+      ]
+    },
+    {
+      "id": "Continent labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "place",
+      "maxzoom": 2.0,
+      "layout": {
+        "text-font": [
+          "Roboto Bold",
+          "Noto Sans Bold"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              1,
+              12
+            ],
+            [
+              4,
+              24
+            ]
+          ]
+        },
+        "text-field": "{name:en}",
+        "visibility": "visible",
+        "text-justify": "center",
+        "text-padding": 0,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "hsl(207, 16%, 27%)",
+        "text-halo-color": "hsl(180, 42%, 86%)",
+        "text-halo-width": 1.3
+      },
+      "metadata": {},
+      "filter": [
+        "==",
+        "class",
+        "continent"
+      ]
+    },
+    {
+      "id": "Ski lift pylon labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 16.0,
+      "layout": {
+        "icon-size": 0.4,
+        "text-font": [
+          "Roboto Medium Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              16,
+              9
+            ],
+            [
+              18,
+              12
+            ]
+          ]
+        },
+        "icon-image": "circle",
+        "text-field": "{ref}",
+        "visibility": "visible",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          -1.5
+        ],
+        "text-max-width": 14
+      },
+      "paint": {
+        "icon-color": "hsl(0, 0%, 100%)",
+        "text-color": "hsl(0, 0%, 36%)",
+        "text-halo-blur": 0.25,
+        "icon-halo-color": "hsl(0, 0%, 36%)",
+        "icon-halo-width": 2,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1
+      },
+      "filter": [
+        "==",
+        "class",
+        "pylon"
+      ]
+    },
+    {
+      "id": "Ski lift labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-spacing": 300,
+        "symbol-placement": "line"
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 11%)",
+        "icon-halo-blur": 1,
+        "text-halo-blur": 1,
+        "icon-halo-width": 2,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 2
+      },
+      "filter": [
+        "in",
+        "subclass",
+        "chair_lift",
+        "platter"
+      ]
+    },
+    {
+      "id": "Gondola labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "transportation_name",
+      "minzoom": 15.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-spacing": 400,
+        "symbol-placement": "line"
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 11%)",
+        "text-halo-blur": 1,
+        "icon-halo-width": 2,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 2
+      },
+      "filter": [
+        "in",
+        "subclass",
+        "gondola",
+        "cable_car"
+      ]
+    },
+    {
+      "id": "Freeride labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "icon-color": "hsl(240, 15%, 43%)",
+        "text-color": "hsl(240, 15%, 43%)",
+        "text-halo-blur": 0,
+        "icon-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "$type",
+          "LineString",
+          "Point",
+          "Polygon"
+        ],
+        [
+          "==",
+          "difficulty",
+          "freeride"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Advanced slope labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 3%)",
+        "text-halo-blur": 0,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "difficulty",
+          "advanced",
+          "expert"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Intermediate slope labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "icon-color": "hsl(0, 63%, 54%)",
+        "text-color": "hsl(0, 63%, 54%)",
+        "text-halo-blur": 0,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "intermediate"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Easy slope labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "icon-color": "hsl(209, 64%, 49%)",
+        "text-color": "hsl(209, 64%, 49%)",
+        "text-halo-blur": 0,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "easy"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Novice slope labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "icon-color": "hsl(111, 81%, 39%)",
+        "text-color": "hsl(111, 81%, 39%)",
+        "text-halo-blur": 0,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          "difficulty",
+          "novice"
+        ],
+        [
+          "==",
+          "class",
+          "downhill"
+        ]
+      ]
+    },
+    {
+      "id": "Ski tour labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-placement": "line"
+      },
+      "paint": {
+        "icon-color": "hsl(243, 53%, 70%)",
+        "text-color": "hsl(243, 53%, 70%)",
+        "text-halo-blur": 0,
+        "icon-halo-width": 1.5,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "==",
+        "class",
+        "skitour"
+      ]
+    },
+    {
+      "id": "Snowpark labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 14.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              12,
+              11
+            ],
+            [
+              22,
+              16
+            ]
+          ]
+        },
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "symbol-placement": "line"
+      },
+      "paint": {
+        "icon-color": "hsl(277, 59%, 46%)",
+        "text-color": "hsl(277, 59%, 46%)",
+        "text-halo-blur": 0,
+        "text-halo-color": "hsl(0, 100%, 100%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "==",
+        "class",
+        "snow_park"
+      ]
+    },
+    {
+      "id": "Nordic trail labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 8.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Italic",
+          "Noto Sans Italic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          11,
+          22,
+          16
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "icon-offset": [
+          0,
+          0
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0
+        ],
+        "text-max-width": 14,
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.1
+      },
+      "paint": {
+        "text-color": "hsl(183, 78%, 45%)",
+        "text-halo-blur": 1,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 1.5
+      },
+      "filter": [
+        "==",
+        "class",
+        "nordic"
+      ]
+    },
+    {
+      "id": "Ski resort labels",
+      "type": "symbol",
+      "source": "outdoor",
+      "source-layer": "ski",
+      "minzoom": 8.0,
+      "maxzoom": 15.0,
+      "layout": {
+        "icon-size": 1,
+        "text-font": [
+          "Roboto Condensed Regular",
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          12,
+          12,
+          14,
+          15,
+          20
+        ],
+        "icon-image": "snow",
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "icon-offset": {
+          "stops": [
+            [
+              6,
+              [
+                0,
+                -16
+              ]
+            ],
+            [
+              16,
+              [
+                0,
+                -24
+              ]
+            ]
+          ]
+        },
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          -0.85
+        ],
+        "text-optional": true,
+        "text-max-width": 7
+      },
+      "paint": {
+        "icon-color": "hsl(201, 84%, 45%)",
+        "text-color": "hsl(201, 84%, 45%)",
+        "icon-halo-blur": 0.25,
+        "text-halo-blur": 0.25,
+        "icon-halo-color": "hsl(0, 0%, 98%)",
+        "icon-halo-width": 2,
+        "text-halo-color": "hsl(0, 0%, 98%)",
+        "text-halo-width": 2
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          "$type",
+          "LineString",
+          "Point",
+          "Polygon"
+        ],
+        [
+          "==",
+          "class",
+          "ski_resort"
+        ]
+      ]
+    },
+    {
+      "id": "National park labels",
+      "type": "symbol",
+      "source": "maptiler_planet",
+      "source-layer": "park",
+      "minzoom": 6.0,
+      "maxzoom": 12.0,
+      "layout": {
+        "text-font": [
+          "Roboto Condensed Bold",
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          9,
+          9,
+          11,
+          12,
+          13
+        ],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "visibility": "visible",
+        "text-padding": {
+          "stops": [
+            [
+              6,
+              39
+            ],
+            [
+              14,
+              99
+            ]
+          ]
+        },
+        "symbol-spacing": 550,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "icon-color": "hsl(195, 63%, 28%)",
+        "text-color": "hsl(195, 63%, 28%)",
+        "icon-halo-blur": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          2,
+          14,
+          0.5
+        ],
+        "text-halo-blur": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          2,
+          14,
+          0.5
+        ],
+        "icon-halo-color": "hsl(180, 100%, 97%)",
+        "icon-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.6,
+          14,
+          1
+        ],
+        "text-halo-color": "hsl(180, 100%, 97%)",
+        "text-halo-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1.6,
+          14,
+          1
+        ]
+      },
+      "filter": [
+        "in",
+        "class",
+        "aire_d’adhésion_de_parc_national",
+        "coeur",
+        "narodni_park",
+        "national_nature_park",
+        "national_park",
+        "nationalpark",
+        "natural_parc",
+        "národní_park",
+        "národný_park",
+        "ochranné_pásmo_národného_parku",
+        "parc_national",
+        "parc_naturel_national",
+        "parc_naturel_régional",
+        "parc_național",
+        "parco_nazionale",
+        "parque_nacional",
+        "национальный_парк"
+      ]
+    },
+    {
+      "id": "summits_az",
+      "type": "fill",
+      "metadata": {
+        "sotlas-map-option": "az"
+      },
+      "source": "az",
+      "source-layer": "az",
+      "layout": {
+        "visibility": "none"
+      },
+      "minzoom": 12,
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": "rgba(124, 58, 237, 1)",
+        "fill-opacity": {
+          "stops": [
+            [
+              12,
+              0
+            ],
+            [
+              12.5,
+              0.3
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "summits_az_border",
+      "type": "line",
+      "metadata": {
+        "sotlas-map-option": "az"
+      },
+      "source": "az",
+      "source-layer": "az",
+      "layout": {
+        "visibility": "none"
+      },
+      "minzoom": 14,
+      "paint": {
+        "line-color": "rgba(91, 33, 182, 1)",
+        "line-opacity": {
+          "stops": [
+            [
+              12,
+              0
+            ],
+            [
+              12.5,
+              0.5
+            ]
+          ]
+        },
+        "line-width": {
+          "stops": [
+            [
+              14,
+              1
+            ],
+            [
+              16,
+              2.5
+            ]
+          ]
+        },
+        "line-dasharray": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "summits_selected",
+      "type": "circle",
+      "source": "summits",
+      "source-layer": "summits",
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "circle-color": "rgba(2, 153, 243, 1)",
+        "circle-radius": {
+          "stops": [
+            [
+              6,
+              15
+            ],
+            [
+              20,
+              50
+            ]
+          ]
+        },
+        "circle-opacity": 0.75,
+        "circle-stroke-color": "rgba(210, 255, 0, 0.05)",
+        "circle-stroke-width": 0,
+        "circle-stroke-opacity": 1,
+        "circle-blur": 0.7
+      }
+    },
+    {
+      "id": "summits_names",
+      "type": "symbol",
+      "source": "summits",
+      "source-layer": "summits",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible",
+        "text-field": "{name}\n{code}\n{alt} m",
+        "text-size": {
+          "stops": [
+            [
+              10,
+              10
+            ],
+            [
+              20,
+              16
+            ]
+          ]
+        },
+        "text-font": [
+          "Frutiger Neue Regular"
+        ],
+        "text-anchor": "bottom",
+        "text-offset": {
+          "stops": [
+            [
+              10,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              20,
+              [
+                0,
+                -2
+              ]
+            ]
+          ]
+        },
+        "icon-size": 1,
+        "symbol-spacing": 250,
+        "symbol-avoid-edges": false,
+        "text-keep-upright": true,
+        "text-transform": "none",
+        "text-optional": false,
+        "text-allow-overlap": {
+          "stops": [
+            [
+              18,
+              false
+            ],
+            [
+              19,
+              true
+            ]
+          ]
+        },
+        "text-ignore-placement": false,
+        "text-justify": "center",
+        "text-rotate": 0
+      },
+      "paint": {
+        "text-color": "rgba(51, 51, 51, 1)",
+        "text-halo-color": "rgba(255, 255, 255, 1)",
+        "text-halo-width": 1,
+        "text-halo-blur": 1
+      }
+    },
+    {
+      "id": "summits_circles_all",
+      "type": "circle",
+      "source": "summits",
+      "source-layer": "summits",
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "circle-stroke-color": "rgba(255, 255, 255, 1)",
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "points"
+          ],
+          [
+            1
+          ],
+          "rgba(77, 122, 32, 0.5)",
+          [
+            2
+          ],
+          "rgba(109, 165, 54, 0.5)",
+          [
+            4
+          ],
+          "rgba(174, 167, 39, 0.5)",
+          [
+            6
+          ],
+          "rgba(239, 168, 24, 0.5)",
+          [
+            8
+          ],
+          "rgba(220, 93, 4, 0.5)",
+          [
+            10
+          ],
+          "rgba(200, 16, 30, 0.5)",
+          "#000"
+        ],
+        "circle-stroke-width": {
+          "stops": [
+            [
+              4,
+              0
+            ],
+            [
+              15,
+              1
+            ]
+          ]
+        },
+        "circle-radius": {
+          "stops": [
+            [
+              0,
+              0.05
+            ],
+            [
+              10,
+              2.5
+            ],
+            [
+              22,
+              12
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "summits_circles",
+      "type": "circle",
+      "source": "summits",
+      "source-layer": "summits",
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "circle-stroke-color": "rgba(255, 255, 255, 1)",
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "points"
+          ],
+          [
+            1
+          ],
+          "rgba(77, 122, 32, 1)",
+          [
+            2
+          ],
+          "rgba(109, 165, 54, 1)",
+          [
+            4
+          ],
+          "rgba(174, 167, 39, 1)",
+          [
+            6
+          ],
+          "rgba(239, 168, 24, 1)",
+          [
+            8
+          ],
+          "rgba(220, 93, 4, 1)",
+          [
+            10
+          ],
+          "rgba(200, 16, 30, 1)",
+          "#000"
+        ],
+        "circle-stroke-width": {
+          "stops": [
+            [
+              4,
+              0
+            ],
+            [
+              15,
+              2
+            ]
+          ]
+        },
+        "circle-radius": {
+          "stops": [
+            [
+              0,
+              0.1
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              22,
+              20
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "summits_activations",
+      "type": "symbol",
+      "source": "summits",
+      "source-layer": "summits",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "text-field": "{act}",
+        "text-font": [
+          "Frutiger Neue Bold"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              10,
+              8
+            ],
+            [
+              20,
+              16
+            ]
+          ]
+        },
+        "text-offset": [
+          0,
+          0.1
+        ]
+      },
+      "paint": {
+        "text-color": "rgba(255, 255, 255, 1)"
+      }
+    },
+    {
+      "id": "summits_highlight",
+      "type": "circle",
+      "source": "summits",
+      "source-layer": "summits",
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "circle-color": "rgba(2, 243, 198, 1)",
+        "circle-radius": {
+          "stops": [
+            [
+              6,
+              15
+            ],
+            [
+              20,
+              50
+            ]
+          ]
+        },
+        "circle-opacity": 0.75,
+        "circle-blur": 0.7
+      }
+    },
+    {
+      "id": "summits_highlight_alerts",
+      "type": "circle",
+      "source": "summits",
+      "source-layer": "summits",
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "circle-color": "rgba(210, 255, 0, 1)",
+        "circle-radius": {
+          "stops": [
+            [
+              6,
+              15
+            ],
+            [
+              20,
+              50
+            ]
+          ]
+        },
+        "circle-opacity": 0.55,
+        "circle-blur": 0.7
+      }
+    },
+    {
+      "id": "summits_inactive_names",
+      "type": "symbol",
+      "metadata": {
+        "sotlas-map-option": "inactive"
+      },
+      "source": "summits_inactive",
+      "source-layer": "summits_inactive",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "visibility": "none",
+        "text-field": "{name}\n{code}\n{alt} m\n(inactive)",
+        "text-size": {
+          "stops": [
+            [
+              10,
+              10
+            ],
+            [
+              20,
+              16
+            ]
+          ]
+        },
+        "text-font": [
+          "Frutiger Neue Regular"
+        ],
+        "text-anchor": "bottom",
+        "text-offset": {
+          "stops": [
+            [
+              10,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              20,
+              [
+                0,
+                -2
+              ]
+            ]
+          ]
+        },
+        "icon-size": 1,
+        "symbol-spacing": 250,
+        "symbol-avoid-edges": false,
+        "text-keep-upright": true,
+        "text-transform": "none",
+        "text-optional": false,
+        "text-allow-overlap": {
+          "stops": [
+            [
+              18,
+              false
+            ],
+            [
+              19,
+              true
+            ]
+          ]
+        },
+        "text-ignore-placement": false,
+        "text-justify": "center",
+        "text-rotate": 0
+      },
+      "paint": {
+        "text-color": "rgba(51, 51, 51, 1)",
+        "text-halo-color": "rgba(255, 255, 255, 1)",
+        "text-halo-width": 1,
+        "text-halo-blur": 1,
+        "text-opacity": 1
+      }
+    },
+    {
+      "id": "summits_inactive_circles",
+      "type": "circle",
+      "metadata": {
+        "sotlas-map-option": "inactive"
+      },
+      "source": "summits_inactive",
+      "source-layer": "summits_inactive",
+      "filter": [
+        "all",
+        [
+          "in",
+          "code"
+        ]
+      ],
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "circle-stroke-color": "rgba(255, 255, 255, 1)",
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "points"
+          ],
+          [
+            1
+          ],
+          "rgba(77, 122, 32, 0.5)",
+          [
+            2
+          ],
+          "rgba(109, 165, 54, 0.5)",
+          [
+            4
+          ],
+          "rgba(174, 167, 39, 0.5)",
+          [
+            6
+          ],
+          "rgba(239, 168, 24, 0.5)",
+          [
+            8
+          ],
+          "rgba(220, 93, 4, 0.5)",
+          [
+            10
+          ],
+          "rgba(200, 16, 30, 0.5)",
+          "#000"
+        ],
+        "circle-stroke-width": {
+          "stops": [
+            [
+              4,
+              0
+            ],
+            [
+              15,
+              2
+            ]
+          ]
+        },
+        "circle-radius": {
+          "stops": [
+            [
+              0,
+              0.1
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              22,
+              20
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "regions_areas",
+      "type": "fill",
+      "metadata": {
+        "sotlas-map-option": "regions"
+      },
+      "source": "regions",
+      "source-layer": "areas",
+      "minzoom": 0,
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "fill-opacity": 0.1,
+        "fill-antialias": false,
+        "fill-color": "rgba(0, 0, 0, 1)"
+      }
+    },
+    {
+      "id": "regions_labels",
+      "type": "symbol",
+      "metadata": {
+        "sotlas-map-option": "regions"
+      },
+      "source": "regions",
+      "source-layer": "labels",
+      "layout": {
+        "visibility": "none",
+        "text-field": "{region}",
+        "text-anchor": "top-left",
+        "text-justify": "center",
+        "text-offset": [
+          0.3,
+          0.3
+        ],
+        "text-font": [
+          "Frutiger Neue Regular"
+        ],
+        "text-size": {
+          "stops": [
+            [
+              6,
+              8
+            ],
+            [
+              10,
+              16
+            ]
+          ]
+        }
+      },
+      "paint": {
+        "text-halo-color": "rgba(255, 255, 255, 1)",
+        "text-halo-width": 0.5,
+        "text-halo-blur": 1,
+        "text-translate": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "maptiler": {
+      "groups": [
+        {
+          "id": "obDpilL-tFIMHH8JoukhH",
+          "name": "SOTLAS",
+          "icon": "other",
+          "layers": [
+            "regions_labels",
+            "regions_areas",
+            "summits_inactive_circles",
+            "summits_inactive_names",
+            "summits_highlight_alerts",
+            "summits_highlight",
+            "summits_activations",
+            "summits_circles",
+            "summits_circles_all",
+            "summits_names",
+            "summits_selected",
+            "summits_az_border",
+            "summits_az"
+          ]
+        },
+        {
+          "id": "Z3g1H_egQi_zx-XXv2do5",
+          "name": "POI",
+          "icon": "poi",
+          "layers": [
+            "Outdoor",
+            "Food",
+            "Healthcare",
+            "Pharmacy",
+            "Station",
+            "Transport",
+            "Tourism",
+            "Culture",
+            "Winter sports",
+            "Outdoor water",
+            "Outdoor shop",
+            "Castle",
+            "Sport"
+          ]
+        },
+        {
+          "id": "8FlbTbYrlPFcXCGz4QkfI",
+          "name": "Outdoor",
+          "icon": "outdoor",
+          "layers": [
+            "Nordic trail labels",
+            "Snowpark labels",
+            "Ski tour labels",
+            "Novice slope labels",
+            "Easy slope labels",
+            "Intermediate slope labels",
+            "Advanced slope labels",
+            "Gondola labels",
+            "Ski lift labels",
+            "Ski lift pylon labels",
+            "Avalanche fence",
+            "Nordic trail",
+            "Sled",
+            "Ski tour",
+            "Ski tour outline",
+            "Freeride",
+            "Advanced slope",
+            "Slope outline",
+            "Ski resort labels",
+            "Snowpark",
+            "Novice slope",
+            "Easy slope",
+            "Intermediate slope",
+            "Novice slope area",
+            "Easy slope area",
+            "Intermediate slope area",
+            "Advanced slope area",
+            "Freeride labels",
+            "Snowpark area"
+          ]
+        },
+        {
+          "id": "1dn25OpKpb8hjRZNvQpFe",
+          "name": "Administrative",
+          "icon": "administrative",
+          "layers": [
+            "Continent labels",
+            "Country labels",
+            "City labels",
+            "State labels",
+            "Town labels",
+            "Place labels",
+            "Country border",
+            "Disputed border",
+            "Other border",
+            "Village labels"
+          ]
+        },
+        {
+          "id": "v-m98c6UjUntCg4oNJP8S",
+          "name": "Built-up",
+          "icon": "other",
+          "layers": [
+            "Building",
+            "Other",
+            "Residential",
+            "Hospital",
+            "Cemetery",
+            "Stadium"
+          ]
+        },
+        {
+          "id": "ZLtCKgYogzvn2VsmGj7eu",
+          "name": "Transport",
+          "icon": "transport",
+          "layers": [
+            "Ferry",
+            "Road labels",
+            "Pier",
+            "Bridge",
+            "Major railway hatching",
+            "Major railway",
+            "Minor railway hatching",
+            "Minor railway",
+            "Path",
+            "Minor road",
+            "Railway tunnel hatching",
+            "Railway tunnel",
+            "Tunnel",
+            "Tunnel path",
+            "Cablecar dash",
+            "Cablecar",
+            "Chair lift dash",
+            "Chair lift",
+            "Ski lift",
+            "Ski lift outline",
+            "Highway",
+            "Major road",
+            "Pedestrian",
+            "Pedestrian outline",
+            "Steps",
+            "Track",
+            "Airport labels",
+            "Taxiway",
+            "Runway",
+            "Aeroway"
+          ]
+        },
+        {
+          "id": "Hp_FBRwFL14gc6c5dPB6D",
+          "name": "Water",
+          "icon": "water",
+          "layers": [
+            "River",
+            "River tunnel",
+            "Water",
+            "River labels",
+            "Ocean labels",
+            "Lakeline labels",
+            "Lake labels",
+            "Sea labels"
+          ]
+        },
+        {
+          "id": "-ML0tn3t7LIRUMiHlEeTd",
+          "name": "Nature",
+          "icon": "nature",
+          "layers": [
+            "Park outline",
+            "Sand",
+            "Protected area labels",
+            "Glacier",
+            "Scrub",
+            "Forest",
+            "Grass",
+            "Wood",
+            "National park labels",
+            "Park labels"
+          ]
+        },
+        {
+          "id": "5z6OACRZS50vxkb3OUgX0",
+          "name": "Terrain",
+          "icon": "terrain",
+          "layers": [
+            "Hillshade",
+            "Contour",
+            "Contour index",
+            "Contour labels",
+            "Glacier contour labels",
+            "Glacier contour",
+            "Glacier contour index",
+            "Glacier cover",
+            "Volcano labels (US)",
+            "Peak labels (US)",
+            "Volcano labels",
+            "Peak labels",
+            "Cliff line",
+            "Cliff"
+          ]
+        },
+        {
+          "id": "gOP5Vzcwhv7DQhkDnQDb_",
+          "name": "Background",
+          "icon": "background",
+          "layers": [
+            "Background"
+          ]
+        }
+      ],
+      "viewState": {
+        "toolPanelType": "Layers",
+        "mapType": "Style",
+        "layersViewPanelType": "Blocks",
+        "propertyPanelType": "Edit",
+        "activeBlock": "obDpilL-tFIMHH8JoukhH",
+        "selectedLayers": [
+          "summits_az_border"
+        ],
+        "editorFocusProperty": null
+      },
+      "userSettings": {
+        "preferredViewPanelType": "Blocks"
+      }
+    }
+  },
+  "glyphs": "https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key={maptilerkey}",
+  "sprite": "https://api.maptiler.com/sprites/general/sprite",
+  "bearing": 0.0,
+  "pitch": 0.0,
+  "center": [
+    0.0,
+    0.0
+  ],
+  "zoom": 1.0
+}

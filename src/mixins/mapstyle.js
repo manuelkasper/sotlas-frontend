@@ -2,6 +2,7 @@ import axios from 'axios'
 import api from './api.js'
 import { syncSnowCover } from '../snowcover.js'
 import { getRasterOpacity } from '../store.js'
+import { applyMapterhornContourSource } from '../mapterhorn.js'
 
 // One lookup per page load, shared by every component that uses this mixin.
 let detectedCountry = null
@@ -23,6 +24,8 @@ function detectCountry () {
 // Dynamic imports so Vite emits one chunk per style. The map views fetch
 // only the style that is actually selected.
 const localStyleLoaders = {
+  maptiler_outdoor: () => import('../assets/maptiler_outdoor.json'),
+  maptiler_winter: () => import('../assets/maptiler_winter.json'),
   basemapat: () => import('../assets/basemapat.json'),
   caltopo: () => import('../assets/caltopo.json'),
   norkart: () => import('../assets/norkart.json'),
@@ -108,24 +111,6 @@ export default {
         return null
       }
 
-      // Cloud styles: return full style URL so MapLibre GL fetches them internally.
-      // The key is not included here; both the current SDK and the future
-      // transformRequest attach it automatically. Language is applied
-      // post-load via applyLanguageToMap() in updateLayers().
-      if (this.mapType === 'maptiler_outdoor') {
-        if (this.$store.state.altitudeUnits === 'ft') {
-          return 'https://api.maptiler.com/maps/dc9edd90-1320-4fa4-98ba-ad2d4efe5998/style.json'
-        } else {
-          return 'https://api.maptiler.com/maps/3a0840d2-674e-4630-a70e-8fdb111259b9/style.json'
-        }
-      } else if (this.mapType === 'maptiler_winter') {
-        if (this.$store.state.altitudeUnits === 'ft') {
-          return 'https://api.maptiler.com/maps/f5400991-e3f4-4734-a941-6be8d26381e7/style.json'
-        } else {
-          return 'https://api.maptiler.com/maps/5e862436-7ea7-4102-8b56-d35df3a11c07/style.json'
-        }
-      }
-
       // Local styles: fetched as their own chunk, then cloned and patched.
       if (this.localMapStyleType !== this.mapType || !this.localMapStyle) {
         return null
@@ -173,6 +158,8 @@ export default {
         style.sprite = applyPlaceholders(style.sprite)
       }
 
+      applyMapterhornContourSource(style, this.$store.state.altitudeUnits === 'ft')
+
       // Patch units for SOTLAS summit labels
       if (this.$store.state.altitudeUnits === 'ft') {
         style.layers.forEach(layer => {
@@ -180,6 +167,12 @@ export default {
             layer.layout['text-field'] = ['concat', ['get', 'name'], '\n', ['get', 'code'], '\n', ['to-string', ['round', ['*', ['get', 'alt'], 3.28084]]], ' ft']
           } else if (layer.id === 'summits_inactive_names') {
             layer.layout['text-field'] = ['concat', ['get', 'name'], '\n', ['get', 'code'], '\n', ['to-string', ['round', ['*', ['get', 'alt'], 3.28084]]], ' ft\n(inactive)']
+          } else if (layer.id === 'Peak labels' || layer.id === 'Volcano labels') {
+            layer.layout.visibility = 'none'
+          } else if (layer.id === 'Peak labels (US)' || layer.id === 'Volcano labels (US)') {
+            layer.layout.visibility = 'visible'
+          } else if (layer.source === 'maptiler_contours') {
+            layer['source-layer'] = 'contour_ft'
           }
         })
       }
@@ -260,13 +253,6 @@ export default {
         }
       })
 
-      // For cloud styles, apply language patches via setLayoutProperty
-      // (local styles are pre-patched in the mapStyle computed)
-      const isCloudStyle = (this.mapType === 'maptiler_outdoor' || this.mapType === 'maptiler_winter')
-      if (isCloudStyle) {
-        this.applyLanguageToMap(map)
-      }
-
       if (this.mapTypes[this.mapType].snow_depth) {
         syncSnowCover(map, this.localMapStyle, !!this.mapOptions.snow_depth)
       }
@@ -280,26 +266,6 @@ export default {
         return ['coalesce', ['get', `name:${lang}`], ['get', 'name']]
       }
       return undefined
-    },
-    applyLanguageToMap (map) {
-      const lang = this.mapLanguage
-      map.getStyle().layers.forEach(layer => {
-        if (!layer.layout || layer.layout['text-field'] === undefined) return
-        if (layer.id && layer.id.startsWith('summit')) return
-        if (layer.metadata && layer.metadata['sotlas-map-option']) return
-
-        const textField = layer.layout['text-field']
-        let patched
-        if (typeof textField === 'string') {
-          patched = this.patchStringTextField(textField, lang)
-        } else if (Array.isArray(textField)) {
-          patched = this.patchLanguageExpression(textField, lang)
-        }
-
-        if (patched !== undefined && patched !== textField) {
-          map.setLayoutProperty(layer.id, 'text-field', patched)
-        }
-      })
     },
     applyLanguageToStyle (style) {
       const lang = this.mapLanguage
@@ -388,7 +354,10 @@ export default {
     mapType: {
       immediate: true,
       handler (type) {
-        if (!this.loadMapStyle || !localStyleLoaders[type]) {
+        if (!this.loadMapStyle) {
+          return
+        }
+        if (!localStyleLoaders[type]) {
           return
         }
         this.requestLocalStyle(type)
@@ -421,13 +390,15 @@ export default {
           group: 'World',
           difficulty: true,
           contours: true,
-          hillshading: true
+          hillshading: true,
+          apiKeys: mapTilerKeys
         },
         'maptiler_winter': {
           name: 'MapTiler Winter',
           group: 'World',
           contours: true,
-          hillshading: true
+          hillshading: true,
+          apiKeys: mapTilerKeys
         },
         // Austria
         'basemapat': {

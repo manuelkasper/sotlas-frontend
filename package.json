@@ -34,6 +34,7 @@
     "frappe-charts": "github:manuelkasper/frappe-charts#line-chart-y-axis-intervals-based-on-range",
     "haversine-distance": "^1.2.1",
     "maidenhead": "^1.0.7",
+    "maplibre-contour": "^0.2.0",
     "mitt": "^3.0.1",
     "moment": "^2.29.4",
     "node-vincenty": "0.0.6",
