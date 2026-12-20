@@ -19,10 +19,6 @@
       "tiles": [],
       "maxzoom": 17
     },
-    "maptiler_contours": {
-      "url": "https://api.maptiler.com/tiles/contours/tiles.json?key={maptilerkey}",
-      "type": "vector"
-    },
     "summits": {
       "url": "https://api.maptiler.com/tiles/d6ccc3ec-a677-4fcd-a211-2f2da36965cb/tiles.json?key={maptilerkey}",
       "type": "vector"
@@ -194,7 +190,7 @@
         "visibility": "visible"
       },
       "paint": {
-        "fill-color": "hsl(347, 0%, 100%)",
+        "fill-color": "hsl(200, 70%, 94%)",
         "fill-opacity": 1,
         "fill-antialias": false
       },
@@ -472,86 +468,6 @@
       ]
     },
     {
-      "id": "Contour index",
-      "type": "line",
-      "source": "contours",
-      "source-layer": "contours",
-      "minzoom": 9.0,
-      "layout": {
-        "visibility": "visible"
-      },
-      "paint": {
-        "line-color": "hsla(36, 45%, 45%, 0.8)",
-        "line-width": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          1,
-          14,
-          1.5
-        ],
-        "line-opacity": [
-          "interpolate",
-          [
-            "exponential",
-            1
-          ],
-          [
-            "zoom"
-          ],
-          9,
-          0.3,
-          14,
-          0.4,
-          18,
-          0.5
-        ]
-      },
-      "metadata": {
-        "sotlas-map-option": "contours"
-      },
-      "filter": [
-        "==",
-        [
-          "get",
-          "level"
-        ],
-        1
-      ]
-    },
-    {
-      "id": "Contour",
-      "type": "line",
-      "source": "contours",
-      "source-layer": "contours",
-      "minzoom": 9.0,
-      "layout": {
-        "line-cap": "square",
-        "visibility": "visible"
-      },
-      "paint": {
-        "line-color": "hsl(36, 45%, 50%)",
-        "line-width": 0.8,
-        "line-opacity": 0.3
-      },
-      "metadata": {
-        "sotlas-map-option": "contours"
-      },
-      "filter": [
-        "==",
-        [
-          "get",
-          "level"
-        ],
-        0
-      ]
-    },
-    {
       "id": "Cliff line",
       "type": "line",
       "source": "maptiler_planet",
@@ -667,8 +583,8 @@
         "visibility": "visible"
       },
       "paint": {
-        "fill-color": "hsl(347, 0%, 100%)",
-        "fill-opacity": 1,
+        "fill-color": "hsl(200, 70%, 94%)",
+        "fill-opacity": 1.0,
         "fill-antialias": false
       },
       "metadata": {
@@ -678,6 +594,86 @@
         "==",
         "class",
         "ice"
+      ]
+    },
+    {
+      "id": "Contour index",
+      "type": "line",
+      "source": "contours",
+      "source-layer": "contours",
+      "minzoom": 9.0,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsla(36, 45%, 45%, 0.8)",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          1,
+          14,
+          1.5
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "exponential",
+            1
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.3,
+          14,
+          0.4,
+          18,
+          0.5
+        ]
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "level"
+        ],
+        1
+      ]
+    },
+    {
+      "id": "Contour",
+      "type": "line",
+      "source": "contours",
+      "source-layer": "contours",
+      "minzoom": 9.0,
+      "layout": {
+        "line-cap": "square",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(36, 45%, 50%)",
+        "line-width": 0.8,
+        "line-opacity": 0.3
+      },
+      "metadata": {
+        "sotlas-map-option": "contours"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "level"
+        ],
+        0
       ]
     },
     {
@@ -777,167 +773,6 @@
             "ele"
           ],
           0
-        ]
-      ]
-    },
-    {
-      "id": "Glacier contour index",
-      "type": "line",
-      "source": "maptiler_contours",
-      "source-layer": "contour",
-      "minzoom": 9.0,
-      "layout": {
-        "visibility": "visible"
-      },
-      "paint": {
-        "line-color": "hsla(200, 100%, 73%, 0.8)",
-        "line-width": {
-          "stops": [
-            [
-              10,
-              0.8
-            ],
-            [
-              14,
-              1.3
-            ]
-          ]
-        },
-        "line-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          9,
-          0.3,
-          14,
-          0.4,
-          18,
-          0.5
-        ]
-      },
-      "metadata": {
-        "sotlas-map-option": "contours"
-      },
-      "filter": [
-        "all",
-        [
-          "in",
-          "nth_line",
-          5,
-          10
-        ],
-        [
-          "==",
-          "glacier",
-          1
-        ]
-      ]
-    },
-    {
-      "id": "Glacier contour",
-      "type": "line",
-      "source": "maptiler_contours",
-      "source-layer": "contour",
-      "minzoom": 9.0,
-      "layout": {
-        "line-cap": "square",
-        "visibility": "visible"
-      },
-      "paint": {
-        "line-color": "hsl(200, 100%, 80%)",
-        "line-width": 0.8,
-        "line-opacity": 0.3
-      },
-      "metadata": {
-        "sotlas-map-option": "contours"
-      },
-      "filter": [
-        "all",
-        [
-          "!in",
-          "nth_line",
-          5,
-          10
-        ],
-        [
-          "==",
-          "glacier",
-          1
-        ]
-      ]
-    },
-    {
-      "id": "Glacier contour labels",
-      "type": "symbol",
-      "source": "maptiler_contours",
-      "source-layer": "contour",
-      "minzoom": 13.0,
-      "layout": {
-        "text-font": [
-          "Roboto Medium Italic",
-          "Noto Sans Italic"
-        ],
-        "text-size": {
-          "base": 1,
-          "stops": [
-            [
-              12,
-              8
-            ],
-            [
-              20,
-              12
-            ]
-          ]
-        },
-        "text-field": "{height}",
-        "visibility": "visible",
-        "text-padding": 1,
-        "symbol-placement": "line",
-        "symbol-avoid-edges": true,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "text-rotation-alignment": "map"
-      },
-      "paint": {
-        "icon-color": "hsl(200, 15%, 47%)",
-        "text-color": "hsl(200, 15%, 47%)",
-        "icon-opacity": 0.8,
-        "text-opacity": 0.8,
-        "text-halo-blur": 1,
-        "icon-halo-color": "hsla(0, 0%, 100%, 0.8)",
-        "icon-halo-width": 0.8,
-        "text-halo-color": "hsla(0, 0%, 100%, 0.8)",
-        "text-halo-width": 0.8
-      },
-      "metadata": {
-        "sotlas-map-option": "contours"
-      },
-      "filter": [
-        "all",
-        [
-          "==",
-          "$type",
-          "LineString"
-        ],
-        [
-          "in",
-          "nth_line",
-          10,
-          5
-        ],
-        [
-          ">",
-          "height",
-          0
-        ],
-        [
-          "has",
-          "glacier"
         ]
       ]
     },
@@ -9962,9 +9797,6 @@
             "Contour index",
             "Contour",
             "Contour labels",
-            "Glacier contour labels",
-            "Glacier contour",
-            "Glacier contour index",
             "Glacier cover",
             "Volcano labels (US)",
             "Peak labels (US)",

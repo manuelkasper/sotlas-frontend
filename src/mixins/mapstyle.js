@@ -171,8 +171,6 @@ export default {
             layer.layout.visibility = 'none'
           } else if (layer.id === 'Peak labels (US)' || layer.id === 'Volcano labels (US)') {
             layer.layout.visibility = 'visible'
-          } else if (layer.source === 'maptiler_contours') {
-            layer['source-layer'] = 'contour_ft'
           }
         })
       }
