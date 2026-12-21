@@ -559,7 +559,8 @@ export default {
   margin-bottom: 0.3rem;
 }
 .slope-resolution-option {
-  margin: 0.5rem 0.25rem 0.75rem 0.1rem;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0 0.45rem;
 }
 .slope-resolution-label {
   display: flex;
@@ -567,7 +568,7 @@ export default {
   gap: 0.5rem;
 }
 .slope-resolution-option :deep(.b-slider) {
-  margin: 0.3rem;
+  margin: 0.3rem 0;
 }
 .map-option {
   margin: 0.3em 0 0.3em 0.5em;
