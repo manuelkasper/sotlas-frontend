@@ -3,6 +3,7 @@ import api from './api.js'
 import { syncSnowCover } from '../snowcover.js'
 import { getRasterOpacity } from '../store.js'
 import { applyMapterhornContourSource } from '../mapterhorn.js'
+import { applySlopeClassesSource, refreshSlopeClassesResolution } from '../slope.js'
 
 // One lookup per page load, shared by every component that uses this mixin.
 let detectedCountry = null
@@ -159,6 +160,7 @@ export default {
       }
 
       applyMapterhornContourSource(style, this.$store.state.altitudeUnits === 'ft')
+      applySlopeClassesSource(style)
 
       // Patch units for SOTLAS summit labels
       if (this.$store.state.altitudeUnits === 'ft') {
@@ -254,6 +256,8 @@ export default {
       if (this.mapTypes[this.mapType].snow_depth) {
         syncSnowCover(map, this.localMapStyle, !!this.mapOptions.snow_depth)
       }
+
+      refreshSlopeClassesResolution(map)
     },
     patchStringTextField (textField, lang) {
       // Bare 'name' or Mapbox-style placeholders '{name}', '{name:en}',
@@ -389,6 +393,7 @@ export default {
           difficulty: true,
           contours: true,
           hillshading: true,
+          slope_classes: true,
           apiKeys: mapTilerKeys
         },
         'maptiler_winter': {
@@ -396,6 +401,7 @@ export default {
           group: 'World',
           contours: true,
           hillshading: true,
+          slope_classes: true,
           apiKeys: mapTilerKeys
         },
         // Austria

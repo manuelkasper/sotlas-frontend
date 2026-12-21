@@ -51,6 +51,20 @@ export function getRasterOpacity () {
   return rasterOpacity
 }
 
+// Kept outside Vuex so slope tile requests can read the latest value
+// without rebuilding the map style on every slider move.
+let slopeResolution = 5
+
+function clampSlopeResolution (value) {
+  const resolution = Math.round(Number(value))
+  if (!Number.isFinite(resolution)) return slopeResolution
+  return Math.min(10, Math.max(1, resolution))
+}
+
+export function getSlopeResolution () {
+  return slopeResolution
+}
+
 let mapOptions = {
   regions: false,
   contours: true,
@@ -63,7 +77,8 @@ let mapOptions = {
   webcamsType: 'daylight',
   terminator: false,
   alertDays: 7,
-  rasterOpacity: 0.75
+  rasterOpacity: 0.75,
+  slopeResolution: 5
 }
 let mapOptionsSettings = localStorage.getItem('mapOptions')
 if (mapOptionsSettings) {
@@ -75,6 +90,7 @@ if (mapOptionsSettings) {
   } catch (e) {}
 }
 mapOptions.rasterOpacity = rasterOpacity = clampRasterOpacity(mapOptions.rasterOpacity)
+mapOptions.slopeResolution = slopeResolution = clampSlopeResolution(mapOptions.slopeResolution)
 
 const store = createStore({
   state: {
@@ -218,6 +234,9 @@ const store = createStore({
       let value = mutation.value
       if (mutation.option === 'rasterOpacity') {
         rasterOpacity = value = clampRasterOpacity(value)
+      }
+      if (mutation.option === 'slopeResolution') {
+        slopeResolution = value = clampSlopeResolution(value)
       }
       state.mapOptions[mutation.option] = value
       localStorage.setItem('mapOptions', JSON.stringify(state.mapOptions))

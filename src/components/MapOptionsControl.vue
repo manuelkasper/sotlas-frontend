@@ -62,8 +62,17 @@
           </b-checkbox>
         </b-field>
         <b-field v-if="mapTypes[mapType].slope_classes" grouped>
-          <b-checkbox v-model="mapOptions.slope_classes" size="is-small" @update:model-value="setMapOption('slope_classes', $event)">Slope classes</b-checkbox>
+          <b-checkbox v-model="mapOptions.slope_classes" size="is-small" @update:model-value="setMapOption('slope_classes', $event)">Slope classes
+            <b-icon pack="fas" icon="info-circle" size="is-small" type="is-info" @click="showSlopeClassesInfo" />
+          </b-checkbox>
         </b-field>
+        <div v-if="worldSlopeClasses" class="slope-resolution-option">
+          <div class="slope-resolution-label">
+            <span>Slope resolution</span>
+            <span>{{ slopeResolution }} m</span>
+          </div>
+          <b-slider v-model="slopeResolution" :min="1" :max="10" :step="1" size="is-small" :tooltip="false" :disabled="!mapOptions.slope_classes" aria-label="Slope resolution" />
+        </div>
         <b-field v-if="mapTypes[mapType].snow_depth" grouped>
           <b-checkbox v-model="mapOptions.snow_depth" size="is-small" @update:model-value="setMapOption('snow_depth', $event)">Snow depth
             <b-icon pack="fas" icon="info-circle" size="is-small" type="is-info" @click="showSnowDepthInfo" />
@@ -200,6 +209,19 @@ export default {
         this.setMapOption('rasterOpacity', percent / 100)
       }
     },
+    worldSlopeClasses () {
+      return this.mapTypes[this.mapType].slope_classes && this.mapTypes[this.mapType].group === 'World'
+    },
+    slopeResolution: {
+      get () {
+        const value = Math.round(Number(this.mapOptions.slopeResolution))
+        if (!Number.isFinite(value)) return 5
+        return Math.min(10, Math.max(1, value))
+      },
+      set (resolution) {
+        this.setMapOption('slopeResolution', resolution)
+      }
+    },
     tipCountries () {
       return this.mapTypeGroups.map(group => group.code).filter(Boolean)
     },
@@ -294,6 +316,58 @@ export default {
       this.$buefy.dialog.alert({
         title: 'Hiking difficulty',
         message: '<p style="margin-bottom: 0.5em">The hiking difficulty grading uses the <a href="https://www.sac-cas.ch/fileadmin/Ausbildung_und_Sicherheit/Sicher_unterwegs/Sicher_unterwegs_Wandern/2020_Berg_Alpinwanderskala_EN.pdf" target="_blank">SAC scale</a>. Colors shown are as follows:</p><ul><li><span style="color: #cccc00">Yellow</span>: T1</li><li><span style="color: #cc0000">Red</span>: T2…T3</li><li><span style="color: #3333cc">Blue</span>: T4…T6</li></ul>',
+        type: 'is-info',
+        hasIcon: true,
+        icon: 'info-circle',
+        iconPack: 'fas'
+      })
+    },
+    slopeClassScale (breaks, colors) {
+      const columns = colors.length * 2
+      let html = `<div class="color-scale" style="margin-top: 1em; margin-bottom: 0.5em; grid-template-columns: repeat(${columns}, 1fr) auto;">`
+      colors.forEach((color, i) => {
+        const start = i * 2 + 1
+        html += `<div class="cscolor" style="background-color: ${color}; grid-column-start: ${start}; grid-column-end: ${start + 2};"></div>`
+      })
+      breaks.forEach((label, i) => {
+        if (i === 0) {
+          html += `<div class="cslabel" style="grid-column-start: 1; grid-column-end: 3; justify-self: start;">${label}</div>`
+          html += `<div class="cstick" style="grid-column-start: 1; grid-column-end: 2; justify-self: start;"></div>`
+        } else {
+          const col = i * 2
+          html += `<div class="cslabel" style="grid-column-start: ${col}; grid-column-end: ${col + 2};">${label}</div>`
+          html += `<div class="cstick" style="grid-column-start: ${col}; grid-column-end: ${col + 2};"></div>`
+        }
+      })
+      html += '<div class="csunit">°</div></div>'
+      return html
+    },
+    showSlopeClassesInfo (event) {
+      event.preventDefault()
+      const group = this.mapTypes[this.mapType].group
+      let intro
+      let breaks
+      let colors
+      if (group === 'France') {
+        intro = '<p style="margin-bottom: 0.5em"><a href="https://cartes.gouv.fr/explorer-les-cartes/" target="_blank">Slope classes from IGN</a>, from 30°.</p>'
+        breaks = [30, 35, 40, 45]
+        colors = ['rgb(241, 231, 11)', 'rgb(248, 111, 33)', 'rgb(227, 3, 91)', 'rgb(203, 135, 186)']
+      } else if (group === 'Norway') {
+        intro = '<p style="margin-bottom: 0.5em"><a href="https://www.varsom.no/snoskred/snoskredskolen/skredterreng/bratthet-og-utlopsomradekart/" target="_blank">Slope classes from NVE</a>, from 27°.</p>'
+        breaks = [27, 30, 35, 40, 45, 50]
+        colors = ['rgb(56, 168, 0)', 'rgb(255, 255, 0)', 'rgb(255, 170, 0)', 'rgb(255, 85, 0)', 'rgb(255, 0, 0)', 'rgb(115, 0, 0)']
+      } else if (group === 'Switzerland') {
+        intro = '<p style="margin-bottom: 0.5em"><a href="https://www.geo.admin.ch/en/dataset-26012026" target="_blank">Slope classes from swisstopo</a>, following the SLF scale from 30°.</p>'
+        breaks = [30, 35, 40, 45, 50]
+        colors = ['rgb(242, 229, 10)', 'rgb(244, 111, 36)', 'rgb(222, 5, 91)', 'rgb(200, 137, 187)', 'rgb(75, 75, 75)']
+      } else {
+        intro = '<p style="margin-bottom: 0.5em">Slope classes computed from Mapterhorn elevation data, using the SLF scale from 30°.</p>'
+        breaks = [30, 35, 40, 45, 50]
+        colors = ['rgb(242, 229, 10)', 'rgb(244, 111, 36)', 'rgb(222, 5, 91)', 'rgb(200, 137, 187)', 'rgb(75, 75, 75)']
+      }
+      this.$buefy.dialog.alert({
+        title: 'Slope classes',
+        message: intro + this.slopeClassScale(breaks, colors),
         type: 'is-info',
         hasIcon: true,
         icon: 'info-circle',
@@ -480,6 +554,20 @@ export default {
 }
 .raster-opacity-option :deep(.b-slider) {
   margin: 0.35rem 0.1rem 0.1rem;
+}
+.map-option .field:has(+ .slope-resolution-option) {
+  margin-bottom: 0.3rem;
+}
+.slope-resolution-option {
+  margin: 0.5rem 0.25rem 0.75rem 0.1rem;
+}
+.slope-resolution-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.slope-resolution-option :deep(.b-slider) {
+  margin: 0.3rem;
 }
 .map-option {
   margin: 0.3em 0 0.3em 0.5em;

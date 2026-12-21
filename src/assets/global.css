@@ -334,7 +334,8 @@ hr {
   line-height: normal;
 }
 
-/* Snow depth scale (used in popup from MapOptionsControl, but cannot be defined there due to use of $buefy.dialog.alert) */
+/* Color scale used in snow depth and slope class popups from MapOptionsControl.
+   It cannot be defined there because those popups use $buefy.dialog.alert. */
 .color-scale {
   overflow: hidden;
   display: grid;
