@@ -164,8 +164,14 @@ export function refreshSlopeClassesResolution (map) {
   if (!source || typeof source.setTiles !== 'function') {
     return
   }
+  // Country maps reuse the slope_classes source id for official rasters.
+  // Only the computed Outdoor/Winter source uses the sotlas-slope protocol.
+  const currentTiles = source.tiles && source.tiles[0]
+  if (!currentTiles || currentTiles.indexOf(PROTOCOL + '://') !== 0) {
+    return
+  }
   const tiles = [slopeTileUrl(getSlopeResolution())]
-  if (source.tiles && source.tiles[0] === tiles[0]) {
+  if (currentTiles === tiles[0]) {
     return
   }
   source.setTiles(tiles)
