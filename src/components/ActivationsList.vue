@@ -2,7 +2,7 @@
   <div>
     <CardPagination v-if="!$mq.desktop" :data="cardActivations" :paginated="true" :infinite="infinite">
       <template v-slot="{ row }">
-        <ActivationCard v-slot="{ row }" :activation="row" :ownCallsign="ownCallsign" @openQsoList="openQsoList" />
+        <ActivationCard :activation="row" :ownCallsign="ownCallsign" @openQsoList="openQsoList" />
       </template>
     </CardPagination>
     <b-table v-else class="auto-width" :narrowed="true" :paginated="true" :striped="true" :default-sort="['date', 'desc']" :per-page="perPage" :data="data" :row-class="rowClass">

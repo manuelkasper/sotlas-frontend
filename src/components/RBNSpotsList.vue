@@ -1,7 +1,7 @@
 <template>
   <CardPagination v-if="!$mq.desktop" :data="cardSpots" rowKey="_id" :infinite="infinite" :paginated="paginated">
     <template v-slot="{ row }">
-      <RBNSpotCard v-slot="{ row }" :class="recentClass(row.timeStamp)" :spot="row" :callsignLink="callsignLink" />
+      <RBNSpotCard :class="recentClass(row.timeStamp)" :spot="row" :callsignLink="callsignLink" />
     </template>
   </CardPagination>
   <b-table v-else :default-sort="['timeStamp', 'desc']" :narrowed="true" :striped="true" :data="data" :paginated="paginated" :per-page="perPage" :row-class="rowClass">
