@@ -272,8 +272,7 @@
       "layout": {
         "text-field": "{act}",
         "text-font": ["Noto Sans Bold"],
-        "text-size": {"stops": [[10, 8], [20, 16]]},
-        "text-offset": [0,0.1]
+        "text-size": {"stops": [[10, 8], [20, 16]]}
       },
       "paint": {"text-color": "rgba(255, 255, 255, 1)"}
     },
