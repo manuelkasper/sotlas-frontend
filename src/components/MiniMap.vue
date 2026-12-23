@@ -11,7 +11,10 @@
       <div v-if="canEnlarge" class="maplibregl-ctrl-top-left">
         <MapEnlargeControl :isEnlarged="isEnlarged" @enlarge="$emit('enlarge')" />
       </div>
-      <MglAttributionControl :compact="$mq.mobile" position="bottom-right" />
+      <MglAttributionControl :compact="maptoolkitStyle ? false : $mq.mobile" position="bottom-right" />
+      <a v-if="maptoolkitStyle" class="maptoolkit-logo" href="https://www.maptoolkit.org/" target="_blank" rel="noopener">
+        <img src="https://www.maptoolkit.org/assets/maptoolkit-attribution.png" alt="Maptoolkit">
+      </a>
 
       <MapRoute v-for="route in routes" :key="route.id" :route="route" />
       <MapPhoto v-for="photo in mapPhotos" :key="photo.filename" :summit="summit" :photo="photo"
@@ -291,5 +294,16 @@ export default {
   position: relative;
   width: 100%;
   height: 100%;
+}
+.maptoolkit-logo {
+  position: absolute;
+  left: 8px;
+  bottom: 36px;
+  z-index: 2;
+  line-height: 0;
+}
+.maptoolkit-logo img {
+  height: 24px;
+  display: block;
 }
 </style>

@@ -1,0 +1,1560 @@
+--- official/hiking.json
++++ sotlas/maptoolkit_summer.json
+@@ -1,6 +1,6 @@
+ {
+   "version": 8,
+-  "name": "Maptoolkit",
++  "name": "Maptoolkit Summer",
+   "center": [
+     14.079,
+     47.605
+@@ -2180,7 +2180,8 @@
+     "mtk": {
+       "type": "vector",
+       "url": "https://tiles.maptoolkit.org/mtk-contours.json",
+-      "maxzoom": 15
++      "maxzoom": 15,
++      "attribution": "© <a href=\"https://www.maptoolkit.com/copyright/\" target=\"_blank\" rel=\"noopener\">Maptoolkit</a> © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">Openstreetmap</a>"
+     },
+     "bathymetry": {
+       "url": "https://tiles.maptoolkit.org/raster_bathymetry.json",
+@@ -2224,6 +2225,22 @@
+       "url": "https://tiles.maptoolkit.org/rocks.json",
+       "type": "raster",
+       "tileSize": 360
++    },
++    "summits": {
++      "url": "https://api.maptiler.com/tiles/d6ccc3ec-a677-4fcd-a211-2f2da36965cb/tiles.json?key={maptilerkey}",
++      "type": "vector"
++    },
++    "summits_inactive": {
++      "url": "https://api.maptiler.com/tiles/ac4e1bc3-fbfb-4830-8279-675cc18f86f0/tiles.json?key={maptilerkey}",
++      "type": "vector"
++    },
++    "regions": {
++      "url": "https://api.maptiler.com/tiles/2d324268-fe52-4875-96ca-bc5692fc1225/tiles.json?key={maptilerkey}",
++      "type": "vector"
++    },
++    "az": {
++      "url": "https://api.maptiler.com/tiles/e3f0b69a-1a14-4a8c-933a-4c4e134fdaa3/tiles.json?key={maptilerkey}",
++      "type": "vector"
+     }
+   },
+   "layers": [
+@@ -3372,7 +3389,8 @@
+           "attachesTo": [
+             "relief_contour_multicolored"
+           ]
+-        }
++        },
++        "sotlas-map-option": "contours"
+       }
+     },
+     {
+@@ -3538,7 +3556,8 @@
+           "role": "main",
+           "group": "relief",
+           "key": "contour_multicolored"
+-        }
++        },
++        "sotlas-map-option": "contours"
+       }
+     },
+     {
+@@ -3571,7 +3590,8 @@
+       "metadata": {
+         "maptoolkit:legend": {
+           "hidden": true
+-        }
++        },
++        "sotlas-map-option": "hillshading"
+       }
+     },
+     {
+@@ -3604,7 +3624,8 @@
+       "metadata": {
+         "maptoolkit:legend": {
+           "hidden": true
+-        }
++        },
++        "sotlas-map-option": "hillshading"
+       }
+     },
+     {
+@@ -3637,7 +3658,8 @@
+       "metadata": {
+         "maptoolkit:legend": {
+           "hidden": true
+-        }
++        },
++        "sotlas-map-option": "hillshading"
+       }
+     },
+     {
+@@ -3676,7 +3698,8 @@
+       "metadata": {
+         "maptoolkit:legend": {
+           "hidden": true
+-        }
++        },
++        "sotlas-map-option": "hillshading"
+       }
+     },
+     {
+@@ -11263,7 +11286,7 @@
+         "text-font": [
+           "literal",
+           [
+-            "Ysabeau Regular"
++            "Rosario Regular"
+           ]
+         ],
+         "text-pitch-alignment": "viewport",
+@@ -11417,7 +11440,7 @@
+         "text-font": [
+           "literal",
+           [
+-            "Ysabeau Bold"
++            "Rosario Semibold"
+           ]
+         ],
+         "text-letter-spacing": 0.1,
+@@ -11489,7 +11512,8 @@
+           "attachesTo": [
+             "relief_contour_multicolored"
+           ]
+-        }
++        },
++        "sotlas-map-option": "contours"
+       }
+     },
+     {
+@@ -11610,7 +11634,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Bold"
++              "Rosario Semibold"
+             ]
+           ],
+           [
+@@ -11844,6 +11868,84 @@
+           "keyProperty": "type",
+           "rankProperty": "rank_new"
+         }
++      }
++    },
++    {
++      "id": "road_path_sac",
++      "type": "line",
++      "source": "mtk",
++      "source-layer": "road",
++      "minzoom": 12,
++      "filter": [
++        "all",
++        [
++          "==",
++          [
++            "geometry-type"
++          ],
++          "LineString"
++        ],
++        [
++          "has",
++          "sac_scale"
++        ],
++        [
++          "!",
++          [
++            "has",
++            "indoor"
++          ]
++        ]
++      ],
++      "layout": {
++        "line-cap": "round",
++        "line-join": "round",
++        "visibility": "visible"
++      },
++      "paint": {
++        "line-color": [
++          "match",
++          [
++            "get",
++            "sac_scale"
++          ],
++          "T1",
++          "rgba(255, 210, 0, 1)",
++          [
++            "T2",
++            "T3"
++          ],
++          "rgba(255, 80, 80, 1)",
++          [
++            "T4",
++            "T5",
++            "T6"
++          ],
++          "rgba(80, 80, 255, 1)",
++          "rgba(0, 0, 0, 0)"
++        ],
++        "line-width": [
++          "interpolate",
++          [
++            "exponential",
++            1.4
++          ],
++          [
++            "zoom"
++          ],
++          12,
++          1.1,
++          14,
++          1.8,
++          16,
++          3.0,
++          18,
++          5.4
++        ],
++        "line-opacity": 0.8
++      },
++      "metadata": {
++        "sotlas-map-option": "difficulty"
+       }
+     },
+     {
+@@ -11920,7 +12022,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Regular"
++              "Rosario Regular"
+             ]
+           ],
+           [
+@@ -12024,7 +12126,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Regular"
++              "Rosario Regular"
+             ]
+           ],
+           [
+@@ -12130,7 +12232,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Regular"
++              "Rosario Regular"
+             ]
+           ],
+           [
+@@ -12226,7 +12328,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Extrabold Italic"
++              "Rosario Bold Italic"
+             ]
+           ],
+           [
+@@ -12329,7 +12431,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Regular"
++              "Rosario Regular"
+             ]
+           ],
+           [
+@@ -12438,7 +12540,7 @@
+         "text-font": [
+           "literal",
+           [
+-            "Ysabeau Extrabold Italic"
++            "Rosario Bold Italic"
+           ]
+         ],
+         "text-pitch-alignment": "viewport",
+@@ -12583,7 +12685,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -12741,7 +12843,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -12958,7 +13060,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Italic"
++              "Rosario Italic"
+             ]
+           ],
+           [
+@@ -13160,48 +13262,48 @@
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "capital",
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "big_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "small_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "other",
+             [
+               "literal",
+               [
+-                "Ysabeau Italic"
++                "Rosario Italic"
+               ]
+             ],
+             "park",
+             [
+               "literal",
+               [
+-                "Ysabeau Medium Italic"
++                "Rosario Medium Italic"
+               ]
+             ],
+             [
+               "literal",
+               [
+-                "Ysabeau Extrabold Italic"
++                "Rosario Bold Italic"
+               ]
+             ]
+           ],
+@@ -13597,7 +13699,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Bold"
++              "Rosario Semibold"
+             ]
+           ],
+           [
+@@ -13939,7 +14041,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Regular"
++              "Rosario Regular"
+             ]
+           ],
+           [
+@@ -14093,7 +14195,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -14285,7 +14387,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -14510,7 +14612,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Italic"
++              "Rosario Italic"
+             ]
+           ],
+           [
+@@ -14746,48 +14848,48 @@
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "capital",
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "big_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "small_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "other",
+             [
+               "literal",
+               [
+-                "Ysabeau Italic"
++                "Rosario Italic"
+               ]
+             ],
+             "park",
+             [
+               "literal",
+               [
+-                "Ysabeau Medium Italic"
++                "Rosario Medium Italic"
+               ]
+             ],
+             [
+               "literal",
+               [
+-                "Ysabeau Extrabold Italic"
++                "Rosario Bold Italic"
+               ]
+             ]
+           ],
+@@ -15139,7 +15241,7 @@
+         "text-font": [
+           "literal",
+           [
+-            "Ysabeau Bold"
++            "Rosario Semibold"
+           ]
+         ],
+         "text-size": 15.28,
+@@ -15153,10 +15255,38 @@
+         ]
+       },
+       "paint": {
+-        "text-color": "hsla(-9, 50%, 50%, 1)",
++        "text-color": [
++          "case",
++          [
++            "has",
++            "via_ferrata_scale"
++          ],
++          "hsla(-9, 50%, 50%, 1)",
++          [
++            "match",
++            [
++              "get",
++              "sac_scale"
++            ],
++            "T1",
++            "rgba(255, 210, 0, 1)",
++            [
++              "T2",
++              "T3"
++            ],
++            "rgba(255, 80, 80, 1)",
++            [
++              "T4",
++              "T5",
++              "T6"
++            ],
++            "rgba(80, 80, 255, 1)",
++            "hsla(-9, 50%, 50%, 1)"
++          ]
++        ],
+         "text-halo-blur": 0.5,
+-        "text-halo-color": "hsla(-9, 50%, 100%, 0.8)",
+-        "text-halo-width": 0.5
++        "text-halo-color": "hsla(0, 0%, 100%, 0.95)",
++        "text-halo-width": 1.2
+       },
+       "metadata": {
+         "maptoolkit:legend": {
+@@ -15188,7 +15318,8 @@
+               }
+             }
+           ]
+-        }
++        },
++        "sotlas-map-option": "difficulty"
+       }
+     },
+     {
+@@ -15257,9 +15388,9 @@
+           [
+             "literal",
+             [
+-              2,
++              4,
+               6,
+-              5,
++              3,
+               6
+             ]
+           ],
+@@ -15267,9 +15398,9 @@
+           [
+             "literal",
+             [
+-              3,
++              6,
+               10,
+-              8,
++              5,
+               10
+             ]
+           ]
+@@ -15304,7 +15435,7 @@
+         "text-font": [
+           "literal",
+           [
+-            "Ysabeau Extrabold Italic"
++            "Rosario Bold"
+           ]
+         ],
+         "text-pitch-alignment": "viewport",
+@@ -15424,7 +15555,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Bold"
++              "Rosario Semibold"
+             ]
+           ],
+           [
+@@ -15617,7 +15748,7 @@
+         "text-font": [
+           "literal",
+           [
+-            "Ysabeau Extrabold Italic"
++            "Rosario Bold"
+           ]
+         ],
+         "text-pitch-alignment": "viewport",
+@@ -15782,7 +15913,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Bold"
++              "Rosario Semibold"
+             ]
+           ],
+           [
+@@ -16160,7 +16291,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Bold"
++              "Rosario Semibold"
+             ]
+           ],
+           [
+@@ -16436,7 +16567,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -16628,7 +16759,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -16855,7 +16986,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -17059,7 +17190,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Italic"
++              "Rosario Italic"
+             ]
+           ],
+           [
+@@ -17332,48 +17463,48 @@
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "capital",
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "big_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "small_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "other",
+             [
+               "literal",
+               [
+-                "Ysabeau Italic"
++                "Rosario Italic"
+               ]
+             ],
+             "park",
+             [
+               "literal",
+               [
+-                "Ysabeau Medium Italic"
++                "Rosario Medium Italic"
+               ]
+             ],
+             [
+               "literal",
+               [
+-                "Ysabeau Extrabold Italic"
++                "Rosario Bold Italic"
+               ]
+             ]
+           ],
+@@ -17773,7 +17904,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Bold"
++              "Rosario Semibold"
+             ]
+           ],
+           [
+@@ -18166,7 +18297,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -18358,7 +18489,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -18585,7 +18716,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -18789,7 +18920,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Italic"
++              "Rosario Italic"
+             ]
+           ],
+           [
+@@ -19062,48 +19193,48 @@
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "capital",
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "big_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "small_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "other",
+             [
+               "literal",
+               [
+-                "Ysabeau Italic"
++                "Rosario Italic"
+               ]
+             ],
+             "park",
+             [
+               "literal",
+               [
+-                "Ysabeau Medium Italic"
++                "Rosario Medium Italic"
+               ]
+             ],
+             [
+               "literal",
+               [
+-                "Ysabeau Extrabold Italic"
++                "Rosario Bold Italic"
+               ]
+             ]
+           ],
+@@ -19484,7 +19615,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -19668,7 +19799,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -19887,7 +20018,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Medium Italic"
++              "Rosario Medium Italic"
+             ]
+           ],
+           [
+@@ -20083,7 +20214,7 @@
+           [
+             "literal",
+             [
+-              "Ysabeau Italic"
++              "Rosario Italic"
+             ]
+           ],
+           [
+@@ -20348,48 +20479,48 @@
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "capital",
+             [
+               "literal",
+               [
+-                "Ysabeau Small Caps Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "big_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Bold"
++                "Rosario Bold"
+               ]
+             ],
+             "small_place",
+             [
+               "literal",
+               [
+-                "Ysabeau Regular"
++                "Rosario Regular"
+               ]
+             ],
+             "other",
+             [
+               "literal",
+               [
+-                "Ysabeau Italic"
++                "Rosario Italic"
+               ]
+             ],
+             "park",
+             [
+               "literal",
+               [
+-                "Ysabeau Medium Italic"
++                "Rosario Medium Italic"
+               ]
+             ],
+             [
+               "literal",
+               [
+-                "Ysabeau Extrabold Italic"
++                "Rosario Bold Italic"
+               ]
+             ]
+           ],
+@@ -20660,8 +20791,681 @@
+           "instance": true,
+           "keyProperty": "type",
+           "rankProperty": "rank"
++        }
++      }
++    },
++    {
++      "id": "summits_az",
++      "type": "fill",
++      "metadata": {
++        "sotlas-map-option": "az"
++      },
++      "source": "az",
++      "source-layer": "az",
++      "layout": {
++        "visibility": "none"
++      },
++      "minzoom": 12,
++      "paint": {
++        "fill-antialias": false,
++        "fill-color": "rgba(124, 58, 237, 1)",
++        "fill-opacity": {
++          "stops": [
++            [
++              12,
++              0
++            ],
++            [
++              12.5,
++              0.3
++            ]
++          ]
++        }
++      }
++    },
++    {
++      "id": "summits_az_border",
++      "type": "line",
++      "metadata": {
++        "sotlas-map-option": "az"
++      },
++      "source": "az",
++      "source-layer": "az",
++      "layout": {
++        "visibility": "none"
++      },
++      "minzoom": 14,
++      "paint": {
++        "line-color": "rgba(91, 33, 182, 1)",
++        "line-opacity": {
++          "stops": [
++            [
++              12,
++              0
++            ],
++            [
++              12.5,
++              0.5
++            ]
++          ]
++        },
++        "line-width": {
++          "stops": [
++            [
++              14,
++              1
++            ],
++            [
++              16,
++              2.5
++            ]
++          ]
++        },
++        "line-dasharray": [
++          1,
++          1
++        ]
++      }
++    },
++    {
++      "id": "summits_selected",
++      "type": "circle",
++      "source": "summits",
++      "source-layer": "summits",
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "visibility": "visible"
++      },
++      "paint": {
++        "circle-color": "rgba(2, 153, 243, 1)",
++        "circle-radius": {
++          "stops": [
++            [
++              6,
++              15
++            ],
++            [
++              20,
++              50
++            ]
++          ]
++        },
++        "circle-opacity": 0.75,
++        "circle-stroke-color": "rgba(210, 255, 0, 0.05)",
++        "circle-stroke-width": 0,
++        "circle-stroke-opacity": 1,
++        "circle-blur": 0.7
++      }
++    },
++    {
++      "id": "summits_names",
++      "type": "symbol",
++      "source": "summits",
++      "source-layer": "summits",
++      "minzoom": 10,
++      "maxzoom": 24,
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "visibility": "visible",
++        "text-field": "{name}\n{code}\n{alt} m",
++        "text-size": {
++          "stops": [
++            [
++              10,
++              10
++            ],
++            [
++              20,
++              16
++            ]
++          ]
++        },
++        "text-font": [
++          "Noto Sans Regular"
++        ],
++        "text-anchor": "bottom",
++        "text-offset": {
++          "stops": [
++            [
++              10,
++              [
++                0,
++                -1
++              ]
++            ],
++            [
++              20,
++              [
++                0,
++                -2
++              ]
++            ]
++          ]
++        },
++        "icon-size": 1,
++        "symbol-spacing": 250,
++        "symbol-avoid-edges": false,
++        "text-keep-upright": true,
++        "text-transform": "none",
++        "text-optional": false,
++        "text-allow-overlap": {
++          "stops": [
++            [
++              18,
++              false
++            ],
++            [
++              19,
++              true
++            ]
++          ]
++        },
++        "text-ignore-placement": false,
++        "text-justify": "center",
++        "text-rotate": 0
++      },
++      "paint": {
++        "text-color": "rgba(51, 51, 51, 1)",
++        "text-halo-color": "rgba(255, 255, 255, 1)",
++        "text-halo-width": 1,
++        "text-halo-blur": 1
++      }
++    },
++    {
++      "id": "summits_circles_all",
++      "type": "circle",
++      "source": "summits",
++      "source-layer": "summits",
++      "layout": {
++        "visibility": "none"
++      },
++      "paint": {
++        "circle-stroke-color": "rgba(255, 255, 255, 1)",
++        "circle-color": [
++          "match",
++          [
++            "get",
++            "points"
++          ],
++          [
++            1
++          ],
++          "rgba(77, 122, 32, 0.5)",
++          [
++            2
++          ],
++          "rgba(109, 165, 54, 0.5)",
++          [
++            4
++          ],
++          "rgba(174, 167, 39, 0.5)",
++          [
++            6
++          ],
++          "rgba(239, 168, 24, 0.5)",
++          [
++            8
++          ],
++          "rgba(220, 93, 4, 0.5)",
++          [
++            10
++          ],
++          "rgba(200, 16, 30, 0.5)",
++          "#000"
++        ],
++        "circle-stroke-width": {
++          "stops": [
++            [
++              4,
++              0
++            ],
++            [
++              15,
++              1
++            ]
++          ]
++        },
++        "circle-radius": {
++          "stops": [
++            [
++              0,
++              0.05
++            ],
++            [
++              10,
++              2.5
++            ],
++            [
++              22,
++              12
++            ]
++          ]
+         }
+       }
++    },
++    {
++      "id": "summits_circles",
++      "type": "circle",
++      "source": "summits",
++      "source-layer": "summits",
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "visibility": "visible"
++      },
++      "paint": {
++        "circle-stroke-color": "rgba(255, 255, 255, 1)",
++        "circle-color": [
++          "match",
++          [
++            "get",
++            "points"
++          ],
++          [
++            1
++          ],
++          "rgba(77, 122, 32, 1)",
++          [
++            2
++          ],
++          "rgba(109, 165, 54, 1)",
++          [
++            4
++          ],
++          "rgba(174, 167, 39, 1)",
++          [
++            6
++          ],
++          "rgba(239, 168, 24, 1)",
++          [
++            8
++          ],
++          "rgba(220, 93, 4, 1)",
++          [
++            10
++          ],
++          "rgba(200, 16, 30, 1)",
++          "#000"
++        ],
++        "circle-stroke-width": {
++          "stops": [
++            [
++              4,
++              0
++            ],
++            [
++              15,
++              2
++            ]
++          ]
++        },
++        "circle-radius": {
++          "stops": [
++            [
++              0,
++              0.1
++            ],
++            [
++              10,
++              8
++            ],
++            [
++              22,
++              20
++            ]
++          ]
++        }
++      }
++    },
++    {
++      "id": "summits_activations",
++      "type": "symbol",
++      "source": "summits",
++      "source-layer": "summits",
++      "minzoom": 10,
++      "maxzoom": 24,
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "text-field": "{act}",
++        "text-font": [
++          "Noto Sans Bold"
++        ],
++        "text-size": {
++          "stops": [
++            [
++              10,
++              8
++            ],
++            [
++              20,
++              16
++            ]
++          ]
++        },
++        "text-offset": [
++          0,
++          0
++        ]
++      },
++      "paint": {
++        "text-color": "rgba(255, 255, 255, 1)"
++      }
++    },
++    {
++      "id": "summits_highlight",
++      "type": "circle",
++      "source": "summits",
++      "source-layer": "summits",
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "visibility": "visible"
++      },
++      "paint": {
++        "circle-color": "rgba(2, 243, 198, 1)",
++        "circle-radius": {
++          "stops": [
++            [
++              6,
++              15
++            ],
++            [
++              20,
++              50
++            ]
++          ]
++        },
++        "circle-opacity": 0.75,
++        "circle-blur": 0.7
++      }
++    },
++    {
++      "id": "summits_highlight_alerts",
++      "type": "circle",
++      "source": "summits",
++      "source-layer": "summits",
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "visibility": "visible"
++      },
++      "paint": {
++        "circle-color": "rgba(210, 255, 0, 1)",
++        "circle-radius": {
++          "stops": [
++            [
++              6,
++              15
++            ],
++            [
++              20,
++              50
++            ]
++          ]
++        },
++        "circle-opacity": 0.55,
++        "circle-blur": 0.7
++      }
++    },
++    {
++      "id": "summits_inactive_names",
++      "type": "symbol",
++      "metadata": {
++        "sotlas-map-option": "inactive"
++      },
++      "source": "summits_inactive",
++      "source-layer": "summits_inactive",
++      "minzoom": 10,
++      "maxzoom": 24,
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "visibility": "none",
++        "text-field": "{name}\n{code}\n{alt} m\n(inactive)",
++        "text-size": {
++          "stops": [
++            [
++              10,
++              10
++            ],
++            [
++              20,
++              16
++            ]
++          ]
++        },
++        "text-font": [
++          "Noto Sans Regular"
++        ],
++        "text-anchor": "bottom",
++        "text-offset": {
++          "stops": [
++            [
++              10,
++              [
++                0,
++                -1
++              ]
++            ],
++            [
++              20,
++              [
++                0,
++                -2
++              ]
++            ]
++          ]
++        },
++        "icon-size": 1,
++        "symbol-spacing": 250,
++        "symbol-avoid-edges": false,
++        "text-keep-upright": true,
++        "text-transform": "none",
++        "text-optional": false,
++        "text-allow-overlap": {
++          "stops": [
++            [
++              18,
++              false
++            ],
++            [
++              19,
++              true
++            ]
++          ]
++        },
++        "text-ignore-placement": false,
++        "text-justify": "center",
++        "text-rotate": 0
++      },
++      "paint": {
++        "text-color": "rgba(51, 51, 51, 1)",
++        "text-halo-color": "rgba(255, 255, 255, 1)",
++        "text-halo-width": 1,
++        "text-halo-blur": 1,
++        "text-opacity": 1
++      }
++    },
++    {
++      "id": "summits_inactive_circles",
++      "type": "circle",
++      "metadata": {
++        "sotlas-map-option": "inactive"
++      },
++      "source": "summits_inactive",
++      "source-layer": "summits_inactive",
++      "filter": [
++        "all",
++        [
++          "in",
++          "code"
++        ]
++      ],
++      "layout": {
++        "visibility": "none"
++      },
++      "paint": {
++        "circle-stroke-color": "rgba(255, 255, 255, 1)",
++        "circle-color": [
++          "match",
++          [
++            "get",
++            "points"
++          ],
++          [
++            1
++          ],
++          "rgba(77, 122, 32, 0.5)",
++          [
++            2
++          ],
++          "rgba(109, 165, 54, 0.5)",
++          [
++            4
++          ],
++          "rgba(174, 167, 39, 0.5)",
++          [
++            6
++          ],
++          "rgba(239, 168, 24, 0.5)",
++          [
++            8
++          ],
++          "rgba(220, 93, 4, 0.5)",
++          [
++            10
++          ],
++          "rgba(200, 16, 30, 0.5)",
++          "#000"
++        ],
++        "circle-stroke-width": {
++          "stops": [
++            [
++              4,
++              0
++            ],
++            [
++              15,
++              2
++            ]
++          ]
++        },
++        "circle-radius": {
++          "stops": [
++            [
++              0,
++              0.1
++            ],
++            [
++              10,
++              8
++            ],
++            [
++              22,
++              20
++            ]
++          ]
++        }
++      }
++    },
++    {
++      "id": "regions_areas",
++      "type": "fill",
++      "metadata": {
++        "sotlas-map-option": "regions"
++      },
++      "source": "regions",
++      "source-layer": "areas",
++      "minzoom": 0,
++      "layout": {
++        "visibility": "none"
++      },
++      "paint": {
++        "fill-opacity": 0.1,
++        "fill-antialias": false,
++        "fill-color": "rgba(0, 0, 0, 1)"
++      }
++    },
++    {
++      "id": "regions_labels",
++      "type": "symbol",
++      "metadata": {
++        "sotlas-map-option": "regions"
++      },
++      "source": "regions",
++      "source-layer": "labels",
++      "layout": {
++        "visibility": "none",
++        "text-field": "{region}",
++        "text-anchor": "top-left",
++        "text-justify": "center",
++        "text-offset": [
++          0.3,
++          0.3
++        ],
++        "text-font": [
++          "Noto Sans Regular"
++        ],
++        "text-size": {
++          "stops": [
++            [
++              6,
++              8
++            ],
++            [
++              10,
++              16
++            ]
++          ]
++        }
++      },
++      "paint": {
++        "text-halo-color": "rgba(255, 255, 255, 1)",
++        "text-halo-width": 0.5,
++        "text-halo-blur": 1,
++        "text-translate": [
++          0,
++          0
++        ]
++      }
+     }
+   ]
+ }

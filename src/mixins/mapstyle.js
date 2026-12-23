@@ -27,6 +27,8 @@ function detectCountry () {
 const localStyleLoaders = {
   maptiler_outdoor: () => import('../assets/maptiler_outdoor.json'),
   maptiler_winter: () => import('../assets/maptiler_winter.json'),
+  maptoolkit_summer: () => import('../assets/maptoolkit_summer.json'),
+  maptoolkit_winter: () => import('../assets/maptoolkit_winter.json'),
   basemapat: () => import('../assets/basemapat.json'),
   caltopo: () => import('../assets/caltopo.json'),
   norkart: () => import('../assets/norkart.json'),
@@ -47,6 +49,16 @@ const localStyleLoaders = {
 
 const localStyleCache = {}
 const localStylePromises = {}
+
+function mapOptionLayerVisibility (layer, options) {
+  const option = layer.metadata && layer.metadata['sotlas-map-option']
+  if (!option || !options) {
+    return null
+  }
+  const enabled = !!options[option]
+  const invert = !!layer.metadata['sotlas-map-option-invert']
+  return (invert ? !enabled : enabled) ? 'visible' : 'none'
+}
 
 function loadLocalStyle (type) {
   if (!localStyleLoaders[type]) {
@@ -125,12 +137,10 @@ export default {
       // is the MapLibre default, and only "nearest" (slope classes) differs.
       const rasterOpacity = getRasterOpacity()
       style.layers.forEach(layer => {
-        if (layer.metadata && layer.metadata['sotlas-map-option'] && this.initialMapOptions) {
-          if (this.initialMapOptions[layer.metadata['sotlas-map-option']]) {
-            layer.layout.visibility = 'visible'
-          } else {
-            layer.layout.visibility = 'none'
-          }
+        const optionVisibility = mapOptionLayerVisibility(layer, this.initialMapOptions)
+        if (optionVisibility) {
+          if (!layer.layout) layer.layout = {}
+          layer.layout.visibility = optionVisibility
         }
         if (layer.metadata && layer.metadata['sotlas-raster-opacity']) {
           if (!layer.paint) layer.paint = {}
@@ -155,8 +165,13 @@ export default {
         }
       })
       style.glyphs = applyPlaceholders(style.glyphs)
-      if (style.sprite) {
+      if (typeof style.sprite === 'string') {
         style.sprite = applyPlaceholders(style.sprite)
+      } else if (Array.isArray(style.sprite)) {
+        style.sprite = style.sprite.map(sprite => {
+          if (!sprite || typeof sprite !== 'object') return sprite
+          return { ...sprite, url: applyPlaceholders(sprite.url) }
+        })
       }
 
       applyMapterhornContourSource(style, this.$store.state.altitudeUnits === 'ft')
@@ -195,6 +210,9 @@ export default {
       } else {
         return 'metric'
       }
+    },
+    maptoolkitStyle () {
+      return this.mapType === 'maptoolkit_summer' || this.mapType === 'maptoolkit_winter'
     }
   },
   methods: {
@@ -241,12 +259,9 @@ export default {
       // opacity to every tagged raster base map.
       const rasterOpacity = getRasterOpacity()
       map.getStyle().layers.forEach(layer => {
-        if (layer.metadata && layer.metadata['sotlas-map-option']) {
-          if (this.mapOptions[layer.metadata['sotlas-map-option']]) {
-            map.setLayoutProperty(layer.id, 'visibility', 'visible')
-          } else {
-            map.setLayoutProperty(layer.id, 'visibility', 'none')
-          }
+        const optionVisibility = mapOptionLayerVisibility(layer, this.mapOptions)
+        if (optionVisibility) {
+          map.setLayoutProperty(layer.id, 'visibility', optionVisibility)
         }
         if (layer.metadata && layer.metadata['sotlas-raster-opacity']) {
           map.setPaintProperty(layer.id, 'raster-opacity', rasterOpacity)
@@ -398,6 +413,23 @@ export default {
         },
         'maptiler_winter': {
           name: 'MapTiler Winter',
+          group: 'World',
+          contours: true,
+          hillshading: true,
+          slope_classes: true,
+          apiKeys: mapTilerKeys
+        },
+        'maptoolkit_summer': {
+          name: 'Maptoolkit Summer',
+          group: 'World',
+          difficulty: true,
+          contours: true,
+          hillshading: true,
+          slope_classes: true,
+          apiKeys: mapTilerKeys
+        },
+        'maptoolkit_winter': {
+          name: 'Maptoolkit Winter',
           group: 'World',
           contours: true,
           hillshading: true,

@@ -1,8 +1,9 @@
 import { addProtocol } from '@maptiler/sdk'
 import { getSlopeResolution } from './store.js'
 
-// Slope classes for Outdoor/Winter are derived in the browser from the
-// Mapterhorn DEM already used for hillshading and contours.
+// Slope classes for world maps are derived in the browser from the
+// Mapterhorn DEM. Outdoor/Winter already use that DEM for hillshading
+// and contours; Maptoolkit styles keep their own terrain sources.
 const PROTOCOL = 'sotlas-slope'
 const SOURCE = 'slope_classes'
 const LAYER = 'slope_classes'
@@ -130,10 +131,15 @@ function slopeLayer () {
   }
 }
 
-// Outdoor/Winter already include the Mapterhorn DEM. Country styles keep
+// World styles that can host computed slope classes: MapTiler Outdoor/Winter
+// (mapterhorn) and Maptoolkit Summer/Winter (rgb-tiles). Country styles keep
 // their own official slope rasters and are left unchanged.
+function supportsComputedSlopeClasses (style) {
+  return !!(style.sources && (style.sources.mapterhorn || style.sources['rgb-tiles']))
+}
+
 export function applySlopeClassesSource (style) {
-  if (!style.sources || !style.sources.mapterhorn) {
+  if (!supportsComputedSlopeClasses(style)) {
     return style
   }
 
@@ -147,7 +153,12 @@ export function applySlopeClassesSource (style) {
   }
 
   if (!style.layers.some(layer => layer.id === LAYER)) {
-    const hillshadeIndex = style.layers.findIndex(layer => layer.id === 'Hillshade')
+    let hillshadeIndex = -1
+    style.layers.forEach((layer, index) => {
+      if (layer.id === 'Hillshade' || layer.type === 'hillshade') {
+        hillshadeIndex = index
+      }
+    })
     const layer = slopeLayer()
     if (hillshadeIndex >= 0) {
       style.layers.splice(hillshadeIndex + 1, 0, layer)
@@ -165,7 +176,7 @@ export function refreshSlopeClassesResolution (map) {
     return
   }
   // Country maps reuse the slope_classes source id for official rasters.
-  // Only the computed Outdoor/Winter source uses the sotlas-slope protocol.
+  // Only the computed world-map source uses the sotlas-slope protocol.
   const currentTiles = source.tiles && source.tiles[0]
   if (!currentTiles || currentTiles.indexOf(PROTOCOL + '://') !== 0) {
     return
