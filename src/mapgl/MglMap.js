@@ -2,6 +2,7 @@ import { defineComponent, h, markRaw, nextTick, onBeforeUnmount, onMounted, prov
 import { Map } from 'maplibre-gl'
 import { isInitializedSymbol, isLoadedSymbol, mapSymbol } from './keys.js'
 import { isDeepEqual } from './utils.js'
+import { getWebGLSupportError, showWebGLWarning } from './webgl.js'
 
 // Only the events SOTLAS actually listens to. Unlike the general-purpose
 // vue-maplibre-gl wrapper, this module isn't meant to forward the full
@@ -49,6 +50,12 @@ export default defineComponent({
     })
 
     function initialize () {
+      const webglError = getWebGLSupportError()
+      if (webglError) {
+        showWebGLWarning(container.value, webglError)
+        return
+      }
+
       const opts = {
         container: container.value,
         style: props.mapStyle,
@@ -97,7 +104,7 @@ export default defineComponent({
     onBeforeUnmount(dispose)
 
     return () => [
-      h('div', { ref: container, style: { width: '100%', height: '100%' } }),
+      h('div', { ref: container, style: { width: '100%', height: '100%', position: 'relative' } }),
       isInitialized.value && slots.default ? slots.default() : undefined
     ]
   }

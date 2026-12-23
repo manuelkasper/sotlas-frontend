@@ -405,7 +405,7 @@ export default {
   vertical-align: baseline;
 }
 /* Fix overrides from maplibre-gl.css / Bulma 1.0.
-   .maplibregl-ctrl-group button sets display:block; width/height:29px (MapTiler: 33px);
+   .maplibregl-ctrl-group button sets display:block; width/height:29px;
    padding:0. Restore shrink-wrapped is-small sizing. font-size uses
    --bulma-control-size because Bulma 1.0's .button.is-small only sets that
    variable, while .control { font-size: 1rem } wins if class="control" is on
