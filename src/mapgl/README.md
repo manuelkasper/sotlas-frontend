@@ -47,7 +47,8 @@ now talking to `maplibre-gl` directly.
   with `compact-show` on (re)creation, so the control still renders expanded
   until the map is dragged or the control is clicked, same as upstream.
 - **PMTiles** (`index.js`): the `pmtiles` protocol is registered once when
-  this module loads, so style sources can use `pmtiles://` URLs.
+  this module loads. Style sources point at TileJSON URLs whose `tiles`
+  entries use `pmtiles://` archive templates.
 - **WebGL2** (`webgl.js`): `MglMap` checks for WebGL2 before creating the
   map. Without it, MapLibre would fall back to WebGL1 and draw only part
   of the style.

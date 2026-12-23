@@ -2227,19 +2227,19 @@
       "tileSize": 360
     },
     "summits": {
-      "url": "pmtiles://{summits}",
+      "url": "{tiles}/summits.json",
       "type": "vector"
     },
     "summits_inactive": {
-      "url": "pmtiles://{summits_inactive}",
+      "url": "{tiles}/summits_inactive.json",
       "type": "vector"
     },
     "regions": {
-      "url": "pmtiles://{regions}",
+      "url": "{tiles}/regions.json",
       "type": "vector"
     },
     "az": {
-      "url": "pmtiles://{az}",
+      "url": "{tiles}/az.json",
       "type": "vector"
     }
   },

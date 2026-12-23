@@ -72,19 +72,19 @@
     },
     "summits": {
       "type": "vector",
-      "url": "pmtiles://{summits}"
+      "url": "{tiles}/summits.json"
     },
     "summits_inactive": {
       "type": "vector",
-      "url": "pmtiles://{summits_inactive}"
+      "url": "{tiles}/summits_inactive.json"
     },
     "regions": {
       "type": "vector",
-      "url": "pmtiles://{regions}"
+      "url": "{tiles}/regions.json"
     },
     "az": {
       "type": "vector",
-      "url": "pmtiles://{az}"
+      "url": "{tiles}/az.json"
     },
     "mtk": {
       "url": "https://tiles.maptoolkit.org/mtk-contours.json",

@@ -7,8 +7,6 @@ import { applySlopeClassesSource, refreshSlopeClassesResolution } from '../slope
 // One lookup per page load, shared by every component that uses this mixin.
 let detectedCountry = null
 let detectedCountryPromise = null
-let tileUrls = null
-let tileUrlsPromise = null
 
 function detectCountry () {
   if (!detectedCountryPromise) {
@@ -21,26 +19,6 @@ function detectCountry () {
       .catch(() => null)
   }
   return detectedCountryPromise
-}
-
-function loadTileUrls () {
-  if (!tileUrlsPromise) {
-    tileUrlsPromise = axios.get(import.meta.env.VITE_TILES_URL + '/current.json', { ignoreError: true })
-      .then(response => {
-        const urls = response.data && response.data.urls
-        if (!urls || typeof urls !== 'object') {
-          throw new Error('current.json is missing urls')
-        }
-        tileUrls = urls
-        return tileUrls
-      })
-      .catch(error => {
-        console.error(error)
-        tileUrls = {}
-        return tileUrls
-      })
-  }
-  return tileUrlsPromise
 }
 
 // Dynamic imports so Vite emits one chunk per style. The map views fetch
@@ -97,11 +75,6 @@ function loadLocalStyle (type) {
 
 export default {
   created () {
-    if (this.loadMapStyle && !this.tileUrls) {
-      loadTileUrls().then(urls => {
-        if (!this._mapStyleUnmounted) this.tileUrls = urls
-      })
-    }
     if (this.userCountry) return
     detectCountry().then(country => {
       if (!this._mapStyleUnmounted) this.userCountry = country
@@ -143,7 +116,7 @@ export default {
     },
     mapStyle () {
       // Local styles: fetched as their own chunk, then cloned and patched.
-      if (this.localMapStyleType !== this.mapType || !this.localMapStyle || !this.tileUrls) {
+      if (this.localMapStyleType !== this.mapType || !this.localMapStyle) {
         return null
       }
       let style = JSON.parse(JSON.stringify(this.localMapStyle))
@@ -167,11 +140,7 @@ export default {
       })
 
       const placeholders = { ...(this.mapTypes[this.mapType].apiKeys || {}) }
-      Object.entries(this.tileUrls).forEach(([name, url]) => {
-        if (typeof url === 'string' && url) {
-          placeholders['{' + name + '}'] = url
-        }
-      })
+      placeholders['{tiles}'] = (import.meta.env.VITE_TILES_URL || '').replace(/\/$/, '')
       const applyPlaceholders = (value) => {
         if (typeof value !== 'string') return value
         return Object.entries(placeholders).reduce((text, [token, replacement]) => {
@@ -375,7 +344,7 @@ export default {
   },
   data () {
     // Placeholder tokens in local style JSON, resolved when the style is applied.
-    // Tile archive URLs use the same mechanism: {summits}, {regions}, {az}.
+    // SOTLAS TileJSON URLs use {tiles} for VITE_TILES_URL.
     const osKeys = {
       '{oskey}': import.meta.env.VITE_OS_API_KEY || ''
     }
@@ -542,7 +511,6 @@ export default {
       loadMapStyle: false,
       localMapStyle: null,
       localMapStyleType: null,
-      tileUrls,
       userCountry: detectedCountry
     }
   }
