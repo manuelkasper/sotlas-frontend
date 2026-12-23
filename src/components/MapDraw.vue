@@ -20,11 +20,11 @@ import haversineDistance from 'haversine-distance'
 import cheapRuler from 'cheap-ruler'
 import GeoJsonToGpx from '@dwayneparton/geojson-to-gpx'
 import moment from 'moment'
-import axios from 'axios'
 import utils from '../mixins/utils.js'
 import LineChart from './LineChart.vue'
 import DistanceLabel from './DistanceLabel.vue'
 import { gpx, kml } from '@tmcw/togeojson'
+import { getElevations } from '../elevation.js'
 
 export default {
   components: { LineChart, DistanceLabel },
@@ -329,9 +329,11 @@ export default {
       }
 
       this.loading = true
-      axios.post(import.meta.env.VITE_ELEVATION_API_URL, eleCoordinates, { timeout: 10000 })
-        .then(result => {
-          this.chartData = result.data.map((elevation, i) => {
+      const request = ++this.elevationRequest
+      getElevations(eleCoordinates)
+        .then(elevations => {
+          if (request !== this.elevationRequest) return
+          this.chartData = elevations.map((elevation, i) => {
             return {
               distance: this.renderDistance(distances[i]),
               elevation: this.renderElevation(elevation)
@@ -340,7 +342,7 @@ export default {
           let ascent = 0
           let descent = 0
           let lastElevation = null
-          result.data.forEach(elevation => {
+          elevations.forEach(elevation => {
             if (lastElevation !== null) {
               if (lastElevation < elevation) {
                 ascent += elevation - lastElevation
@@ -356,14 +358,18 @@ export default {
           this.loading = false
         })
         .finally(() => {
-          this.loading = false
+          if (request === this.elevationRequest) {
+            this.loading = false
+          }
         })
     },
     hideElevationProfile () {
+      this.elevationRequest++
       this.chartData = null
       this.ascent = null
       this.descent = null
       this.distance = null
+      this.loading = false
     },
     renderElevation (elevation) {
       if (this.$store.state.altitudeUnits === 'ft') {
@@ -389,9 +395,9 @@ export default {
         }
 
         let coordsSwapped = feature.geometry.coordinates.map(coord => [coord[1], coord[0]])
-        return axios.post(import.meta.env.VITE_ELEVATION_API_URL, coordsSwapped, { timeout: 10000 })
-          .then(result => {
-            result.data.forEach((elevation, index) => {
+        return getElevations(coordsSwapped)
+          .then(elevations => {
+            elevations.forEach((elevation, index) => {
               if (feature.geometry.coordinates[index].length === 2) {
                 feature.geometry.coordinates[index].push(Math.round(elevation))
               }
@@ -407,7 +413,8 @@ export default {
       descent: null,
       distance: null,
       loading: false,
-      selectedFeatureId: null
+      selectedFeatureId: null,
+      elevationRequest: 0
     }
   }
 }

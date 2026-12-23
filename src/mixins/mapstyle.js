@@ -1,7 +1,6 @@
 import axios from 'axios'
 import { syncSnowCover } from '../snowcover.js'
 import { getRasterOpacity } from '../store.js'
-import { applyMapterhornContourSource } from '../mapterhorn.js'
 import { applySlopeClassesSource, refreshSlopeClassesResolution } from '../slope.js'
 
 // One lookup per page load, shared by every component that uses this mixin.
@@ -166,7 +165,6 @@ export default {
         })
       }
 
-      applyMapterhornContourSource(style, this.$store.state.altitudeUnits === 'ft')
       applySlopeClassesSource(style)
 
       // Patch units for SOTLAS summit labels

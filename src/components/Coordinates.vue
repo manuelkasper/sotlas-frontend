@@ -34,7 +34,7 @@
       </div>
     </span>
     <div v-if="showMaidenhead" class="locator">Locator: {{ maidenhead }}</div>
-    <div v-if="showElevation" class="elevation">Elevation: <span v-if="elevation"><AltitudeLabel :altitude="elevation" /> (approx.)</span><font-awesome-icon v-else :icon="['far', 'spinner']" spin /></div>
+    <div v-if="showElevation" class="elevation">Elevation: <span v-if="elevation !== null"><AltitudeLabel :altitude="elevation" /> (approx.)</span><font-awesome-icon v-else :icon="['far', 'spinner']" spin /></div>
   </span>
 </template>
 
@@ -44,6 +44,7 @@ import axios from 'axios'
 import AltitudeLabel from './AltitudeLabel.vue'
 import proj4 from 'proj4'
 import { covers } from '../mapAreas.js'
+import { getElevation } from '../elevation.js'
 
 export default {
   name: 'Coordinates',
@@ -137,10 +138,13 @@ export default {
       if (!this.latitude || !this.longitude || !this.showElevation) {
         return
       }
-      axios.post(import.meta.env.VITE_ELEVATION_API_URL, [[this.latitude, this.longitude]])
-        .then(result => {
-          this.elevation = Math.round(result.data[0])
+      const request = ++this.elevationRequest
+      getElevation(this.latitude, this.longitude)
+        .then(elevation => {
+          if (request !== this.elevationRequest) return
+          this.elevation = Math.round(elevation)
         })
+        .catch(() => {})
     },
     convertLatLonToGrid (lat, lon, epsg) {
       let inp = [lon, lat]
@@ -175,6 +179,7 @@ export default {
   data () {
     return {
       elevation: null,
+      elevationRequest: 0,
       haveAz: false,
       actions: [
         {

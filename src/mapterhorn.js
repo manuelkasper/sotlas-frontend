@@ -1,58 +1,87 @@
-import * as maplibregl from 'maplibre-gl'
-import mlcontour from 'maplibre-contour'
+// Mapterhorn Terrarium DEM tiles.
+// Tile format: https://mapterhorn.com/data-access/
 
-// Terrain tiles and TileJSON from https://mapterhorn.com/examples/hillshade/
-// and https://mapterhorn.com/examples/contour/
-const MAPTERHORN_TILES = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
-const CONTOUR_SOURCE = 'contours'
-const CONTOUR_LAYER = 'contours'
+export const TILE_SIZE = 512
 
-// Contour example uses 100/500 m from z12 and 20/100 m from z14. Outdoor and
-// Winter already drew contours from z9, so the same 100/500 m steps start there.
-const CONTOUR_THRESHOLDS_M = {
-  9: [100, 500],
-  12: [100, 500],
-  14: [20, 100]
-}
-const CONTOUR_THRESHOLDS_FT = {
-  9: [200, 1000],
-  12: [200, 1000],
-  14: [40, 200]
+const DEM_URL = 'https://tiles.mapterhorn.com'
+const DEM_CACHE_SIZE = 96
+
+const demCache = new Map()
+const demLoads = new Map()
+
+export function lruGet (cache, key) {
+  if (!cache.has(key)) return undefined
+  const value = cache.get(key)
+  cache.delete(key)
+  cache.set(key, value)
+  return value
 }
 
-const demSource = new mlcontour.DemSource({
-  url: MAPTERHORN_TILES,
-  encoding: 'terrarium',
-  maxzoom: 12,
-  worker: true
-})
-demSource.setupMaplibre(maplibregl)
-
-function contourSource (imperial) {
-  return {
-    type: 'vector',
-    tiles: [
-      demSource.contourProtocolUrl({
-        multiplier: imperial ? 3.28084 : 1,
-        thresholds: imperial ? CONTOUR_THRESHOLDS_FT : CONTOUR_THRESHOLDS_M,
-        elevationKey: 'ele',
-        levelKey: 'level',
-        contourLayer: CONTOUR_LAYER,
-        buffer: 1,
-        overzoom: 2
-      })
-    ],
-    maxzoom: 17
+export function lruSet (cache, key, value, max) {
+  if (cache.has(key)) cache.delete(key)
+  cache.set(key, value)
+  while (cache.size > max) {
+    cache.delete(cache.keys().next().value)
   }
 }
 
-// Styles that already use the Mapterhorn DEM get rewritten contour layers.
-// Contour tile URLs are generated at runtime, so they are filled in when the
-// style is applied.
-export function applyMapterhornContourSource (style, imperial) {
-  if (!style.sources || !style.sources.mapterhorn) {
-    return style
+export function wrapTileX (z, x) {
+  const n = 1 << z
+  return ((x % n) + n) % n
+}
+
+export function latToMercatorY (latitude) {
+  const latRad = latitude * Math.PI / 180
+  return (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2
+}
+
+function terrariumElevation (r, g, b) {
+  return (r * 256 + g + b / 256) - 32768
+}
+
+async function decodeDemBitmap (buffer) {
+  const bitmap = await createImageBitmap(new Blob([buffer], { type: 'image/webp' }))
+  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
+  const context = canvas.getContext('2d', { willReadFrequently: true })
+  context.drawImage(bitmap, 0, 0)
+  bitmap.close()
+  const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height)
+  if (width !== TILE_SIZE || height !== TILE_SIZE) {
+    throw new Error('Unexpected DEM tile size')
   }
-  style.sources[CONTOUR_SOURCE] = contourSource(imperial)
-  return style
+  const heights = new Float32Array(TILE_SIZE * TILE_SIZE)
+  for (let i = 0, p = 0; i < heights.length; i++, p += 4) {
+    heights[i] = terrariumElevation(data[p], data[p + 1], data[p + 2])
+  }
+  return heights
+}
+
+export async function fetchDemTile (z, x, y) {
+  const n = 1 << z
+  x = wrapTileX(z, x)
+  if (y < 0 || y >= n) return null
+
+  const key = z + '/' + x + '/' + y
+  const cached = lruGet(demCache, key)
+  if (cached !== undefined) return cached
+  if (demLoads.has(key)) return demLoads.get(key)
+
+  const load = (async () => {
+    const response = await fetch(DEM_URL + '/' + z + '/' + x + '/' + y + '.webp')
+    if (response.status === 404) {
+      lruSet(demCache, key, null, DEM_CACHE_SIZE)
+      return null
+    }
+    if (!response.ok) {
+      throw new Error('DEM tile request failed')
+    }
+    const heights = await decodeDemBitmap(await response.arrayBuffer())
+    lruSet(demCache, key, heights, DEM_CACHE_SIZE)
+    return heights
+  })().finally(() => {
+    demLoads.delete(key)
+  })
+
+  demLoads.set(key, load)
+  return load
 }

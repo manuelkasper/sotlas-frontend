@@ -4,17 +4,23 @@
 // Where the DEM is finer than the chosen resolution, slope is computed
 // on that grid so the overlay can be made coarser or more detailed.
 
-const TILE_SIZE = 512
+import {
+  TILE_SIZE,
+  fetchDemTile,
+  latToMercatorY,
+  lruGet,
+  lruSet,
+  wrapTileX
+} from './mapterhorn.js'
+
 const GRID_SIZE = TILE_SIZE + 2
 const DEM_MAXZOOM = 15
-const DEM_CACHE_SIZE = 96
 const SLOPE_CACHE_SIZE = 64
 const EARTH_CIRCUMFERENCE = 40075016.68557849
 const DEFAULT_RESOLUTION_M = 5
 const MIN_RESOLUTION_M = 1
 const MAX_RESOLUTION_M = 10
 const METERS_PER_DEG_LAT = 111320
-const DEM_URL = 'https://tiles.mapterhorn.com'
 
 const CLASS_COLORS = [
   null,
@@ -25,78 +31,8 @@ const CLASS_COLORS = [
   [75, 75, 75, 255]
 ]
 
-const demCache = new Map()
 const slopeCache = new Map()
-const demLoads = new Map()
 const slopeLoads = new Map()
-
-function lruGet (cache, key) {
-  if (!cache.has(key)) return undefined
-  const value = cache.get(key)
-  cache.delete(key)
-  cache.set(key, value)
-  return value
-}
-
-function lruSet (cache, key, value, max) {
-  if (cache.has(key)) cache.delete(key)
-  cache.set(key, value)
-  while (cache.size > max) {
-    cache.delete(cache.keys().next().value)
-  }
-}
-
-function wrapTileX (z, x) {
-  const n = 1 << z
-  return ((x % n) + n) % n
-}
-
-function terrariumElevation (r, g, b) {
-  return (r * 256 + g + b / 256) - 32768
-}
-
-async function decodeDemBitmap (buffer) {
-  const bitmap = await createImageBitmap(new Blob([buffer], { type: 'image/webp' }))
-  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
-  const context = canvas.getContext('2d', { willReadFrequently: true })
-  context.drawImage(bitmap, 0, 0)
-  bitmap.close()
-  const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height)
-  if (width !== TILE_SIZE || height !== TILE_SIZE) {
-    throw new Error('Unexpected DEM tile size')
-  }
-  const heights = new Float32Array(TILE_SIZE * TILE_SIZE)
-  for (let i = 0, p = 0; i < heights.length; i++, p += 4) {
-    heights[i] = terrariumElevation(data[p], data[p + 1], data[p + 2])
-  }
-  return heights
-}
-
-async function fetchDemTile (z, x, y) {
-  const key = z + '/' + x + '/' + y
-  const cached = lruGet(demCache, key)
-  if (cached !== undefined) return cached
-  if (demLoads.has(key)) return demLoads.get(key)
-
-  const load = (async () => {
-    const response = await fetch(DEM_URL + '/' + z + '/' + x + '/' + y + '.webp')
-    if (response.status === 404) {
-      lruSet(demCache, key, null, DEM_CACHE_SIZE)
-      return null
-    }
-    if (!response.ok) {
-      throw new Error('DEM tile request failed')
-    }
-    const heights = await decodeDemBitmap(await response.arrayBuffer())
-    lruSet(demCache, key, heights, DEM_CACHE_SIZE)
-    return heights
-  })().finally(() => {
-    demLoads.delete(key)
-  })
-
-  demLoads.set(key, load)
-  return load
-}
 
 function upsampleParent (parent, scale, childX, childY) {
   const out = new Float32Array(TILE_SIZE * TILE_SIZE)
@@ -171,11 +107,6 @@ function zoomForGroundResolution (latitude, resolutionM) {
     EARTH_CIRCUMFERENCE * Math.cos(latitude) / (TILE_SIZE * resolutionM)
   ))
   return Math.max(0, Math.min(DEM_MAXZOOM, zoom))
-}
-
-function latToMercatorY (latitude) {
-  const latRad = latitude * Math.PI / 180
-  return (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2
 }
 
 function mercatorYToLat (mercatorY) {

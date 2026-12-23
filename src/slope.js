@@ -1,4 +1,5 @@
 import { addProtocol } from 'maplibre-gl'
+import { TILE_SIZE } from './mapterhorn.js'
 import { getSlopeResolution } from './store.js'
 
 // Slope classes for world maps are derived in the browser from the
@@ -6,7 +7,6 @@ import { getSlopeResolution } from './store.js'
 const PROTOCOL = 'sotlas-slope'
 const SOURCE = 'slope_classes'
 const LAYER = 'slope_classes'
-const TILE_SIZE = 512
 const MIN_ZOOM = 11
 const MAX_ZOOM = 15
 const TILE_CACHE_SIZE = 64

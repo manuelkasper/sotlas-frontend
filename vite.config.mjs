@@ -63,7 +63,6 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       include: [
         'maplibre-gl',
-        'maplibre-contour',
         'pmtiles'
       ]
     },
