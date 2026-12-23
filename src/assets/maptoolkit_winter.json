@@ -2220,19 +2220,19 @@
       "tileSize": 360
     },
     "summits": {
-      "url": "pmtiles://https://tiles.sotl.as/summits.pmtiles",
+      "url": "pmtiles://{summits}",
       "type": "vector"
     },
     "summits_inactive": {
-      "url": "pmtiles://https://tiles.sotl.as/summits_inactive.pmtiles",
+      "url": "pmtiles://{summits_inactive}",
       "type": "vector"
     },
     "regions": {
-      "url": "pmtiles://https://tiles.sotl.as/regions.pmtiles",
+      "url": "pmtiles://{regions}",
       "type": "vector"
     },
     "az": {
-      "url": "pmtiles://https://tiles.sotl.as/az.pmtiles",
+      "url": "pmtiles://{az}",
       "type": "vector"
     }
   },
