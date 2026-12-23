@@ -1,6 +1,6 @@
 <template>
   <div class="map-layout" ref="mapLayout">
-    <MglMap v-if="showMap && activeMapStyle" :mapStyle="activeMapStyle" :bounds="bounds" :fitBoundsOptions="fitBoundsOptions" :center="center" :zoom="zoom" :dragRotate="false" :attributionControl="false" :apiKey="mapTilerApiKey" @map:load="onMapLoaded" @map:click="onMapClicked" @map:contextmenu="onMapRightClicked" @map:moveend="onMapMoveEnd">
+    <MglMap v-if="showMap && activeMapStyle" :mapStyle="activeMapStyle" :bounds="bounds" :fitBoundsOptions="fitBoundsOptions" :center="center" :zoom="zoom" :dragRotate="false" :attributionControl="false" @map:load="onMapLoaded" @map:click="onMapClicked" @map:contextmenu="onMapRightClicked" @map:moveend="onMapMoveEnd">
       <MglGeolocateControl :positionOptions="{ enableHighAccuracy: true }" :fitBoundsOptions="{ maxZoom: 12.5 }" :trackUserLocation="true" position="top-right" />
       <MglNavigationControl position="top-right" :showCompass="false" />
       <MglScaleControl position="bottom-left" :unit="mapUnits" />
@@ -42,8 +42,7 @@
       <div v-if="zoomWarning" class="zoom-warning">Zoom in to see all filtered/spotted summits</div>
       <div v-if="sentinelZoomWarning" class="zoom-warning">Zoom in to see Sentinel-2 imagery</div>
     </div>
-    <MapKeyFailedInfo v-if="mapTilerApiKeyFailed" />
-    <b-loading :is-full-page="false" :model-value="(filtering || !showMap || !activeMapStyle) && !mapTilerApiKeyFailed" />
+    <b-loading :is-full-page="false" :model-value="filtering || !showMap || !activeMapStyle" />
   </div>
 </template>
 
@@ -54,7 +53,6 @@ import utils from '../mixins/utils.js'
 import smptracks from '../mixins/smptracks.js'
 import mapstyle from '../mixins/mapstyle.js'
 import longtouch from '../mixins/longtouch.js'
-import reportMapSession from '../mapsession.js'
 import { MIN_ZOOM as SENTINEL2_MIN_ZOOM } from '../sentinel2.js'
 
 import { MglMap, MglPopup, MglNavigationControl, MglGeolocateControl, MglScaleControl, MglAttributionControl } from '../mapgl'
@@ -70,12 +68,11 @@ import MapDraw from '../components/MapDraw.vue'
 import MapWebcams from '../components/MapWebcams.vue'
 import MapTerminator from '../components/MapTerminator.vue'
 import MapSentinel2 from '../components/MapSentinel2.vue'
-import MapKeyFailedInfo from '../components/MapKeyFailedInfo.vue'
 
 export default {
   name: 'Map',
   components: {
-    MglMap, MglPopup, MglNavigationControl, MglGeolocateControl, MglScaleControl, MglAttributionControl, MapFilterControl, MapOptionsControl, MapSentinelControl, MapDownloadControl, LoadingRing, SummitPopup, MapRoute, MapInfoPopup, MapDraw, MapWebcams, MapTerminator, MapSentinel2, MapKeyFailedInfo
+    MglMap, MglPopup, MglNavigationControl, MglGeolocateControl, MglScaleControl, MglAttributionControl, MapFilterControl, MapOptionsControl, MapSentinelControl, MapDownloadControl, LoadingRing, SummitPopup, MapRoute, MapInfoPopup, MapDraw, MapWebcams, MapTerminator, MapSentinel2
   },
   mixins: [utils, smptracks, mapstyle, longtouch],
   mounted () {
@@ -262,7 +259,6 @@ export default {
       })
       this.updateRoute()
 
-      reportMapSession('map', this.map.getMaptilerSessionId())
       this.updateZoomWarnings(this.map.getZoom())
     },
     onMapMoveEnd (event) {

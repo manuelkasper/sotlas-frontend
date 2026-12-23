@@ -1,10 +1,10 @@
 --- official/hiking.json
-+++ sotlas/maptoolkit_summer.json
++++ sotlas/maptoolkit_hiking.json
 @@ -1,6 +1,6 @@
  {
    "version": 8,
 -  "name": "Maptoolkit",
-+  "name": "Maptoolkit Summer",
++  "name": "Maptoolkit Hiking",
    "center": [
      14.079,
      47.605

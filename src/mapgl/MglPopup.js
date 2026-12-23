@@ -1,5 +1,5 @@
 import { defineComponent, h, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { Popup } from '@maptiler/sdk'
+import { Popup } from 'maplibre-gl'
 import { mapSymbol, markerSymbol } from './keys.js'
 
 // Mirrors @indoorequal/vue-maplibre-gl's popup.component.ts: the default

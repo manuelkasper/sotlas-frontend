@@ -20,8 +20,16 @@ if (altitudeUnits !== 'ft' && altitudeUnits !== 'm') {
 }
 
 let mapType = localStorage.getItem('mapType')
+if (mapType === 'maptiler_outdoor') {
+  mapType = 'maptoolkit_hiking'
+} else if (mapType === 'maptiler_winter') {
+  mapType = 'maptoolkit_winter'
+}
 if (!mapType) {
-  mapType = 'maptiler_outdoor'
+  mapType = 'maptoolkit_hiking'
+}
+if (localStorage.getItem('mapType') !== mapType) {
+  localStorage.setItem('mapType', mapType)
 }
 
 let sentinel2 = localStorage.getItem('sentinel2') === '1'
@@ -116,10 +124,7 @@ const store = createStore({
     sentinel2Error: null,
     theme,
     mapOptions,
-    mapCenter: null,
-    mapTilerApiKey: null,
-    mapTilerApiKeyLoading: false,
-    turnstileToken: null
+    mapCenter: null
   },
   mutations: {
     SOCKET_ONOPEN (state) {
@@ -243,15 +248,6 @@ const store = createStore({
     },
     setMapCenter (state, center) {
       state.mapCenter = center
-    },
-    setMapTilerApiKey (state, key) {
-      state.mapTilerApiKey = key
-    },
-    setMapTilerApiKeyLoading (state, loading) {
-      state.mapTilerApiKeyLoading = loading
-    },
-    setTurnstileToken (state, token) {
-      state.turnstileToken = token
     }
   },
   actions: {

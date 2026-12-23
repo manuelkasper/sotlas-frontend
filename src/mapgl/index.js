@@ -1,9 +1,8 @@
-import { config } from '@maptiler/sdk'
+import { addProtocol } from 'maplibre-gl'
+import { Protocol } from 'pmtiles'
 
-// SDK 3+ reports usage/API-key metrics to api.maptiler.com/metrics by
-// default. master (Vue 2, SDK 2.0.3) never did this, so disable it to keep
-// this migration behavior-preserving. See src/mapgl/README.md.
-config.telemetry = false
+const protocol = new Protocol()
+addProtocol('pmtiles', protocol.tile)
 
 export { mapSymbol } from './keys.js'
 export { default as MglMap } from './MglMap.js'

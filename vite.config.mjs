@@ -99,8 +99,9 @@ export default defineConfig(async ({ mode }) => {
     },
     optimizeDeps: {
       include: [
-        '@maptiler/sdk',
-        'maplibre-contour'
+        'maplibre-gl',
+        'maplibre-contour',
+        'pmtiles'
       ]
     },
     define: {

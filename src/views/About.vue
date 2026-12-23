@@ -49,8 +49,8 @@
 
           <p>Technologies used:</p>
           <ul>
-            <li><a href="https://maptiler.com/">MapTiler</a></li>
             <li><a href="https://www.maptoolkit.org/">Maptoolkit</a></li>
+            <li><a href="https://maplibre.org/">MapLibre</a></li>
             <li><a href="https://nodejs.org/">Node.js</a> server</li>
             <li>SPA built with <a href="https://vuejs.org">Vue.js</a>, <a href="https://vuex.vuejs.org">Vuex</a> and <a href="https://router.vuejs.org">Vue Router</a></li>
             <li><a href="https://buefy.org">Buefy</a> UI framework</li>

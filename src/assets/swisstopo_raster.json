@@ -72,24 +72,23 @@
     },
     "summits": {
       "type": "vector",
-      "url": "https://api.maptiler.com/tiles/d6ccc3ec-a677-4fcd-a211-2f2da36965cb/tiles.json?key={maptilerkey}"
+      "url": "pmtiles://https://tiles.sotl.as/summits.pmtiles"
     },
     "summits_inactive": {
       "type": "vector",
-      "url": "https://api.maptiler.com/tiles/ac4e1bc3-fbfb-4830-8279-675cc18f86f0/tiles.json?key={maptilerkey}"
+      "url": "pmtiles://https://tiles.sotl.as/summits_inactive.pmtiles"
     },
     "regions": {
       "type": "vector",
-      "url": "https://api.maptiler.com/tiles/2d324268-fe52-4875-96ca-bc5692fc1225/tiles.json?key={maptilerkey}"
+      "url": "pmtiles://https://tiles.sotl.as/regions.pmtiles"
     },
     "az": {
       "type": "vector",
-      "url": "https://api.maptiler.com/tiles/e3f0b69a-1a14-4a8c-933a-4c4e134fdaa3/tiles.json?key={maptilerkey}"
+      "url": "pmtiles://https://tiles.sotl.as/az.pmtiles"
     },
-    "v3": {
-      "url": "https://api.maptiler.com/tiles/v3/tiles.json?key={maptilerkey}",
-      "type": "vector",
-      "maxzoom": 10
+    "mtk": {
+      "url": "https://tiles.maptoolkit.org/mtk-contours.json",
+      "type": "vector"
     }
   },
   "sprite": "https://vectortiles.geo.admin.ch/styles/ch.swisstopo.leichte-basiskarte.vt/sprite/sprite",
@@ -105,7 +104,7 @@
     {
       "id": "background_water",
       "type": "fill",
-      "source": "v3",
+      "source": "mtk",
       "source-layer": "water",
       "layout": {
         "visibility": "visible"
@@ -122,8 +121,8 @@
     {
       "id": "background_boundary",
       "type": "line",
-      "source": "v3",
-      "source-layer": "boundary",
+      "source": "mtk",
+      "source-layer": "admin",
       "layout": {
         "line-cap": "round",
         "line-join": "round",

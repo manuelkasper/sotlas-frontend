@@ -1,4 +1,4 @@
-import * as maptilersdk from '@maptiler/sdk'
+import * as maplibregl from 'maplibre-gl'
 import mlcontour from 'maplibre-contour'
 
 // Terrain tiles and TileJSON from https://mapterhorn.com/examples/hillshade/
@@ -26,7 +26,7 @@ const demSource = new mlcontour.DemSource({
   maxzoom: 12,
   worker: true
 })
-demSource.setupMaplibre(maptilersdk)
+demSource.setupMaplibre(maplibregl)
 
 function contourSource (imperial) {
   return {
@@ -46,9 +46,9 @@ function contourSource (imperial) {
   }
 }
 
-// Outdoor/Winter styles already use the Mapterhorn DEM and rewritten contour
-// layers. Contour tile URLs are generated at runtime, so they are filled in
-// when the style is applied.
+// Styles that already use the Mapterhorn DEM get rewritten contour layers.
+// Contour tile URLs are generated at runtime, so they are filled in when the
+// style is applied.
 export function applyMapterhornContourSource (style, imperial) {
   if (!style.sources || !style.sources.mapterhorn) {
     return style

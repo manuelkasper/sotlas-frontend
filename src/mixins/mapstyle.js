@@ -1,5 +1,4 @@
 import axios from 'axios'
-import api from './api.js'
 import { syncSnowCover } from '../snowcover.js'
 import { getRasterOpacity } from '../store.js'
 import { applyMapterhornContourSource } from '../mapterhorn.js'
@@ -25,9 +24,7 @@ function detectCountry () {
 // Dynamic imports so Vite emits one chunk per style. The map views fetch
 // only the style that is actually selected.
 const localStyleLoaders = {
-  maptiler_outdoor: () => import('../assets/maptiler_outdoor.json'),
-  maptiler_winter: () => import('../assets/maptiler_winter.json'),
-  maptoolkit_summer: () => import('../assets/maptoolkit_summer.json'),
+  maptoolkit_hiking: () => import('../assets/maptoolkit_hiking.json'),
   maptoolkit_winter: () => import('../assets/maptoolkit_winter.json'),
   basemapat: () => import('../assets/basemapat.json'),
   caltopo: () => import('../assets/caltopo.json'),
@@ -77,7 +74,6 @@ function loadLocalStyle (type) {
 }
 
 export default {
-  mixins: [api],
   created () {
     if (this.userCountry) return
     detectCountry().then(country => {
@@ -86,7 +82,6 @@ export default {
   },
   mounted () {
     this.initialMapOptions = { ...this.mapOptions }
-    this.updateMapTilerApiKey()
   },
   beforeUnmount () {
     this._mapStyleUnmounted = true
@@ -120,10 +115,6 @@ export default {
       })
     },
     mapStyle () {
-      if (!this.mapTilerApiKey) {
-        return null
-      }
-
       // Local styles: fetched as their own chunk, then cloned and patched.
       if (this.localMapStyleType !== this.mapType || !this.localMapStyle) {
         return null
@@ -197,12 +188,9 @@ export default {
     mapType () {
       let mapType = this.$store.state.mapType
       if (!this.mapTypes[mapType]) {
-        mapType = 'maptiler_outdoor'
+        mapType = 'maptoolkit_hiking'
       }
       return mapType
-    },
-    mapTilerApiKey () {
-      return this.$store.state.mapTilerApiKey
     },
     mapUnits () {
       if (this.$store.state.altitudeUnits === 'ft') {
@@ -212,7 +200,7 @@ export default {
       }
     },
     maptoolkitStyle () {
-      return this.mapType === 'maptoolkit_summer' || this.mapType === 'maptoolkit_winter'
+      return this.mapType === 'maptoolkit_hiking' || this.mapType === 'maptoolkit_winter'
     }
   },
   methods: {
@@ -226,29 +214,6 @@ export default {
       }).catch(error => {
         console.error(error)
       })
-    },
-    updateMapTilerApiKey () {
-      if (this.$store.state.mapTilerApiKey || this.$store.state.mapTilerApiKeyLoading) {
-        return
-      }
-
-      // If we are logged in via SSO, then there's no need for Turnstile
-      if ((this.$keycloak && this.$keycloak.authenticated) || this.$store.state.turnstileToken) {
-        this.$store.commit('setMapTilerApiKeyLoading', true)
-        this.loadMapTilerApiKey(this.$store.state.turnstileToken)
-          .then(response => {
-            this.$store.commit('setMapTilerApiKey', response.mapTilerApiKey)
-            if (this.$store.state.turnstileToken) {
-              this.$store.commit('setTurnstileToken', null)
-            }
-            this.$store.commit('setMapTilerApiKeyLoading', false)
-          })
-          .catch(error => {
-            console.error(error)
-            this.mapTilerApiKeyFailed = true
-            this.$store.commit('setMapTilerApiKeyLoading', false)
-          })
-      }
     },
     updateLayers (map) {
       if (!map) {
@@ -277,7 +242,7 @@ export default {
     patchStringTextField (textField, lang) {
       // Bare 'name' or Mapbox-style placeholders '{name}', '{name:en}',
       // '{name:latin}', '{name:nonlatin}', etc. → coalesce(name:XX, name).
-      // Without this branch, MapTiler layers that use '{name:en}' (Country/
+      // Without this branch, layers that use '{name:en}' (Country/
       // City/Continent/Ocean labels) leak English through.
       if (textField === 'name' || /^\{name(:[\w-]+)?\}$/.test(textField)) {
         return ['coalesce', ['get', `name:${lang}`], ['get', 'name']]
@@ -363,11 +328,6 @@ export default {
         if (style) this.activeMapStyle = style
       }
     },
-    '$store.state.turnstileToken': {
-      handler () {
-        this.updateMapTilerApiKey()
-      }
-    },
     mapType: {
       immediate: true,
       handler (type) {
@@ -383,74 +343,46 @@ export default {
   },
   data () {
     // Placeholder tokens in local style JSON, resolved when the style is applied.
-    // MapTiler is read at apply time because it arrives after Turnstile or SSO.
-    const mapTilerKeys = {
-      '{maptilerkey}': () => this.mapTilerApiKey
-    }
     const osKeys = {
-      ...mapTilerKeys,
       '{oskey}': import.meta.env.VITE_OS_API_KEY || ''
     }
     const mmlKeys = {
-      ...mapTilerKeys,
       '{nlskey}': import.meta.env.VITE_MML_API_KEY || ''
     }
     const linzKeys = {
-      ...mapTilerKeys,
       '{linzkey}': import.meta.env.VITE_LINZ_API_KEY || ''
     }
     return {
       mapTypes: {
         // World
-        'maptiler_outdoor': {
-          name: 'MapTiler Outdoor',
+        'maptoolkit_hiking': {
+          name: 'Maptoolkit Hiking',
           group: 'World',
           difficulty: true,
           contours: true,
           hillshading: true,
-          slope_classes: true,
-          apiKeys: mapTilerKeys
-        },
-        'maptiler_winter': {
-          name: 'MapTiler Winter',
-          group: 'World',
-          contours: true,
-          hillshading: true,
-          slope_classes: true,
-          apiKeys: mapTilerKeys
-        },
-        'maptoolkit_summer': {
-          name: 'Maptoolkit Summer',
-          group: 'World',
-          difficulty: true,
-          contours: true,
-          hillshading: true,
-          slope_classes: true,
-          apiKeys: mapTilerKeys
+          slope_classes: true
         },
         'maptoolkit_winter': {
           name: 'Maptoolkit Winter',
           group: 'World',
           contours: true,
           hillshading: true,
-          slope_classes: true,
-          apiKeys: mapTilerKeys
+          slope_classes: true
         },
         // Austria
         'basemapat': {
           name: 'basemap.at',
           group: 'Austria',
           groupCode: 'AT',
-          raster: true,
-          apiKeys: mapTilerKeys
+          raster: true
         },
         // Belgium
         'ign_be': {
           name: 'IGN Topo',
           group: 'Belgium',
           groupCode: 'BE',
-          raster: true,
-          apiKeys: mapTilerKeys
+          raster: true
         },
         // Finland
         'mml': {
@@ -467,16 +399,14 @@ export default {
           groupCode: 'FR',
           contours: true,
           slope_classes: true,
-          skiing: true,
-          apiKeys: mapTilerKeys
+          skiing: true
         },
         'ign_scan25': {
           name: 'IGN Scan 25',
           group: 'France',
           groupCode: 'FR',
           raster: true,
-          slope_classes: true,
-          apiKeys: mapTilerKeys
+          slope_classes: true
         },
         // New Zealand
         'linz': {
@@ -500,23 +430,20 @@ export default {
           group: 'Norway',
           groupCode: 'NO',
           raster: true,
-          slope_classes: true,
-          apiKeys: mapTilerKeys
+          slope_classes: true
         },
         'toposvalbard': {
           name: 'TopoSvalbard',
           group: 'Norway',
           groupCode: 'NO',
-          raster: true,
-          apiKeys: mapTilerKeys
+          raster: true
         },
         // Spain
         'ign_es': {
           name: 'IGN Spain',
           group: 'Spain',
           groupCode: 'ES',
-          raster: true,
-          apiKeys: mapTilerKeys
+          raster: true
         },
         // Switzerland
         'swisstopo': {
@@ -530,8 +457,7 @@ export default {
           snowshoe: true,
           slope_classes: true,
           wildlife: true,
-          snow_depth: true,
-          apiKeys: mapTilerKeys
+          snow_depth: true
         },
         'swisstopo_raster': {
           name: 'swisstopo (Raster)',
@@ -542,8 +468,7 @@ export default {
           skiing: true,
           snowshoe: true,
           slope_classes: true,
-          wildlife: true,
-          apiKeys: mapTilerKeys
+          wildlife: true
         },
         'swisstopo_aerial': {
           name: 'swisstopo (Aerial)',
@@ -553,8 +478,7 @@ export default {
           skiing: true,
           snowshoe: true,
           slope_classes: true,
-          wildlife: true,
-          apiKeys: mapTilerKeys
+          wildlife: true
         },
         // United Kingdom
         'os_outdoor': {
@@ -575,13 +499,11 @@ export default {
         'caltopo': {
           name: 'CalTopo',
           group: 'United States',
-          groupCode: 'US',
-          apiKeys: mapTilerKeys
+          groupCode: 'US'
         }
       },
       initialMapOptions: null,
       activeMapStyle: null,
-      mapTilerApiKeyFailed: false,
       // Map and MiniMap set this so the other mixin users (the app shell,
       // settings, the layer menu) do not download a style.
       loadMapStyle: false,

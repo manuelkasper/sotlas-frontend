@@ -1,5 +1,5 @@
 import { defineComponent, h, inject, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
-import { Marker } from '@maptiler/sdk'
+import { Marker } from 'maplibre-gl'
 import { mapSymbol, markerSymbol } from './keys.js'
 
 // Mirrors @indoorequal/vue-maplibre-gl's marker.component.ts: the default

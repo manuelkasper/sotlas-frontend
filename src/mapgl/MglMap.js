@@ -1,5 +1,5 @@
 import { defineComponent, h, markRaw, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
-import { Map as MaptilerMap } from '@maptiler/sdk'
+import { Map } from 'maplibre-gl'
 import { isInitializedSymbol, isLoadedSymbol, mapSymbol } from './keys.js'
 import { isDeepEqual } from './utils.js'
 
@@ -17,8 +17,7 @@ export default defineComponent({
     center: { type: [Array, Object], default: undefined },
     zoom: { type: Number, default: undefined },
     dragRotate: { type: Boolean, default: undefined },
-    attributionControl: { type: Boolean, default: undefined },
-    apiKey: { type: String, default: undefined }
+    attributionControl: { type: Boolean, default: undefined }
   },
   emits: FORWARDED_EVENTS.map(event => `map:${event}`),
   setup (props, { emit, slots }) {
@@ -34,14 +33,8 @@ export default defineComponent({
 
     watch(() => props.mapStyle, style => {
       if (!style || !map.value) return
-      if (typeof style === 'string') {
-        map.value.setStyle(style, { diff: false })
-        return
-      }
-      // MapTiler's setStyle forces a diff for style objects, which patches the
-      // current style and drops overlays. MapLibre's setStyle rebuilds it,
-      // so style.load can put those overlays back.
-      Object.getPrototypeOf(MaptilerMap.prototype).setStyle.call(map.value, style, { diff: false })
+      // Rebuild the style so style.load can put overlays back.
+      map.value.setStyle(style, { diff: false })
     })
     watch(() => props.bounds, (v, old) => {
       if (v && !isDeepEqual(v, old)) {
@@ -64,21 +57,13 @@ export default defineComponent({
         center: props.center,
         zoom: props.zoom,
         dragRotate: props.dragRotate,
-        apiKey: props.apiKey,
-        // The SDK adds its own navigation/geolocate controls and an
-        // attribution+logo control by default; SOTLAS places those
-        // explicitly via MglNavigationControl etc., so suppress the
-        // automatic ones here. See src/mapgl/README.md.
-        navigationControl: false,
-        geolocateControl: false,
-        forceNoAttributionControl: props.attributionControl === false,
-        logSDKVersion: false
+        attributionControl: props.attributionControl
       }
       for (const key of Object.keys(opts)) {
         if (opts[key] === undefined) delete opts[key]
       }
 
-      map.value = markRaw(new MaptilerMap(opts))
+      map.value = markRaw(new Map(opts))
 
       for (const type of FORWARDED_EVENTS) {
         const handler = (event) => {

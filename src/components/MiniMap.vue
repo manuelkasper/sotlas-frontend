@@ -2,7 +2,7 @@
   <div class="mini-map">
     <MglMap v-if="(mapCenter || bounds) && activeMapStyle" :key="mapKey"
       :mapStyle="activeMapStyle" :bounds="bounds" :fitBoundsOptions="fitBoundsOptions" :center="mapCenter" :zoom="12.5"
-      :attributionControl="false" :apiKey="mapTilerApiKey" @map:load="onMapLoaded" @map:click="onMapClicked" @map:contextmenu="onMapRightClicked"
+      :attributionControl="false" @map:load="onMapLoaded" @map:click="onMapClicked" @map:contextmenu="onMapRightClicked"
       @map:idle="onMapIdle">
       <MglGeolocateControl v-if="!$mq.mobile || isEnlarged" :positionOptions="{ enableHighAccuracy: true }"
         :fitBoundsOptions="{ maxZoom: 12.5 }" :trackUserLocation="true" position="top-right" />
@@ -23,8 +23,7 @@
       <MapWebcams v-if="mapOptions.webcams" size="is-small" />
       <div v-if="zoomWarningVisible" class="zoom-warning">Zoom in to see all activations</div>
     </MglMap>
-    <MapKeyFailedInfo v-if="mapTilerApiKeyFailed" />
-    <b-loading class="mini-map-loading" :is-full-page="false" :model-value="!activeMapStyle && !mapTilerApiKeyFailed" />
+    <b-loading class="mini-map-loading" :is-full-page="false" :model-value="!activeMapStyle" />
   </div>
 </template>
 
@@ -39,8 +38,6 @@ import MapWebcams from './MapWebcams.vue'
 import mapstyle from '../mixins/mapstyle.js'
 import utils from '../mixins/utils.js'
 import longtouch from '../mixins/longtouch.js'
-import reportMapSession from '../mapsession.js'
-import MapKeyFailedInfo from './MapKeyFailedInfo.vue'
 
 export default {
   name: 'MiniMap',
@@ -59,7 +56,7 @@ export default {
     overviewMap: Boolean
   },
   components: {
-    MglMap, MglGeolocateControl, MglNavigationControl, MapEnlargeControl, MglScaleControl, MglAttributionControl, MapRoute, MapPhoto, MapInfoPopup, MapWebcams, MapKeyFailedInfo
+    MglMap, MglGeolocateControl, MglNavigationControl, MapEnlargeControl, MglScaleControl, MglAttributionControl, MapRoute, MapPhoto, MapInfoPopup, MapWebcams
   },
   mixins: [utils, mapstyle, longtouch],
   watch: {
@@ -194,8 +191,6 @@ export default {
         this.map.dragPan.disable()
       }
       this.highlightCurrentSummit()
-
-      reportMapSession('mini', this.map.getMaptilerSessionId())
     },
     onMapClicked (event) {
       if (event.event.originalEvent.hitMarker) {

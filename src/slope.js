@@ -1,9 +1,8 @@
-import { addProtocol } from '@maptiler/sdk'
+import { addProtocol } from 'maplibre-gl'
 import { getSlopeResolution } from './store.js'
 
 // Slope classes for world maps are derived in the browser from the
-// Mapterhorn DEM. Outdoor/Winter already use that DEM for hillshading
-// and contours; Maptoolkit styles keep their own terrain sources.
+// Mapterhorn DEM. Maptoolkit styles keep their own terrain sources.
 const PROTOCOL = 'sotlas-slope'
 const SOURCE = 'slope_classes'
 const LAYER = 'slope_classes'
@@ -131,9 +130,9 @@ function slopeLayer () {
   }
 }
 
-// World styles that can host computed slope classes: MapTiler Outdoor/Winter
-// (mapterhorn) and Maptoolkit Summer/Winter (rgb-tiles). Country styles keep
-// their own official slope rasters and are left unchanged.
+// World styles that can host computed slope classes: Maptoolkit Hiking/Winter
+// (rgb-tiles). Country styles keep their own official slope rasters and are
+// left unchanged.
 function supportsComputedSlopeClasses (style) {
   return !!(style.sources && (style.sources.mapterhorn || style.sources['rgb-tiles']))
 }

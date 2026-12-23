@@ -1,5 +1,5 @@
 import { defineComponent, inject, onBeforeUnmount, watch } from 'vue'
-import { AttributionControl, GeolocateControl, NavigationControl, ScaleControl } from '@maptiler/sdk'
+import { AttributionControl, GeolocateControl, NavigationControl, ScaleControl } from 'maplibre-gl'
 import { isInitializedSymbol, mapSymbol } from './keys.js'
 import { isDeepEqual } from './utils.js'
 
