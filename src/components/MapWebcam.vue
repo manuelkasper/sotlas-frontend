@@ -4,7 +4,7 @@
       <template v-slot:marker>
         <div class="marker-icon" @click="markerClicked">
           <font-awesome-layers class="fa-2x fa-fw">
-            <font-awesome-icon icon="circle" />
+            <font-awesome-icon icon="circle" :style="{ color: 'black' }" />
             <font-awesome-icon :icon="['fas', 'camera-home']" transform="shrink-7 left-0.5" :style="{ color: 'white' }" />
           </font-awesome-layers>
           <div v-if="webcam.clusterSize > 1" class="clustersize">+{{ webcam.clusterSize - 1 }}</div>

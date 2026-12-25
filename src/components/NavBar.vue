@@ -27,16 +27,10 @@
           <b-icon v-if="link.icon" :pack="link.iconPack" :icon="link.icon" />{{ link.text }}
         </b-navbar-item>
         <hr class="navbar-divider">
-        <b-navbar-item tag="div" class="theme-switch">
-          <!-- plain markup instead of <b-field>: BField's hasAddons() sees the v-for as a
-               single Fragment vnode and never adds has-addons (same as in EditSpot.vue) -->
-          <div class="field has-addons">
-            <b-radio-button v-for="option in themeOptions" :key="option.value" v-model="theme" :native-value="option.value" :size="$mq.desktop ? 'is-small' : ''" :title="option.title">
-              <b-icon pack="fas" :icon="option.icon" size="is-small" />
-              <span class="is-sr-only">{{ option.title }}</span>
-            </b-radio-button>
-          </div>
-        </b-navbar-item>
+        <!-- plain div: BNavbarItem closes the mobile menu when a control inside it is clicked -->
+        <div class="navbar-item theme-switch">
+          <b-theme-switcher :size="$mq.desktop ? 'is-small' : undefined" />
+        </div>
       </b-navbar-dropdown>
       <b-navbar-item tag="div">
         <LoginButton @linkClicked="closeBurger" />
@@ -155,21 +149,6 @@ export default {
           iconPack: 'fas'
         }
       ]
-    },
-    themeOptions () {
-      return [
-        { value: 'light', icon: 'sun', title: 'Light theme' },
-        { value: 'auto', icon: 'adjust', title: 'Automatic theme (follow device setting)' },
-        { value: 'dark', icon: 'moon', title: 'Dark theme' }
-      ]
-    },
-    theme: {
-      get () {
-        return this.$store.state.theme
-      },
-      set (newTheme) {
-        this.$store.commit('setTheme', newTheme)
-      }
     }
   },
   data () {
@@ -286,12 +265,17 @@ export default {
   vertical-align: middle;
   margin-right: .3em !important;
 }
-.theme-switch .field {
-  margin: 0 auto;
+.theme-switch {
+  justify-content: center;
 }
 .theme-switch .icon {
   margin-left: 0 !important;
   margin-right: 0 !important;
+}
+@media screen and (max-width: 1023px) {
+  .theme-switch .b-theme-switcher {
+    margin-left: -0.25rem;
+  }
 }
 .clock {
   opacity: 0.7;

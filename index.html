@@ -13,9 +13,10 @@
     <meta name="theme-color" content="#ffffff">
     <title>SOTLAS</title>
     <script type="text/javascript">
-      // Apply a saved light/dark theme override before first paint to avoid a
-      // flash of the wrong theme (see setTheme in src/store.js). No attribute
-      // means "auto", i.e. follow prefers-color-scheme.
+      // Apply a saved light/dark theme before first paint to avoid a flash of
+      // the wrong theme. BThemeSwitcher stores the choice under "theme" and
+      // removes the key for the system theme (no data-theme, so Bulma follows
+      // prefers-color-scheme).
       try {
         var theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') {

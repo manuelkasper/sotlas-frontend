@@ -38,13 +38,6 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(sentinel2Date || '')) {
   sentinel2Date = null
 }
 
-// 'auto' follows prefers-color-scheme; 'light'/'dark' are applied as data-theme
-// on <html> (initially by the inline script in index.html, to avoid a flash)
-let theme = localStorage.getItem('theme')
-if (theme !== 'light' && theme !== 'dark') {
-  theme = 'auto'
-}
-
 // Kept outside Vuex so style building can read the latest value without
 // recomputing (and reloading) the map style on every slider move.
 let rasterOpacity = 0.75
@@ -122,7 +115,6 @@ const store = createStore({
     sentinel2Date,
     sentinel2Loading: false,
     sentinel2Error: null,
-    theme,
     mapOptions,
     mapCenter: null
   },
@@ -225,15 +217,6 @@ const store = createStore({
     },
     setSentinel2Error (state, error) {
       state.sentinel2Error = error
-    },
-    setTheme (state, newTheme) {
-      state.theme = newTheme
-      localStorage.setItem('theme', newTheme)
-      if (newTheme === 'light' || newTheme === 'dark') {
-        document.documentElement.dataset.theme = newTheme
-      } else {
-        delete document.documentElement.dataset.theme
-      }
     },
     setMapOption (state, mutation) {
       let value = mutation.value
