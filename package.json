@@ -23,7 +23,7 @@
     "@mapbox/mapbox-gl-draw": "github:manuelkasper/mapbox-gl-draw#sotlas2",
     "@tmcw/togeojson": "^3.2.0",
     "axios": "^1.21.0",
-    "buefy": "^3.3.2",
+    "buefy": "^3.3.3",
     "bulma": "^1.0.4",
     "cheap-ruler": "^2.5.1",
     "filepond": "^4.30.4",
